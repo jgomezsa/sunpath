@@ -1,0 +1,9 @@
+# Local notes for Claude Code (not published)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
