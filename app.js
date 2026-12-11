@@ -292,6 +292,7 @@
     el.resetDate.disabled = isToday;
     el.dayName.textContent = (isToday ? `${t("today")} · ` : "") + I18N.dateLong(ref);
     renderSummary(S.dayInfo(ref, p.lat, p.lon, p.tz));
+    drawnWidth = $("chart").clientWidth;
     renderChart(p, ref, today);
     renderSunPath(p, ref, isToday);
     renderSolar(p, ref, today, isToday);
@@ -530,6 +531,17 @@
   $("an-dst").addEventListener("change", (e) => {
     state.an.dst = e.target.checked;
     if (state.place) renderSunPath(state.place, state.refDate || S.today(state.place.tz), !state.refDate);
+  });
+
+  // Charts are drawn at their real width: redraw when the available width changes.
+  let drawnWidth = 0;
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const w = $("chart").clientWidth;
+      if (state.place && Math.abs(w - drawnWidth) > 4) render();
+    }, 150);
   });
 
   // Keep the "sun now" marker moving while today is shown.

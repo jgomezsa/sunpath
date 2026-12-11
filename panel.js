@@ -157,13 +157,14 @@
     };
   }
 
-  const W = 600, H = 300;
+  // Drawn at the container's real width (1 unit = 1 px).
+  let W = 600, H = 300;
   const M = { top: 14, right: 46, bottom: 28, left: 10 };
-  const PW = W - M.left - M.right, PH = H - M.top - M.bottom;
+  let PW = W - M.left - M.right, PH = H - M.top - M.bottom;
 
   /** Monthly bars (panel) with flat and facing-sun lines for comparison. */
   function monthlyChart(el, panel, flat, sun) {
-    const MONTHS = root.I18N.months();
+    const MONTHS = root.I18N.monthsFor(PW / 12);
     el.innerHTML = "";
     const svg = node("svg", { viewBox: `0 0 ${W} ${H}`, class: "year-chart", role: "img",
       "aria-label": t("monthlyAria") }, el);
@@ -197,7 +198,7 @@
       r.addEventListener("pointermove", (evt) => {
         hl.setAttribute("x", M.left + bw * m);
         hl.setAttribute("visibility", "visible");
-        tip.show(evt, t("monthAverage", { month: MONTHS[m] }), [
+        tip.show(evt, t("monthAverage", { month: root.I18N.months()[m] }), [
           ["b-panel", t("panel"), `${nf(panel[m], 2)} kWh/m²`],
           ["b-flat", t("flatSurface"), `${nf(flat[m], 2)} kWh/m²`],
           ["b-track", t("facingSun"), `${nf(sun[m], 2)} kWh/m²`],
@@ -278,6 +279,10 @@
    * Returns the figures for the stat tiles.
    */
   function render(monthlyEl, dayEl, opts) {
+    W = Math.max(300, Math.round(monthlyEl.clientWidth || 600));
+    H = Math.round(Math.min(300, Math.max(220, W * 0.5)));
+    PW = W - M.left - M.right;
+    PH = H - M.top - M.bottom;
     const d = yearSamples(opts.year, opts.lat, opts.lon, opts.tz, opts.elev, opts.tl);
     const panel = evaluate(d, opts.tilt, opts.az, opts.win);
     const flat = evaluate(d, 0, 0, opts.win, "flat");

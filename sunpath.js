@@ -155,6 +155,9 @@
     container.innerHTML = "";
     const svg = node("svg", { viewBox: `0 0 ${SIZE} ${SIZE}`, class: "sunpath-svg", role: "img",
       "aria-label": t("sunPathAria") }, container);
+    // The diagram scales with the screen; --k keeps its labels readable when it gets small.
+    const shown = container.clientWidth || SIZE;
+    svg.style.setProperty("--k", Math.min(1.6, Math.max(1, SIZE / shown)).toFixed(2));
 
     // Sky below and above the horizon.
     node("circle", { cx: C, cy: C, r: rOf(MIN_ALT), class: "sp-below" }, svg);
@@ -295,7 +298,8 @@
    * opts: { samples, minutes, lon, selected, fmtDate }
    */
   function renderAnalemma(container, opts) {
-    const VW = 520, VH = 440, PAD = 34;
+    const VW = Math.round(Math.min(620, Math.max(300, container.clientWidth || 520)));
+    const VH = Math.round(VW * 0.82), PAD = 34;
     container.innerHTML = "";
     const pts = opts.samples.filter((s) => s.alt >= MIN_ALT);
     if (!pts.length) {

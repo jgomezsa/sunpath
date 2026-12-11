@@ -7,10 +7,13 @@
   const S = root.SunTimes;
   const NS = "http://www.w3.org/2000/svg";
 
-  const W = 1000, H = 460;
+  // Drawn at the container's real width (1 unit = 1 px) so text keeps its size on any screen.
+  let W = 1000, H = 420;
   const M = { top: 12, right: 44, bottom: 30, left: 12 };
-  const PW = W - M.left - M.right;
-  const PH = H - M.top - M.bottom;
+  let PW = W - M.left - M.right;
+  let PH = H - M.top - M.bottom;
+  const clampN = (v, lo, hi) => Math.round(Math.min(hi, Math.max(lo, v)));
+
   const t = (k, v) => root.I18N.t(k, v);
   const BANDS = ["dawn", "sun", "dusk"];
 
@@ -118,6 +121,10 @@
    * opts: { year, lat, lon, tz, selected:{y,m,d}, today:{y,m,d}, onSelect(date), fmt(event) }
    */
   function render(container, opts) {
+    W = Math.max(300, Math.round(container.clientWidth || 1000));
+    H = clampN(W * 0.42, 260, 420);
+    PW = W - M.left - M.right;
+    PH = H - M.top - M.bottom;
     const days = yearData(opts.year, opts.lat, opts.lon, opts.tz);
     const n = days.length;
     container.innerHTML = "";
@@ -138,7 +145,7 @@
         t.textContent = `${String(h).padStart(2, "0")}:00`;
       }
     }
-    const MONTHS = root.I18N.months();
+    const MONTHS = root.I18N.monthsFor(PW / 12);
     for (let m = 0; m < 12; m++) {
       const start = dayIndex({ y: opts.year, m: m + 1, d: 1 }, opts.year);
       const end = m === 11 ? n : dayIndex({ y: opts.year, m: m + 2, d: 1 }, opts.year);

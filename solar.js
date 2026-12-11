@@ -8,9 +8,12 @@
   const S = root.SunTimes;
   const NS = "http://www.w3.org/2000/svg";
 
-  const W = 1000;
+  // Drawn at the container's real width (1 unit = 1 px).
+  let W = 1000;
   const M = { top: 10, right: 44, bottom: 30, left: 12 };
-  const PW = W - M.left - M.right;
+  let PW = W - M.left - M.right;
+  const clampN = (v, lo, hi) => Math.round(Math.min(hi, Math.max(lo, v)));
+
   const SLOTS = 144;            // 10-minute slots per day
   const SLOT_MS = 600000;
   const MAX_W = 1000;           // colour scale top (W/m²)
@@ -81,7 +84,7 @@
 
   /** Shared x axis: month separators and names. */
   function monthAxis(svg, grid, year, n, x, top, bottom, labelY) {
-    const MONTHS = root.I18N.months();
+    const MONTHS = root.I18N.monthsFor(PW / 12);
     for (let m = 0; m < 12; m++) {
       const start = (Date.UTC(year, m, 1) - Date.UTC(year, 0, 1)) / 86400000;
       const end = m === 11 ? n : (Date.UTC(year, m + 1, 1) - Date.UTC(year, 0, 1)) / 86400000;
@@ -95,6 +98,8 @@
    * Returns the numbers for the stat tiles.
    */
   function render(heatEl, dailyEl, opts) {
+    W = Math.max(300, Math.round(heatEl.clientWidth || 1000));
+    PW = W - M.left - M.right;
     const data = yearData(opts.year, opts.lat, opts.lon, opts.tz, opts.elev, opts.tl);
     const n = data.days.length;
     const x = (i) => M.left + (i / n) * PW;
@@ -109,7 +114,7 @@
 
     // ---------- Intensity map ----------
     {
-      const H = 330, PH = H - M.top - M.bottom;
+      const H = clampN(W * 0.3, 220, 330), PH = H - M.top - M.bottom;
       const y = (hours) => M.top + PH - (hours / 24) * PH;
       heatEl.innerHTML = "";
       const svg = node("svg", { viewBox: `0 0 ${W} ${H}`, class: "year-chart", role: "img",
@@ -144,7 +149,7 @@
 
     // ---------- Daily energy ----------
     {
-      const H = 260, PH = H - M.top - M.bottom;
+      const H = clampN(W * 0.24, 190, 260), PH = H - M.top - M.bottom;
       const maxV = Math.max(2, Math.ceil(Math.max(...data.days.map((d) => d.sun)) / 2) * 2);
       const y = (v) => M.top + PH - (v / maxV) * PH;
       dailyEl.innerHTML = "";

@@ -18,6 +18,10 @@
     it: { name: "Italiano", locale: "it-IT" },
   };
 
+  // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
+  // so browsers never mix cached old files with new ones.
+  const VERSION = "3";
+
   const DICT = {};
 
   DICT.en = {
@@ -218,7 +222,7 @@
     if (DICT[lang]) return Promise.resolve();
     return new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = `i18n/${lang}.js`;
+      s.src = `i18n/${lang}.js?v=${VERSION}`;
       s.onload = resolve;
       s.onerror = resolve; // fall back to English
       document.head.append(s);
@@ -254,6 +258,12 @@
   /** Short month names, capitalised, without trailing dots. */
   I18N.months = () => Array.from({ length: 12 }, (_, m) =>
     cap(fmt({ month: "short" }).format(new Date(Date.UTC(2026, m, 15))).replace(/\.$/, "")));
+
+  /** One-letter month names, for narrow charts. */
+  I18N.monthsNarrow = () => Array.from({ length: 12 }, (_, m) =>
+    fmt({ month: "narrow" }).format(new Date(Date.UTC(2026, m, 15))).toLocaleUpperCase(I18N.locale));
+  /** Month labels that fit `px` pixels each. */
+  I18N.monthsFor = (px) => (px < 34 ? I18N.monthsNarrow() : I18N.months());
 
   I18N.compass = (az) => I18N.t("compass")[Math.round((((az % 360) + 360) % 360) / 22.5) % 16];
   I18N.cardinal = (i) => I18N.t("compass")[i * 4]; // 0 N, 1 E, 2 S, 3 W
