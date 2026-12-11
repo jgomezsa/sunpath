@@ -725,5 +725,26 @@
   } else {
     setPlace({ ...DEFAULT, ...defaultNames(), isDefault: true, tzApprox: false }, { pan: false });
   }
+  countVisit();
+  }
+
+  // ---------------- Visit counter (GoatCounter) ----------------
+  // Our own call to GoatCounter's /count pixel instead of its count.js, which would also send the full
+  // page address (the chosen coordinates). Sent: page path + shown language, referring page (only the
+  // path when it is this site), title and screen size. No cookies or storage. Off outside the live site.
+
+  function countVisit() {
+    if (location.hostname !== "jgomezsa.github.io") return;
+    let ref = document.referrer;
+    try { const u = new URL(ref); if (u.origin === location.origin) ref = u.origin + u.pathname; } catch { ref = ""; }
+    const q = new URLSearchParams({
+      p: location.pathname + "?lang=" + I18N.lang,
+      t: "Sun Path",
+      r: ref,
+      s: [screen.width, screen.height, window.devicePixelRatio || 1].join(","),
+      rnd: Math.random().toString(36).slice(2),
+    });
+    if (navigator.webdriver) q.set("b", "153");
+    new Image().src = "https://sunpath.goatcounter.com/count?" + q;
   }
 })();
