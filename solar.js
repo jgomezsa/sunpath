@@ -14,7 +14,8 @@
   const SLOTS = 144;            // 10-minute slots per day
   const SLOT_MS = 600000;
   const MAX_W = 1000;           // colour scale top (W/m²)
-  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const t = (k, v) => root.I18N.t(k, v);
+  const nf = (v, d = 0) => root.I18N.nf(v, d);
 
   // Sequential warm ramp: pale (weak) → deep orange (strong).
   const RAMP = [[0, [255, 246, 214]], [0.3, [253, 210, 110]], [0.6, [245, 146, 40]], [0.85, [214, 90, 10]], [1, [150, 52, 4]]];
@@ -80,6 +81,7 @@
 
   /** Shared x axis: month separators and names. */
   function monthAxis(svg, grid, year, n, x, top, bottom, labelY) {
+    const MONTHS = root.I18N.months();
     for (let m = 0; m < 12; m++) {
       const start = (Date.UTC(year, m, 1) - Date.UTC(year, 0, 1)) / 86400000;
       const end = m === 11 ? n : (Date.UTC(year, m + 1, 1) - Date.UTC(year, 0, 1)) / 86400000;
@@ -111,7 +113,7 @@
       const y = (hours) => M.top + PH - (hours / 24) * PH;
       heatEl.innerHTML = "";
       const svg = node("svg", { viewBox: `0 0 ${W} ${H}`, class: "year-chart", role: "img",
-        "aria-label": `Clear-sky solar intensity by hour through ${opts.year}` }, heatEl);
+        "aria-label": t("intensityAria") }, heatEl);
       node("rect", { x: M.left, y: M.top, width: PW, height: PH, class: "heat-bg" }, svg);
 
       const cv = document.createElement("canvas");
@@ -147,7 +149,7 @@
       const y = (v) => M.top + PH - (v / maxV) * PH;
       dailyEl.innerHTML = "";
       const svg = node("svg", { viewBox: `0 0 ${W} ${H}`, class: "year-chart", role: "img",
-        "aria-label": `Clear-sky daily solar energy through ${opts.year}` }, dailyEl);
+        "aria-label": t("energyAria") }, dailyEl);
       const grid = node("g", { class: "grid" }, svg);
       for (let v = 0; v <= maxV; v += 2) {
         node("line", { x1: M.left, x2: M.left + PW, y1: y(v), y2: y(v), class: v === 0 ? "base" : "minor" }, grid);
@@ -162,8 +164,8 @@
 
       // Direct labels near the start of each line.
       const li = Math.round(n * 0.04);
-      text(svg, x(li), y(data.days[li].sun) - 8, "Facing the sun", "series-label");
-      text(svg, x(li), y(data.days[li].flat) - 8, "Flat surface", "series-label");
+      text(svg, x(li), y(data.days[li].sun) - 8, t("facingSun"), "series-label");
+      text(svg, x(li), y(data.days[li].flat) - 8, t("flatSurface"), "series-label");
 
       charts.push({ svg, el: dailyEl, top: M.top, bottom: M.top + PH, slotAt: null, y });
     }
@@ -217,17 +219,17 @@
         if (c.slotAt) {
           const k = Math.max(0, Math.min(SLOTS - 1, c.slotAt(vy)));
           const g = data.ghi[i * SLOTS + k];
-          add(`At ${slotTime(k)}`, g > 0 ? `${Math.round(g)} W/m²` : "sun down");
-          if (g > 0) add("Direct beam", `${Math.round(data.dni[i * SLOTS + k])} W/m²`);
+          add(t("atClock", { t: slotTime(k) }), g > 0 ? `${nf(g)} W/m²` : t("sunDown"));
+          if (g > 0) add(t("directBeam"), `${nf(data.dni[i * SLOTS + k])} W/m²`);
         } else {
           c.dotFlat.setAttribute("cx", x(i + 0.5)); c.dotFlat.setAttribute("cy", c.y(d.flat));
           c.dotSun.setAttribute("cx", x(i + 0.5)); c.dotSun.setAttribute("cy", c.y(d.sun));
           c.dotFlat.setAttribute("visibility", "visible");
           c.dotSun.setAttribute("visibility", "visible");
         }
-        add("Flat surface", `${d.flat.toFixed(2)} kWh/m²`);
-        add("Facing the sun", `${d.sun.toFixed(2)} kWh/m²`);
-        if (d.peak > 0) add("Peak", `${Math.round(d.peak)} W/m² at ${slotTime(d.peakSlot)}`);
+        add(t("flatSurface"), `${nf(d.flat, 2)} kWh/m²`);
+        add(t("facingSun"), `${nf(d.sun, 2)} kWh/m²`);
+        if (d.peak > 0) add(t("peak"), t("peakAt", { w: nf(d.peak), t: slotTime(d.peakSlot) }));
 
         const cr = c.el.getBoundingClientRect();
         const px = evt.clientX - cr.left;

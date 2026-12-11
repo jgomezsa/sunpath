@@ -1,21 +1,28 @@
 (function () {
   "use strict";
   const S = window.SunTimes;
+  const t = (key, vars) => I18N.t(key, vars);
+  const nf = (v, d = 0) => I18N.nf(v, d);
 
   const DEFAULT = {
     lat: 41.65606, lon: -0.87734,
     name: "Zaragoza", region: "Aragon, Spain", tz: "Europe/Madrid", elev: 214,
   };
+  // The default place's region in each language (places picked later come from the services in the chosen language).
+  const DEFAULT_REGION = {
+    en: "Aragon, Spain", es: "Aragón, España", fr: "Aragon, Espagne",
+    pt: "Aragão, Espanha", de: "Aragonien, Spanien", it: "Aragona, Spagna",
+  };
 
   const ROWS = [
-    { label: "Today", days: 0 },
-    { label: "1 day", days: 1 },
-    { label: "1 week", days: 7 },
-    { label: "2 weeks", days: 14 },
-    { label: "1 month", months: 1 },
-    { label: "2 months", months: 2 },
-    { label: "3 months", months: 3 },
-    { label: "6 months", months: 6 },
+    { label: "today", days: 0 },
+    { label: "row1d", days: 1 },
+    { label: "row1w", days: 7 },
+    { label: "row2w", days: 14 },
+    { label: "row1m", months: 1 },
+    { label: "row2m", months: 2 },
+    { label: "row3m", months: 3 },
+    { label: "row6m", months: 6 },
   ];
 
   const state = {
@@ -63,7 +70,7 @@
 
   function searchPlaces(query) {
     const u = new URL("https://geocoding-api.open-meteo.com/v1/search");
-    u.search = new URLSearchParams({ name: query, count: 10, language: "en", format: "json" });
+    u.search = new URLSearchParams({ name: query, count: 10, language: I18N.lang, format: "json" });
     return getJson(u).then((j) => j.results || []);
   }
 
@@ -78,7 +85,7 @@
   /** City/town/village name at that point, or null when it isn't in one. */
   async function reverseGeocode(lat, lon) {
     const u = new URL("https://nominatim.openstreetmap.org/reverse");
-    u.search = new URLSearchParams({ format: "jsonv2", lat, lon, zoom: 14,"accept-language": "en" });
+    u.search = new URLSearchParams({ format: "jsonv2", lat, lon, zoom: 14, "accept-language": I18N.lang });
     const j = await getJson(u);
     const a = j.address || {};
     const name = a.city || a.town || a.village || a.hamlet;
@@ -103,7 +110,7 @@
     const token = ++pickToken;
     marker.setLatLng([lat, lon]);
     el.title.textContent = formatCoords(lat, lon);
-    el.meta.textContent = "Looking up place and time zone…";
+    el.meta.textContent = t("lookingUp");
 
     const [geo, tz] = await Promise.allSettled([reverseGeocode(lat, lon), lookupTimezone(lat, lon)]);
     if (token !== pickToken) return; // a newer pick superseded this one
@@ -137,7 +144,7 @@
     const q = el.search.value.trim();
     const coords = parseCoords(q);
     if (coords) {
-      showResults([{ coords, label: formatCoords(coords.lat, coords.lon), sub: "Go to these coordinates" }]);
+      showResults([{ coords, label: formatCoords(coords.lat, coords.lon), sub: t("goToCoords") }]);
       return;
     }
     if (q.length < 2) return hideResults();
@@ -153,14 +160,14 @@
         result: r,
         label: r.name,
         sub: [r.admin1, r.country].filter(Boolean).join(", ") +
-             (r.population ? ` · pop. ${r.population.toLocaleString("en")}` : ""),
+             (r.population ? ` · ${t("population", { n: r.population.toLocaleString(I18N.locale) })}` : ""),
       })));
     } catch {
-      if (token === searchToken) showResults([], "Search is unavailable right now.");
+      if (token === searchToken) showResults([], t("searchUnavailable"));
     }
   }
 
-  function showResults(list, emptyText = "No places found.") {
+  function showResults(list, emptyText = t("noPlaces")) {
     items = list;
     active = list.length ? 0 : -1;
     el.results.innerHTML = "";
@@ -222,7 +229,7 @@
   el.search.addEventListener("blur", () => setTimeout(hideResults, 100));
 
   el.locate.addEventListener("click", () => {
-    if (!navigator.geolocation) return showStatus("Your browser can't share its location.");
+    if (!navigator.geolocation) return showStatus(t("noGeolocation"));
     el.locate.disabled = true;
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -232,7 +239,7 @@
       },
       () => {
         el.locate.disabled = false;
-        showStatus("Couldn't get your location (permission denied or unavailable).");
+        showStatus(t("geolocationFailed"));
       },
       { timeout: 10000 },
     );
@@ -274,18 +281,16 @@
     // Offset in effect at midday of the selected day (local noon ≈ 12:00 UTC − offset).
     const offset = S.offsetMinutes(Date.UTC(ref.y, ref.m - 1, ref.d, 12) - S.offsetMinutes(Date.UTC(ref.y, ref.m - 1, ref.d, 12), p.tz) * 60000, p.tz);
     el.meta.textContent = [
-      p.name ? formatCoords(p.lat, p.lon) : "Not in a named city or town",
-      `Time zone ${p.tz.replace(/_/g, " ")} (UTC${formatOffset(offset)} on this day)`,
+      p.name ? formatCoords(p.lat, p.lon) : t("notInCity"),
+      t("timeZoneLine", { tz: p.tz.replace(/_/g, " "), offset: formatOffset(offset) }),
     ].join(" · ");
-    showStatus(p.tzApprox
-      ? "Time zone couldn't be looked up; times use an approximate zone from the longitude, without daylight saving."
-      : "");
+    showStatus(p.tzApprox ? t("timeZoneApprox") : "");
 
     const isToday = !state.refDate || sameDay(state.refDate, today);
     updateUrl();
     el.refdate.value = isoDate(ref);
     el.resetDate.disabled = isToday;
-    el.dayName.textContent = (isToday ? "Today · " : "") + longDateFmt.format(new Date(Date.UTC(ref.y, ref.m - 1, ref.d)));
+    el.dayName.textContent = (isToday ? `${t("today")} · ` : "") + I18N.dateLong(ref);
     renderSummary(S.dayInfo(ref, p.lat, p.lon, p.tz));
     renderChart(p, ref, today);
     renderSunPath(p, ref, isToday);
@@ -294,7 +299,7 @@
 
     const days = ROWS.map((r, i) => {
       const date = r.months ? S.addMonths(ref, state.dir * r.months) : S.addDays(ref, state.dir * r.days);
-      const label = i === 0 ? (isToday ? "Today" : "Selected") : `${state.dir > 0 ? "+" : "−"}${r.label}`;
+      const label = i === 0 ? t(isToday ? "today" : "selected") : `${state.dir > 0 ? "+" : "−"}${t(r.label)}`;
       return { label, info: S.dayInfo(date, p.lat, p.lon, p.tz) };
     });
     const base = days[0].info;
@@ -334,14 +339,11 @@
       fmt: (ev, kind) => ev.always ? polarText(ev, kind !== "sun")
         : `${pad(ev.hh)}:${pad(ev.mm)}${ev.dayOffset > 0 ? "*" : ev.dayOffset < 0 ? "†" : ""}`,
     });
-    $("chart-title").textContent = "Year graph";
     const elapsed = ((res.dayOfYear - 1) / res.daysInYear) * 100;
-    $("chart-info").innerHTML = "";
-    $("chart-info").append(
-      `Selected day: ${formatDate(ref)} · Day of year ${res.dayOfYear} of ${res.daysInYear} · ` +
-      `Elapsed ${elapsed.toFixed(1)}% · Remaining ${(100 - elapsed).toFixed(1)}%. ` +
-      "Hover to read any day, click to select it. Steps in the bands are daylight-saving clock changes.",
-    );
+    $("chart-info").textContent = t("chartInfo", {
+      date: formatDate(ref), n: res.dayOfYear, total: res.daysInYear,
+      elapsed: nf(elapsed, 1), remaining: nf(100 - elapsed, 1),
+    });
   }
 
   // Colour bar for the intensity legend, built from the chart's own ramp.
@@ -356,17 +358,14 @@
       selected: ref, today, fmtDate: formatDate,
       onSelect: (date) => { state.refDate = date; render(); },
     });
-    $("solar-title").textContent = "Solar energy";
-
-    const dayLabel = isToday ? "Today" : formatDate(ref);
-    const nf = (v, d) => v.toLocaleString("en", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const day = isToday ? t("today") : formatDate(ref);
     const tiles = [
-      [`${dayLabel} · flat surface`, `${nf(res.day.flat, 2)} kWh/m²`, ""],
-      [`${dayLabel} · facing the sun`, `${nf(res.day.sun, 2)} kWh/m²`, ""],
-      [`${dayLabel} · peak`, res.day.peak > 0 ? `${Math.round(res.day.peak)} W/m²` : "—",
-        res.day.peak > 0 ? `at ${res.day.peakTime}` : "sun doesn't rise"],
-      ["Per year · flat surface", `${nf(res.year.flat, 0)} kWh/m²`, `avg ${nf(res.year.flat / 365, 2)} per day`],
-      ["Per year · facing the sun", `${nf(res.year.sun, 0)} kWh/m²`, `avg ${nf(res.year.sun / 365, 2)} per day`],
+      [t("tileFlat", { day }), `${nf(res.day.flat, 2)} kWh/m²`, ""],
+      [t("tileSun", { day }), `${nf(res.day.sun, 2)} kWh/m²`, ""],
+      [t("tilePeak", { day }), res.day.peak > 0 ? `${nf(res.day.peak)} W/m²` : "—",
+        res.day.peak > 0 ? t("atTime", { t: res.day.peakTime }) : t("sunDoesntRise")],
+      [t("perYearFlat"), `${nf(res.year.flat)} kWh/m²`, t("avgPerDay", { v: nf(res.year.flat / 365, 2) })],
+      [t("perYearSun"), `${nf(res.year.sun)} kWh/m²`, t("avgPerDay", { v: nf(res.year.sun / 365, 2) })],
     ];
     const box = $("solar-stats");
     box.innerHTML = "";
@@ -434,28 +433,27 @@
 
     pvEl.tilt.value = pv.tilt;
     pvEl.az.value = pv.az;
-    pvEl.tiltOut.textContent = `${pv.tilt}°${pv.tilt === 0 ? " (flat)" : pv.tilt === 90 ? " (vertical)" : ""}`;
-    pvEl.azOut.textContent = `${pv.az}° ${SunPath.compass(pv.az)}`;
+    pvEl.tiltOut.textContent = `${pv.tilt}°${pv.tilt === 0 ? ` ${t("flatNote")}` : pv.tilt === 90 ? ` ${t("verticalNote")}` : ""}`;
+    pvEl.azOut.textContent = `${pv.az}° ${I18N.compass(pv.az)}`;
     pvEl.presets.forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === pv.mode));
     pvEl.custom.hidden = pv.mode !== "custom";
 
     const res = SolarPanel.render($("pv-monthly"), $("pv-day"), { ...base, date: ref, tilt: pv.tilt, az: pv.az });
-    $("pv-day-title").firstChild.textContent = `${isToday ? "Today" : formatDate(ref)}, hour by hour `;
+    $("pv-day-title").textContent = t("dayHourByHour", { day: isToday ? t("today") : formatDate(ref) });
 
     const allDay = pv.win[0] === 0 && pv.win[1] === 24;
     const hours = allDay ? "" : ` · ${pad(pv.win[0])}–${pad(pv.win[1])} h`;
     const vsFlat = (res.panel.year / res.flat.year - 1) * 100;
-    const nf = (v, d) => v.toLocaleString("en", { minimumFractionDigits: d, maximumFractionDigits: d });
     const tiles = [
-      [`Per year${hours}`, `${nf(res.panel.year, 0)} kWh/m²`,
-        `≈ ${nf(res.panel.year * 0.2, 0)} kWh of electricity per m²`, ""],
-      ["Compared with flat", `${vsFlat >= 0 ? "+" : "−"}${nf(Math.abs(vsFlat), 0)}%`,
-        `flat surface: ${nf(res.flat.year, 0)} kWh/m²`, vsFlat >= 0 ? "up" : "down"],
-      ["Of the maximum possible", `${nf((res.panel.year / res.sun.year) * 100, 0)}%`,
-        `facing the sun: ${nf(res.sun.year, 0)} kWh/m²`, ""],
-      ["Worst month", `${res.lowest.month} · ${nf(res.lowest.value, 2)}`, "kWh/m² per day", ""],
-      [`${isToday ? "Today" : formatDate(ref)}${hours}`, `${nf(res.day.panel, 2)} kWh/m²`,
-        `flat ${nf(res.day.flat, 2)} · facing the sun ${nf(res.day.sun, 2)}`, ""],
+      [`${t("perYear")}${hours}`, `${nf(res.panel.year)} kWh/m²`,
+        t("electricity", { v: nf(res.panel.year * 0.2) }), ""],
+      [t("vsFlat"), `${vsFlat >= 0 ? "+" : "−"}${nf(Math.abs(vsFlat))}%`,
+        t("flatSurfaceValue", { v: nf(res.flat.year) }), vsFlat >= 0 ? "up" : "down"],
+      [t("ofMaximum"), `${nf((res.panel.year / res.sun.year) * 100)}%`,
+        t("facingSunValue", { v: nf(res.sun.year) }), ""],
+      [t("worstMonth"), `${I18N.months()[res.lowest.month]} · ${nf(res.lowest.value, 2)}`, t("perDayUnit"), ""],
+      [`${isToday ? t("today") : formatDate(ref)}${hours}`, `${nf(res.day.panel, 2)} kWh/m²`,
+        t("dayNote", { a: nf(res.day.flat, 2), b: nf(res.day.sun, 2) }), ""],
     ];
     const box = $("pv-stats");
     box.innerHTML = "";
@@ -478,10 +476,10 @@
     const mk = (date, cls, label, labelEvery = 0) =>
       ({ date, cls, label, labelEvery, info: S.dayInfo(date, p.lat, p.lon, p.tz) });
     const paths = [
-      mk({ y, m: 3, d: 20 }, "p-eq", "Equinox (20 Mar)"),
-      mk({ y, m: 12, d: 21 }, "p-dec", "December solstice (21 Dec)"),
-      mk({ y, m: 6, d: 21 }, "p-jun", "June solstice (21 Jun)"),
-      mk(ref, "p-sel", isToday ? "Today" : formatDate(ref), 3),
+      mk({ y, m: 3, d: 20 }, "p-eq", `${t("equinox")} (${I18N.dayMonth({ y, m: 3, d: 20 })})`),
+      mk({ y, m: 12, d: 21 }, "p-dec", `${t("decemberSolstice")} (${I18N.dayMonth({ y, m: 12, d: 21 })})`),
+      mk({ y, m: 6, d: 21 }, "p-jun", `${t("juneSolstice")} (${I18N.dayMonth({ y, m: 6, d: 21 })})`),
+      mk(ref, "p-sel", isToday ? t("today") : formatDate(ref), 3),
     ];
     const fmtTime = (ev) => `${pad(ev.hh)}:${pad(ev.mm)}${ev.dayOffset > 0 ? "*" : ev.dayOffset < 0 ? "†" : ""}`;
 
@@ -493,8 +491,8 @@
       analemma: { samples, minutes: an.minutes },
     });
     SunPath.renderAnalemma($("analemma"), { samples, minutes: an.minutes, lon: p.lon, selected: ref, fmtDate: formatDate });
-    $("an-time-out").textContent = `${pad(Math.floor(an.minutes / 60))}:${pad(an.minutes % 60)}${an.dst ? "" : " (winter time)"}`;
-    $("sunpath-title").textContent = `Sun path · ${isToday ? "today" : formatDate(ref)}`;
+    $("an-time-out").textContent = `${pad(Math.floor(an.minutes / 60))}:${pad(an.minutes % 60)}${an.dst ? "" : ` ${t("winterTime")}`}`;
+    $("sunpath-title").textContent = `${t("sunPath")} · ${isToday ? t("todayLower") : formatDate(ref)}`;
 
     // Side table: selected day first, then the reference days.
     const tbody = $("sunpath-rows");
@@ -509,14 +507,14 @@
         const td = document.createElement("td");
         if (!ev) {
           const alt = S.sunPosition(path.info.noon.ms, p.lat, p.lon).alt;
-          td.textContent = `${alt.toFixed(1)}°`;
+          td.textContent = `${nf(alt, 1)}°`;
         } else if (ev.always) {
           td.textContent = polarText(ev, false);
         } else {
           const az = S.sunPosition(ev.ms, p.lat, p.lon).az;
           td.textContent = fmtTime(ev);
           const small = document.createElement("small");
-          small.textContent = `${az.toFixed(0)}° ${SunPath.compass(az)}`;
+          small.textContent = `${nf(az)}° ${I18N.compass(az)}`;
           td.append(small);
         }
         tr.append(td);
@@ -543,12 +541,12 @@
 
   function renderSummary(info) {
     const cards = [
-      ["Dawn", info.dawn, "c-dawn"],
-      ["Sunrise", info.sunrise, "c-sun"],
-      ["Solar noon", info.noon, ""],
-      ["Sunset", info.sunset, "c-sun"],
-      ["Dusk", info.dusk, "c-dusk"],
-      ["Daylight", info.daylight, ""],
+      [t("dawn"), info.dawn, "c-dawn"],
+      [t("sunrise"), info.sunrise, "c-sun"],
+      [t("solarNoon"), info.noon, ""],
+      [t("sunset"), info.sunset, "c-sun"],
+      [t("dusk"), info.dusk, "c-dusk"],
+      [t("daylight"), info.daylight, ""],
     ];
     el.summary.innerHTML = "";
     for (const [name, v, cls] of cards) {
@@ -558,7 +556,7 @@
       span.textContent = name;
       const b = document.createElement("b");
       if ("minutes" in v) {
-        b.textContent = `${Math.floor(v.minutes / 60)} h ${pad(v.minutes % 60)} min`;
+        b.textContent = t("hoursMinutes", { h: Math.floor(v.minutes / 60), m: pad(v.minutes % 60) });
       } else if (v.always) {
         b.textContent = polarText(v, cls !== "c-sun");
       } else {
@@ -572,8 +570,8 @@
 
   /** Label for an event that doesn't happen (polar day/night, white nights). */
   function polarText(ev, twilight) {
-    if (twilight) return ev.always === "up" ? "no darkness" : "no twilight";
-    return ev.always === "up" ? "never sets" : "never rises";
+    if (twilight) return t(ev.always === "up" ? "noDarkness" : "noTwilight");
+    return t(ev.always === "up" ? "neverSets" : "neverRises");
   }
 
   function timeCell(ev, cls) {
@@ -597,7 +595,7 @@
   function lengthCell(span) {
     const td = document.createElement("td");
     td.textContent = `${Math.floor(span.minutes / 60)}:${pad(span.minutes % 60)}`;
-    if (span.always) td.title = span.always === "up" ? "Sun up all day" : "Sun down all day";
+    if (span.always) td.title = t(span.always === "up" ? "sunUpAllDay" : "sunDownAllDay");
     return td;
   }
 
@@ -605,9 +603,9 @@
     const td = document.createElement("td");
     if (isBase) return td;
     const diff = span.minutes - base.minutes;
-    if (diff === 0) { td.textContent = "same"; return td; }
+    if (diff === 0) { td.textContent = t("same"); return td; }
     const a = Math.abs(diff);
-    td.textContent = `${pad(Math.floor(a / 60))}:${pad(a % 60)} ${diff > 0 ? "longer" : "shorter"}`;
+    td.textContent = t(diff > 0 ? "longer" : "shorter", { t: `${pad(Math.floor(a / 60))}:${pad(a % 60)}` });
     td.className = diff > 0 ? "longer" : "shorter";
     return td;
   }
@@ -627,6 +625,7 @@
     if (p.tzApprox) q.set("approx", "1");
     if (p.elev) q.set("elev", Math.round(p.elev));
     if (state.refDate) q.set("date", isoDate(state.refDate));
+    if (state.langInUrl) q.set("lang", I18N.lang);
     history.replaceState(null, "", `?${q}${location.hash}`);
   }
 
@@ -652,7 +651,7 @@
   }
 
   function formatCoords(lat, lon) {
-    return `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(4)}° ${lon >= 0 ? "E" : "W"}`;
+    return `${nf(Math.abs(lat), 4)}° ${I18N.cardinal(lat >= 0 ? 0 : 2)}, ${nf(Math.abs(lon), 4)}° ${I18N.cardinal(lon >= 0 ? 1 : 3)}`;
   }
 
   function formatOffset(min) {
@@ -661,11 +660,7 @@
     return `${s}${Math.floor(a / 60)}${a % 60 ? ":" + pad(a % 60) : ""}`;
   }
 
-  const dateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  const longDateFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  function formatDate(d) {
-    return dateFmt.format(new Date(Date.UTC(d.y, d.m - 1, d.d)));
-  }
+  const formatDate = (d) => I18N.dateShort(d);
 
   const isoDate = (d) => `${String(d.y).padStart(4, "0")}-${pad(d.m)}-${pad(d.d)}`;
   const sameDay = (a, b) => a.y === b.y && a.m === b.m && a.d === b.d;
@@ -673,7 +668,31 @@
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const wrapLon = (lon) => ((((lon + 180) % 360) + 360) % 360) - 180;
 
+  // ---------------- Language ----------------
+
+  const langSel = $("lang");
+  for (const [code, { name }] of Object.entries(I18N.LANGS)) langSel.add(new Option(name, code));
+  state.langInUrl = new URLSearchParams(location.search).has("lang");
+
+  function updateLegalLink() {
+    $("legal-link").href = I18N.lang === "en" ? "legal.html" : `legal.${I18N.lang}.html`;
+  }
+
+  langSel.addEventListener("change", async () => {
+    await I18N.set(langSel.value);
+    state.langInUrl = true;
+    updateLegalLink();
+    if (state.place?.isDefault) state.place.region = DEFAULT_REGION[I18N.lang] || DEFAULT.region;
+    if (state.place) { updateUrl(); render(); }
+  });
+
   // ---------------- Start ----------------
+
+  I18N.ready.then(start);
+
+  function start() {
+  langSel.value = I18N.lang;
+  updateLegalLink();
 
   const urlDate = new URLSearchParams(location.search).get("date");
   const dm = urlDate && urlDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -687,6 +706,7 @@
     map.setView([fromUrl.lat, fromUrl.lon], 8);
     pickPoint(fromUrl.lat, fromUrl.lon);
   } else {
-    setPlace({ ...DEFAULT, tzApprox: false }, { pan: false });
+    setPlace({ ...DEFAULT, region: DEFAULT_REGION[I18N.lang] || DEFAULT.region, isDefault: true, tzApprox: false }, { pan: false });
+  }
   }
 })();

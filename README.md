@@ -15,6 +15,9 @@ and clear-sky solar energy and solar-panel estimates for any place on Earth.
   or for the worst month), and only count the hours that matter to you.
 - Sun path diagram with the solstices, the equinox and the analemma for any time of day.
 
+Available in English, Spanish, French, Portuguese, German and Italian: the page picks your browser's language
+and has a selector in the top-right corner.
+
 All calculations run in the browser: the NOAA solar position algorithm for the sun, and the
 Ineichen–Perez clear-sky model for irradiance.
 
@@ -30,9 +33,9 @@ and open http://localhost:8765/.
 
 ## Data and licences
 
-- Code: MIT licence, see [LICENSE](LICENSE).
+- Code and texts: © 2026 jgomezsa. All rights reserved. No licence is granted to copy, modify or redistribute this code.
 - Map data and reverse geocoding: © OpenStreetMap contributors (ODbL), Nominatim.
 - Place search, time zones and elevation: Open-Meteo.com (CC BY 4.0), based on GeoNames.
 - Map library: Leaflet 1.9.4 (BSD 2-Clause), included in `vendor/leaflet/`.
 
-See [legal.html](legal.html) for the legal notice, privacy and cookie information.
+See [legal.html](legal.html) for the legal notice, privacy and cookie information (also in each supported language: `legal.es.html`, `legal.fr.html`, …).

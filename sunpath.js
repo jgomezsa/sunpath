@@ -7,6 +7,11 @@
   const S = root.SunTimes;
   const NS = "http://www.w3.org/2000/svg";
 
+  const t = (k, v) => root.I18N.t(k, v);
+  const nf = (v, d = 0) => root.I18N.nf(v, d);
+  const compass = (az) => root.I18N.compass(az);
+  const cardinalAt = (az) => (az % 90 === 0 ? root.I18N.cardinal(az / 90) : null);
+
   const SIZE = 620;
   const C = SIZE / 2;
   const R = 236;             // horizon radius
@@ -149,7 +154,7 @@
   function render(container, opts) {
     container.innerHTML = "";
     const svg = node("svg", { viewBox: `0 0 ${SIZE} ${SIZE}`, class: "sunpath-svg", role: "img",
-      "aria-label": "Sun path diagram" }, container);
+      "aria-label": t("sunPathAria") }, container);
 
     // Sky below and above the horizon.
     node("circle", { cx: C, cy: C, r: rOf(MIN_ALT), class: "sp-below" }, svg);
@@ -163,7 +168,7 @@
       const [x, y] = xy(0, az);
       node("line", { x1: C, y1: C, x2: x, y2: y }, grid);
       const [lx, ly] = xy(MIN_ALT - 4.5, az);
-      const name = { 0: "N", 90: "E", 180: "S", 270: "W" }[az];
+      const name = cardinalAt(az);
       text(svg, lx, ly + 5, name || `${az}°`, name ? "sp-cardinal" : "sp-az");
     }
     node("circle", { cx: C, cy: C, r: R, class: "sp-horizon" }, svg);
@@ -232,7 +237,7 @@
         const [x, y] = xy(pos.alt, pos.az);
         const sun = node("circle", { cx: x, cy: y, r: 9, class: "sp-now" }, svg);
         node("title", {}, sun).textContent =
-          `Sun now: altitude ${pos.alt.toFixed(1)}°, azimuth ${pos.az.toFixed(0)}° (${compass(pos.az)})`;
+          t("sunNowTitle", { alt: nf(pos.alt, 1), az: nf(pos.az), dir: compass(pos.az) });
       }
     }
 
@@ -261,9 +266,9 @@
       const title = document.createElement("strong");
       title.textContent = `${p.label} · ${String(s.hh).padStart(2, "0")}:${String(s.mm).padStart(2, "0")}`;
       const l1 = document.createElement("div");
-      l1.textContent = `Altitude ${s.alt.toFixed(1)}°${s.alt < 0 ? " (below horizon)" : ""}`;
+      l1.textContent = `${t("altitudeValue", { v: nf(s.alt, 1) })}${s.alt < 0 ? ` ${t("belowHorizon")}` : ""}`;
       const l2 = document.createElement("div");
-      l2.textContent = `Azimuth ${s.az.toFixed(0)}° (${compass(s.az)})`;
+      l2.textContent = t("azimuthValue", { v: nf(s.az), dir: compass(s.az) });
       tip.append(title, l1, l2);
       const cr = container.getBoundingClientRect();
       const px = evt.clientX - cr.left;
@@ -296,7 +301,7 @@
     if (!pts.length) {
       const p = document.createElement("p");
       p.className = "notes";
-      p.textContent = "At this time the sun is well below the horizon all year.";
+      p.textContent = t("analemmaBelow");
       container.append(p);
       return;
     }
@@ -325,7 +330,7 @@
     const inView = ([x, y]) => x >= 0 && x <= VW && y >= 0 && y <= VH;
 
     const svg = node("svg", { viewBox: `0 0 ${VW} ${VH}`, class: "sunpath-svg analemma-svg", role: "img",
-      "aria-label": "Analemma: the sun's position at the same time every day of the year" }, container);
+      "aria-label": t("analemmaAria") }, container);
     const clipId = `an-clip-${Math.random().toString(36).slice(2, 8)}`;
     const defs = node("defs", {}, svg);
     node("rect", { x: 0, y: 0, width: VW, height: VH, rx: 8 }, node("clipPath", { id: clipId }, defs));
@@ -375,9 +380,9 @@
       if (vis.length && az % 20 === 0) {
         const bottom = vis.reduce((a, b) => (b[1] > a[1] ? b : a));
         if (bottom[0] > 24 && bottom[0] < VW - 24) {
-          const name = { 0: "N", 90: "E", 180: "S", 270: "W" }[az];
-          const t = node("text", { x: bottom[0], y: Math.min(VH - 6, bottom[1] - 4), class: "an-tick", "text-anchor": "middle" }, labels);
-          t.textContent = name ? `${az}° ${name}` : `${az}°`;
+          const name = cardinalAt(az);
+          const lbl = node("text", { x: bottom[0], y: Math.min(VH - 6, bottom[1] - 4), class: "an-tick", "text-anchor": "middle" }, labels);
+          lbl.textContent = name ? `${az}° ${name}` : `${az}°`;
         }
       }
     }
@@ -400,7 +405,7 @@
 
     // Month marks (1st of each month) with labels pushed away from the figure's centre.
     const cx = V.reduce((a, b) => a + b.v[0], 0) / V.length, cy = V.reduce((a, b) => a + b.v[1], 0) / V.length;
-    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS = root.I18N.months();
     const sel = V.find(({ s }) => s.date.m === opts.selected.m && s.date.d === opts.selected.d);
     // Spots labels must avoid: placed labels, the selected-day dot.
     const taken = sel ? [[sel.v[0], sel.v[1] + 4]] : [];
@@ -444,10 +449,10 @@
       title.textContent = `${opts.fmtDate(s.date)} · ${hm(opts.minutes)}`;
       tip.append(title);
       for (const line of [
-        `Altitude ${s.alt.toFixed(1)}°${s.alt < 0 ? " (below horizon)" : ""}`,
-        `Azimuth ${s.az.toFixed(1)}° (${compass(s.az)})`,
-        `Sundial time ${hm(solar)}`,
-        `Sun ${Math.abs(s.eot).toFixed(1)} min ${s.eot >= 0 ? "ahead of" : "behind"} mean time`,
+        `${t("altitudeValue", { v: nf(s.alt, 1) })}${s.alt < 0 ? ` ${t("belowHorizon")}` : ""}`,
+        t("azimuthValue", { v: nf(s.az, 1), dir: compass(s.az) }),
+        t("sundialTime", { t: hm(solar) }),
+        t(s.eot >= 0 ? "sunAhead" : "sunBehind", { m: nf(Math.abs(s.eot), 1) }),
       ]) {
         const d = document.createElement("div");
         d.textContent = line;
@@ -462,10 +467,6 @@
     svg.addEventListener("pointerleave", () => { tip.hidden = true; marker.setAttribute("visibility", "hidden"); });
   }
 
-  const POINTS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
-  function compass(az) {
-    return POINTS[Math.round(az / 22.5) % 16];
-  }
 
   root.SunPath = { render, compass, analemmaSamples, renderAnalemma };
 })(globalThis);

@@ -8,8 +8,16 @@
 </head>
 <body>
   <header class="top">
-    <h1><a href="./" class="home">☀ Daywheel</a></h1>
+    <h1><a href="./?lang=en" class="home">☀ Daywheel</a></h1>
     <p class="tagline">Legal notice, privacy, cookies and licences</p>
+    <nav class="lang-links" aria-label="Language">
+      <a href="legal.html" hreflang="en" aria-current="page">English</a>
+      <a href="legal.es.html" hreflang="es">Español</a>
+      <a href="legal.fr.html" hreflang="fr">Français</a>
+      <a href="legal.pt.html" hreflang="pt">Português</a>
+      <a href="legal.de.html" hreflang="de">Deutsch</a>
+      <a href="legal.it.html" hreflang="it">Italiano</a>
+    </nav>
   </header>
 
   <main class="legal">
@@ -47,6 +55,8 @@
           Nothing you choose is sent to the publisher.</li>
         <li>The place and day you select are written into the page address (for example <code>?lat=…&amp;lon=…</code>)
           so you can bookmark or share a view. That address stays in your browser unless you share it.</li>
+        <li>The page language is chosen from your browser's language settings. If you pick another language,
+          your choice is only kept in the page address (<code>?lang=…</code>), not stored on your device.</li>
         <li><strong>"My location"</strong> is only used when you press that button and your browser asks for, and gets,
           your permission. Your position is used to move the map and is then handled like a point clicked on the map
           (see below). It is not stored.</li>
@@ -120,8 +130,10 @@
     <section id="licences">
       <h2>5. Licences &amp; attributions</h2>
       <ul>
-        <li><strong>Daywheel's source code</strong> is © 2026 jgomezsa and released under the
-          <a href="https://github.com/jgomezsa/sunpath/blob/main/LICENSE">MIT licence</a>.</li>
+        <li><strong>Daywheel's source code and texts</strong> are © 2026 jgomezsa. All rights reserved.
+          The code can be viewed on <a href="https://github.com/jgomezsa/sunpath">GitHub</a>, but no licence is granted
+          to copy, modify or redistribute it, beyond what GitHub's Terms of Service allow (viewing and forking on GitHub).
+          Third-party components keep their own licences, listed below.</li>
         <li><strong>Map data and place names</strong>: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>,
           available under the Open Database Licence (ODbL).</li>
         <li><strong>Place search, time zones and elevation</strong>: <a href="https://open-meteo.com/">Open-Meteo.com</a>,
@@ -156,7 +168,7 @@
       </p>
     </section>
 
-    <p class="back"><a href="./">← Back to Daywheel</a></p>
+    <p class="back"><a href="./?lang=en">← Back to Daywheel</a></p>
   </main>
 </body>
 </html>

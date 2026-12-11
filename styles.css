@@ -395,3 +395,14 @@ sup { font-size: .7em; }
 .legal-table th, .legal-table td { text-align: left; white-space: normal; vertical-align: top; }
 .legal .back { margin-top: 28px; }
 .legal a { color: var(--accent); }
+.lang-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .9rem; }
+.lang-links a { color: var(--muted); }
+.lang-links a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+/* ---------- Language selector ---------- */
+.lang-select { margin-left: auto; }
+.lang-select select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#table thead th { white-space: normal; line-height: 1.2; }
+td.longer, td.shorter { white-space: normal; line-height: 1.2; min-width: 5.5em; }
+#table th, #table td { padding: 7px 8px; }

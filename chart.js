@@ -11,7 +11,7 @@
   const M = { top: 12, right: 44, bottom: 30, left: 12 };
   const PW = W - M.left - M.right;
   const PH = H - M.top - M.bottom;
-  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const t = (k, v) => root.I18N.t(k, v);
   const BANDS = ["dawn", "sun", "dusk"];
 
   let cache = { key: "", days: null };
@@ -123,7 +123,7 @@
     container.innerHTML = "";
 
     const svg = node("svg", { viewBox: `0 0 ${W} ${H}`, class: "year-chart", role: "img",
-      "aria-label": `Daylight, dawn and dusk through ${opts.year}` }, container);
+      "aria-label": t("yearGraphAria") }, container);
 
     node("rect", { x: M.left, y: M.top, width: PW, height: PH, class: "b-night" }, svg);
     const bands = node("g", {}, svg);
@@ -138,6 +138,7 @@
         t.textContent = `${String(h).padStart(2, "0")}:00`;
       }
     }
+    const MONTHS = root.I18N.months();
     for (let m = 0; m < 12; m++) {
       const start = dayIndex({ y: opts.year, m: m + 1, d: 1 }, opts.year);
       const end = m === 11 ? n : dayIndex({ y: opts.year, m: m + 2, d: 1 }, opts.year);
@@ -180,7 +181,7 @@
       const title = document.createElement("strong");
       title.textContent = opts.fmtDate(d.date);
       tip.append(title);
-      for (const [label, ev, cls] of [["Dawn", d.dawn, "dawn"], ["Sunrise", d.sunrise, "sun"], ["Sunset", d.sunset, "sun"], ["Dusk", d.dusk, "dusk"]]) {
+      for (const [label, ev, cls] of [[t("dawn"), d.dawn, "dawn"], [t("sunrise"), d.sunrise, "sun"], [t("sunset"), d.sunset, "sun"], [t("dusk"), d.dusk, "dusk"]]) {
         const row = document.createElement("div");
         row.innerHTML = `<i class="sw b-${cls}"></i>`;
         row.append(`${label} `);
@@ -190,7 +191,7 @@
         tip.append(row);
       }
       const len = document.createElement("div");
-      len.textContent = `Daylight ${Math.floor(d.daylight.minutes / 60)} h ${String(d.daylight.minutes % 60).padStart(2, "0")} min`;
+      len.textContent = `${t("daylight")} ${t("hoursMinutes", { h: Math.floor(d.daylight.minutes / 60), m: String(d.daylight.minutes % 60).padStart(2, "0") })}`;
       tip.append(len);
 
       const cr = container.getBoundingClientRect();

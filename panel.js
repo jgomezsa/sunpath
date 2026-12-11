@@ -11,7 +11,8 @@
   const RAD = Math.PI / 180;
   const ALBEDO = 0.2;
   const STEP_MIN = 20; // sampling for yearly figures
-  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const t = (k, v) => root.I18N.t(k, v);
+  const nf = (v, d = 0) => root.I18N.nf(v, d);
 
   // ---------- Physics ----------
 
@@ -162,9 +163,10 @@
 
   /** Monthly bars (panel) with flat and facing-sun lines for comparison. */
   function monthlyChart(el, panel, flat, sun) {
+    const MONTHS = root.I18N.months();
     el.innerHTML = "";
     const svg = node("svg", { viewBox: `0 0 ${W} ${H}`, class: "year-chart", role: "img",
-      "aria-label": "Average daily sunlight per month on the panel" }, el);
+      "aria-label": t("monthlyAria") }, el);
     const max = Math.max(...sun, ...panel, 0.1);
     const step = niceStep(max);
     const top = Math.ceil(max / step) * step;
@@ -175,7 +177,7 @@
     const grid = node("g", { class: "grid" }, svg);
     for (let v = 0; v <= top + 1e-9; v += step) {
       node("line", { x1: M.left, x2: M.left + PW, y1: y(v), y2: y(v), class: v === 0 ? "base" : "minor" }, grid);
-      text(svg, M.left + PW + 6, y(v) + 4, String(+v.toFixed(1)), "tick");
+      text(svg, M.left + PW + 6, y(v) + 4, nf(v, Number.isInteger(v) ? 0 : 1), "tick");
     }
     panel.forEach((v, m) => {
       const h = Math.max(0, y(0) - y(v));
@@ -195,10 +197,10 @@
       r.addEventListener("pointermove", (evt) => {
         hl.setAttribute("x", M.left + bw * m);
         hl.setAttribute("visibility", "visible");
-        tip.show(evt, `${MONTHS[m]} · average per day`, [
-          ["b-panel", "Panel", `${panel[m].toFixed(2)} kWh/m²`],
-          ["b-flat", "Flat surface", `${flat[m].toFixed(2)} kWh/m²`],
-          ["b-track", "Facing the sun", `${sun[m].toFixed(2)} kWh/m²`],
+        tip.show(evt, t("monthAverage", { month: MONTHS[m] }), [
+          ["b-panel", t("panel"), `${nf(panel[m], 2)} kWh/m²`],
+          ["b-flat", t("flatSurface"), `${nf(flat[m], 2)} kWh/m²`],
+          ["b-track", t("facingSun"), `${nf(sun[m], 2)} kWh/m²`],
         ]);
       });
       r.addEventListener("pointerleave", () => { tip.hide(); hl.setAttribute("visibility", "hidden"); });
@@ -226,7 +228,7 @@
 
     el.innerHTML = "";
     const svg = node("svg", { viewBox: `0 0 ${W} ${H}`, class: "year-chart", role: "img",
-      "aria-label": "Sunlight through the selected day" }, el);
+      "aria-label": t("dayAria") }, el);
     const max = Math.max(100, ...pts.map((p) => Math.max(p.panel, p.sun)));
     const step = niceStep(max);
     const top = Math.ceil(max / step) * step;
@@ -240,7 +242,7 @@
     const grid = node("g", { class: "grid" }, svg);
     for (let v = 0; v <= top + 1e-9; v += step) {
       node("line", { x1: M.left, x2: M.left + PW, y1: y(v), y2: y(v), class: v === 0 ? "base" : "minor" }, grid);
-      text(svg, M.left + PW + 6, y(v) + 4, String(v), "tick");
+      text(svg, M.left + PW + 6, y(v) + 4, nf(v), "tick");
     }
     for (let h = 0; h <= 24; h += 3) {
       node("line", { x1: x(h), x2: x(h), y1: M.top, y2: M.top + PH, class: "minor" }, grid);
@@ -262,9 +264,9 @@
       cross.setAttribute("visibility", "visible");
       const hh = Math.floor(p.h), mm = Math.round((p.h - hh) * 60);
       tip.show(evt, `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`, [
-        ["b-panel", "Panel", `${Math.round(p.panel)} W/m²`],
-        ["b-flat", "Flat surface", `${Math.round(p.flat)} W/m²`],
-        ["b-track", "Facing the sun", `${Math.round(p.sun)} W/m²`],
+        ["b-panel", t("panel"), `${nf(p.panel)} W/m²`],
+        ["b-flat", t("flatSurface"), `${nf(p.flat)} W/m²`],
+        ["b-track", t("facingSun"), `${nf(p.sun)} W/m²`],
       ]);
     });
     hit.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });
@@ -283,7 +285,7 @@
     monthlyChart(monthlyEl, panel.monthly, flat.monthly, sun.monthly);
     const day = dayChart(dayEl, opts, opts.win);
     const lowest = panel.monthly.reduce((b, v, m) => (v < panel.monthly[b] ? m : b), 0);
-    return { panel, flat, sun, day, lowest: { month: MONTHS[lowest], value: panel.monthly[lowest] } };
+    return { panel, flat, sun, day, lowest: { month: lowest, value: panel.monthly[lowest] } };
   }
 
   function best(opts, objective) {
