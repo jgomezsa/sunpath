@@ -293,6 +293,7 @@
     el.dayName.textContent = (isToday ? `${t("today")} · ` : "") + I18N.dateLong(ref);
     renderSummary(S.dayInfo(ref, p.lat, p.lon, p.tz));
     drawnWidth = $("chart").clientWidth;
+    drawnHeight = innerHeight;
     renderChart(p, ref, today);
     renderSunPath(p, ref, isToday);
     renderSolar(p, ref, today, isToday);
@@ -535,12 +536,14 @@
 
   // Charts are drawn at their real width: redraw when the available width changes.
   let drawnWidth = 0;
+  let drawnHeight = 0;
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       const w = $("chart").clientWidth;
-      if (state.place && Math.abs(w - drawnWidth) > 4) render();
+      // Width changes redraw everything; height changes matter for the sun path (capped by window height).
+      if (state.place && (Math.abs(w - drawnWidth) > 4 || Math.abs(innerHeight - drawnHeight) > 40)) render();
     }, 150);
   });
 

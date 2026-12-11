@@ -20,7 +20,7 @@
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "3";
+  const VERSION = "4";
 
   const DICT = {};
 
