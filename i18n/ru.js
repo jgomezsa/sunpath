@@ -53,7 +53,6 @@ I18N.add("ru", {
   row1w: "1 неделя",
   row2w: "2 недели",
   row1m: "1 месяц",
-  row2m: "2 месяца",
   row3m: "3 месяца",
   row6m: "6 месяцев",
   same: "без изменений",
@@ -64,7 +63,6 @@ I18N.add("ru", {
   yearGraph: "График за год",
   selectedDay: "Выбранный день",
   yearGraphAria: "Ночь, рассвет, световой день и сумерки в течение года",
-  chartInfo: "Выбранный день: {date} · День года {n} из {total} · Прошло {elapsed}% · Осталось {remaining}%. Наведите курсор, чтобы увидеть любой день, щёлкните, чтобы выбрать его. Ступеньки на полосах — переходы на летнее и зимнее время.",
 
   solarEnergy: "Солнечная энергия",
   air: "Воздух",
@@ -154,6 +152,12 @@ I18N.add("ru", {
   unitKwh: "кВт·ч/м²",
   unitW: "Вт/м²",
 
+  howToRead: "Как читать",
+
+  yearProgress: "День {n} из {total} · {elapsed}% года",
+
+  notesYear: "Наведите курсор на день, чтобы увидеть значения, щёлкните, чтобы выбрать его. Скачки в полосах — переходы на летнее и зимнее время.",
+
   metaDescription: "Время восхода и захода солнца, рассвета и сумерек для любой точки Земли: годовой график светового дня, путь солнца, аналемма, оценки солнечной энергии и наклона солнечных панелей. Бесплатно.",
 
   aboutTitle: "О Sun Path",
@@ -164,8 +168,7 @@ I18N.add("ru", {
 
   compass: ["С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ", "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ"],
 
-  footerData: "Поиск мест и часовые пояса: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), на основе данных <a href=\"https://www.geonames.org/\">GeoNames</a> · Карта и названия мест: © участники <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL) · Картографическая библиотека: <a href=\"https://leafletjs.com/\">Leaflet</a> · Положение солнца и оценки солнечной энергии рассчитываются в вашем браузере.",
-  noCookies: "Без cookie и отслеживания",
+  footerData: "Данные: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Правовая информация и конфиденциальность",
   sourceCode: "Исходный код",
   copyright: "© 2026 jgomezsa · Все права защищены",

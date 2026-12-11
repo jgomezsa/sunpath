@@ -475,3 +475,33 @@ td.longer, td.shorter { white-space: normal; line-height: 1.2; min-width: 5.5em;
 .about-text { max-width: 900px; line-height: 1.6; color: var(--ink); }
 .about-text p { margin: 8px 0; }
 .noscript { max-width: 1680px; margin: 8px auto; }
+
+/* ---------- Folded explanations ("How to read", About) ---------- */
+details.info { margin-top: 8px; }
+details.info > summary {
+  display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; list-style: none;
+  font-size: .85rem; color: var(--muted);
+}
+details.info > summary::-webkit-details-marker { display: none; }
+details.info > summary::before {
+  content: "i"; display: inline-grid; place-items: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 1.5px solid currentColor; font: 600 11px/1 Georgia, serif; font-style: italic;
+}
+details.info > summary:hover { color: var(--ink); }
+details.info[open] > summary { color: var(--ink); }
+details.info > .notes { margin-top: 6px; }
+#chart-info { margin-bottom: 0; }
+.about details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+.about details > summary::-webkit-details-marker { display: none; }
+.about details > summary::after { content: "▸"; color: var(--muted); transition: transform .15s; }
+.about details[open] > summary::after { transform: rotate(90deg); }
+.about h2 { margin: 0; }
+.about-text { margin-top: 10px; }
+
+/* Sun path: analemma beside the diagram; the day table and note below both. */
+.an-block { margin-top: 0; border-top: none; }
+.an-block > h3 { margin-top: 0; }
+.sunpath-foot { margin-top: 16px; }
+.sunpath-foot .sp-table { width: auto; min-width: min(100%, 640px); }

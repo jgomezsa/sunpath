@@ -58,7 +58,6 @@ I18N.add("ja", {
   row1w: "1週間",
   row2w: "2週間",
   row1m: "1か月",
-  row2m: "2か月",
   row3m: "3か月",
   row6m: "6か月",
   same: "同じ",
@@ -70,7 +69,6 @@ I18N.add("ja", {
   yearGraph: "年間グラフ",
   selectedDay: "選択日",
   yearGraphAria: "1年を通じた夜・夜明け・昼・夕暮れ",
-  chartInfo: "選択日：{date} · 年間通算日 {n}／{total} · 経過 {elapsed}% · 残り {remaining}%。ポイントすると各日の値を表示、クリックで選択します。帯の段差は夏時間による時刻の切り替えです。",
 
   // Solar energy
   solarEnergy: "太陽エネルギー",
@@ -165,6 +163,9 @@ I18N.add("ja", {
   unitW: "W/m²",
 
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = E, 8 = S, 12 = W)
+  howToRead: "見方",
+  yearProgress: "{total}日中{n}日目 · 1年の{elapsed}%",
+  notesYear: "日付にカーソルを合わせると値を表示し、クリックで選択します。帯の段差は夏時間の切り替えです。",
   metaDescription: "世界中のあらゆる場所の日の出・日の入り・夜明け・夕暮れの時刻を無料で表示。年間の日照グラフ、太陽の軌道、アナレンマ、晴天時の太陽エネルギーとソーラーパネルの角度の推定も。",
   aboutTitle: "Sun Path について",
   aboutHtml: "<p>Sun Path は、地球上のあらゆる場所・あらゆる日の日の出、日の入り、夜明け、夕暮れを、夏時間を含む現地時刻で計算します。検索、地図のクリック、または現在地で場所を選び、日付を選んでください。</p><p><strong>夜明け</strong>と<strong>夕暮れ</strong>は市民薄明のことで、太陽が地平線の下 6° 以内にあり、屋外がまだ十分に明るい時間帯です。<strong>南中</strong>は太陽が最も高くなる時刻です。<strong>太陽の軌道</strong>は空を移動する太陽の道筋を示し、<strong>アナレンマ</strong>は一年を通じて同じ時刻に太陽を観測したときに描かれる 8 の字です。</p><p>太陽エネルギーの値は晴天時の推定値で、雲のない日に水平面、太陽に正対する面、または選んだ角度のソーラーパネルに届く日射の最大値です。すべての計算はお使いのブラウザー内で行われます。</p>",
@@ -172,8 +173,7 @@ I18N.add("ja", {
   compass: ["北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西"],
 
   // Footer
-  footerData: "地名検索・タイムゾーン：<a href=\"https://open-meteo.com/\">Open-Meteo.com</a>（CC BY 4.0）、データ提供 <a href=\"https://www.geonames.org/\">GeoNames</a> · 地図・地名：© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors（ODbL） · 地図ライブラリ：<a href=\"https://leafletjs.com/\">Leaflet</a> · 太陽の位置と日射の推定値はブラウザー内で計算しています。",
-  noCookies: "Cookie なし、トラッキングなし",
+  footerData: "データ： <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "サイトについて・プライバシー",
   sourceCode: "ソースコード",
   copyright: "© 2026 jgomezsa · All rights reserved.",

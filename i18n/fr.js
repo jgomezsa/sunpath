@@ -58,7 +58,6 @@ I18N.add("fr", {
   row1w: "1 semaine",
   row2w: "2 semaines",
   row1m: "1 mois",
-  row2m: "2 mois",
   row3m: "3 mois",
   row6m: "6 mois",
   same: "identique",
@@ -70,7 +69,6 @@ I18N.add("fr", {
   yearGraph: "Graphique annuel",
   selectedDay: "Jour choisi",
   yearGraphAria: "Nuit, aube, jour et crépuscule au fil de l'année",
-  chartInfo: "Jour choisi : {date} · Jour {n} sur {total} · Écoulé {elapsed} % · Restant {remaining} %. Survolez pour lire un jour, cliquez pour le choisir. Les sauts dans les bandes correspondent aux changements d'heure.",
 
   // Solar energy
   solarEnergy: "Énergie solaire",
@@ -163,6 +161,9 @@ I18N.add("fr", {
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = E, 8 = S, 12 = W)
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  howToRead: "Comment lire",
+  yearProgress: "Jour {n} sur {total} · {elapsed} % de l'année",
+  notesYear: "Survolez pour lire un jour, cliquez pour le choisir. Les sauts dans les bandes sont les changements d'heure (heure d'été).",
   metaDescription: "Heures de lever et de coucher du soleil, d'aube et de crépuscule partout sur Terre, avec graphique annuel de la lumière du jour, course du soleil, analemme et estimations d'énergie solaire et d'inclinaison de panneaux. Gratuit.",
   aboutTitle: "À propos de Sun Path",
   aboutHtml: "<p>Sun Path calcule le lever et le coucher du soleil, l'aube et le crépuscule pour n'importe quel lieu sur Terre et n'importe quel jour, en heure locale et avec l'heure d'été. Choisissez un lieu en le recherchant, en cliquant sur la carte ou avec votre position, puis choisissez un jour.</p><p>L'<strong>aube</strong> et le <strong>crépuscule</strong> correspondent au crépuscule civil : le soleil est à moins de 6° sous l'horizon et il fait encore assez clair dehors. Le <strong>midi solaire</strong> est le moment où le soleil est le plus haut. La <strong>course du soleil</strong> montre comment le soleil se déplace dans le ciel, et l'<strong>analemme</strong> est le 8 qu'il dessine lorsqu'on l'observe à la même heure tout au long de l'année.</p><p>Les données d'énergie solaire sont des estimations par ciel clair : le maximum de lumière solaire pouvant atteindre une surface plane, une surface face au soleil ou un panneau solaire incliné selon votre choix, par jour sans nuages. Tout est calculé dans votre navigateur.</p>",
@@ -170,8 +171,7 @@ I18N.add("fr", {
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Footer
-  footerData: "Recherche de lieux &amp; fuseaux horaires : <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), avec des données de <a href=\"https://www.geonames.org/\">GeoNames</a> · Carte &amp; noms de lieux : © contributeurs d'<a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL) · Bibliothèque cartographique : <a href=\"https://leafletjs.com/\">Leaflet</a> · Positions du soleil et estimations solaires calculées dans votre navigateur.",
-  noCookies: "Ni cookies, ni pistage",
+  footerData: "Données : <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Mentions légales &amp; confidentialité",
   sourceCode: "Code source",
   copyright: "© 2026 jgomezsa · Tous droits réservés",

@@ -58,7 +58,6 @@ I18N.add("de", {
   row1w: "1 Woche",
   row2w: "2 Wochen",
   row1m: "1 Monat",
-  row2m: "2 Monate",
   row3m: "3 Monate",
   row6m: "6 Monate",
   same: "gleich",
@@ -70,7 +69,6 @@ I18N.add("de", {
   yearGraph: "Jahresverlauf",
   selectedDay: "Ausgewählter Tag",
   yearGraphAria: "Nacht, Morgendämmerung, Tageslicht und Abenddämmerung im Jahresverlauf",
-  chartInfo: "Ausgewählter Tag: {date} · Tag {n} von {total} · Vergangen {elapsed}% · Verbleibend {remaining}%. Mit der Maus über einen Tag fahren, um ihn abzulesen, klicken, um ihn auszuwählen. Die Stufen in den Bändern sind Zeitumstellungen.",
 
   // Solar energy
   solarEnergy: "Solarenergie",
@@ -163,6 +161,9 @@ I18N.add("de", {
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = O, 8 = S, 12 = W)
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  howToRead: "Lesehilfe",
+  yearProgress: "Tag {n} von {total} · {elapsed} % des Jahres",
+  notesYear: "Mit der Maus über einen Tag fahren, um ihn abzulesen; klicken, um ihn auszuwählen. Sprünge in den Bändern sind Zeitumstellungen (Sommerzeit).",
   metaDescription: "Sonnenaufgang, Sonnenuntergang, Morgen- und Abenddämmerung für jeden Ort der Erde, mit Jahresverlauf des Tageslichts, Sonnenbahn, Analemma sowie Schätzungen zu Solarenergie und Modulneigung. Kostenlos.",
   aboutTitle: "Über Sun Path",
   aboutHtml: "<p>Sun Path berechnet Sonnenaufgang, Sonnenuntergang, Morgen- und Abenddämmerung für jeden Ort der Erde und jeden Tag, in Ortszeit und mit Sommerzeit. Einen Ort per Suche, Klick auf die Karte oder über den eigenen Standort wählen, dann einen Tag auswählen.</p><p><strong>Morgen-</strong> und <strong>Abenddämmerung</strong> meinen die bürgerliche Dämmerung: Die Sonne steht weniger als 6° unter dem Horizont, und draußen ist es noch hell genug. Der <strong>Sonnenmittag</strong> ist der Zeitpunkt, an dem die Sonne am höchsten steht. Die <strong>Sonnenbahn</strong> zeigt, wie die Sonne über den Himmel wandert, und das <strong>Analemma</strong> ist die Acht, die sie zur selben Uhrzeit im Lauf des Jahres beschreibt.</p><p>Die Solarenergie-Werte sind Schätzungen bei klarem Himmel: das Maximum an Sonnenlicht, das an wolkenlosen Tagen eine ebene Fläche, eine zur Sonne ausgerichtete Fläche oder ein Solarmodul im gewählten Winkel erreichen kann. Alles wird im Browser berechnet.</p>",
@@ -170,8 +171,7 @@ I18N.add("de", {
   compass: ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
 
   // Footer
-  footerData: "Ortssuche &amp; Zeitzonen: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), mit Daten von <a href=\"https://www.geonames.org/\">GeoNames</a> · Karte &amp; Ortsnamen: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>-Mitwirkende (ODbL) · Kartenbibliothek: <a href=\"https://leafletjs.com/\">Leaflet</a> · Sonnenstände und Solarschätzungen werden im Browser berechnet.",
-  noCookies: "Keine Cookies, kein Tracking",
+  footerData: "Daten: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Impressum &amp; Datenschutz",
   sourceCode: "Quellcode",
   copyright: "© 2026 jgomezsa · Alle Rechte vorbehalten",

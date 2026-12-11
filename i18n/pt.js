@@ -58,7 +58,6 @@ I18N.add("pt", {
   row1w: "1 semana",
   row2w: "2 semanas",
   row1m: "1 mês",
-  row2m: "2 meses",
   row3m: "3 meses",
   row6m: "6 meses",
   same: "igual",
@@ -70,7 +69,6 @@ I18N.add("pt", {
   yearGraph: "Gráfico anual",
   selectedDay: "Dia selecionado",
   yearGraphAria: "Noite, alvorada, luz do dia e crepúsculo ao longo do ano",
-  chartInfo: "Dia selecionado: {date} · Dia {n} de {total} do ano · Decorrido {elapsed}% · Restante {remaining}%. Passe o cursor para ver qualquer dia, clique para o selecionar. Os degraus nas faixas são as mudanças de hora de verão.",
 
   // Solar energy
   solarEnergy: "Energia solar",
@@ -163,6 +161,9 @@ I18N.add("pt", {
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = E, 8 = S, 12 = W)
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  howToRead: "Como ler",
+  yearProgress: "Dia {n} de {total} · {elapsed}% do ano",
+  notesYear: "Passe o rato para ver qualquer dia e clique para o selecionar. Os saltos nas faixas são as mudanças de hora (hora de verão).",
   metaDescription: "Horas do nascer e do pôr do sol, alvorada e crepúsculo para qualquer lugar da Terra, com gráfico anual da luz do dia, trajetória do sol, analema e estimativas de energia solar e de inclinação de painéis. Grátis.",
   aboutTitle: "Sobre o Sun Path",
   aboutHtml: "<p>O Sun Path calcula o nascer e o pôr do sol, a alvorada e o crepúsculo para qualquer lugar da Terra e qualquer dia, na hora local e com a hora de verão. Escolha um lugar pesquisando, clicando no mapa ou usando a sua localização, e depois escolha um dia.</p><p>A <strong>alvorada</strong> e o <strong>crepúsculo</strong> correspondem ao crepúsculo civil: o sol está a menos de 6° abaixo do horizonte e ainda há luz suficiente ao ar livre. O <strong>meio-dia solar</strong> é o momento em que o sol está mais alto. A <strong>trajetória do sol</strong> mostra como o sol se move no céu, e o <strong>analema</strong> é o 8 que ele desenha quando observado à mesma hora do relógio ao longo do ano.</p><p>Os dados de energia solar são estimativas com céu limpo: o máximo de luz solar que pode chegar a uma superfície horizontal, a uma superfície virada para o sol ou a um painel solar com o ângulo que escolher, em dias sem nuvens. Tudo é calculado no seu navegador.</p>",
@@ -170,8 +171,7 @@ I18N.add("pt", {
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Footer
-  footerData: "Pesquisa de locais &amp; fusos horários: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), com dados de <a href=\"https://www.geonames.org/\">GeoNames</a> · Mapa &amp; nomes de locais: © colaboradores do <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL) · Biblioteca de mapas: <a href=\"https://leafletjs.com/\">Leaflet</a> · As posições do sol e as estimativas solares são calculadas no seu navegador.",
-  noCookies: "Sem cookies, sem rastreio",
+  footerData: "Dados: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Aviso legal &amp; privacidade",
   sourceCode: "Código-fonte",
   copyright: "© 2026 jgomezsa · Todos os direitos reservados",

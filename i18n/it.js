@@ -58,7 +58,6 @@ I18N.add("it", {
   row1w: "1 settimana",
   row2w: "2 settimane",
   row1m: "1 mese",
-  row2m: "2 mesi",
   row3m: "3 mesi",
   row6m: "6 mesi",
   same: "invariata",
@@ -70,7 +69,6 @@ I18N.add("it", {
   yearGraph: "Grafico annuale",
   selectedDay: "Giorno selezionato",
   yearGraphAria: "Notte, aurora, luce del giorno e crepuscolo nel corso dell'anno",
-  chartInfo: "Giorno selezionato: {date} · Giorno {n} di {total} dell'anno · Trascorso {elapsed}% · Restante {remaining}%. Passa il mouse per leggere un giorno, fai clic per selezionarlo. I gradini nelle bande sono i cambi dell'ora legale.",
 
   // Solar energy
   solarEnergy: "Energia solare",
@@ -163,6 +161,9 @@ I18N.add("it", {
   // Compass: 16 points from north, clockwise
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  howToRead: "Come leggerlo",
+  yearProgress: "Giorno {n} di {total} · {elapsed}% dell'anno",
+  notesYear: "Passa il mouse su un giorno per leggerlo, fai clic per selezionarlo. I salti nelle bande sono i cambi d'ora (ora legale).",
   metaDescription: "Orari di alba, tramonto, aurora e crepuscolo per qualsiasi luogo della Terra, con grafico annuale della luce, percorso del sole, analemma e stime di energia solare e di inclinazione dei pannelli. Gratis.",
   aboutTitle: "Informazioni su Sun Path",
   aboutHtml: "<p>Sun Path calcola alba, tramonto, aurora e crepuscolo per qualsiasi luogo della Terra e qualsiasi giorno, in ora locale e con l'ora legale. Scegli un luogo cercandolo, facendo clic sulla mappa o usando la tua posizione, poi scegli un giorno.</p><p>L'<strong>aurora</strong> e il <strong>crepuscolo</strong> corrispondono al crepuscolo civile: il sole è a meno di 6° sotto l'orizzonte e all'aperto c'è ancora luce sufficiente. Il <strong>mezzogiorno solare</strong> è il momento in cui il sole è più alto. Il <strong>percorso del sole</strong> mostra come il sole si muove nel cielo, e l'<strong>analemma</strong> è l'8 che disegna se osservato alla stessa ora dell'orologio durante l'anno.</p><p>I dati sull'energia solare sono stime a cielo sereno: la massima luce solare che può raggiungere una superficie orizzontale, una superficie rivolta al sole o un pannello solare con l'inclinazione scelta, nei giorni senza nuvole. Tutto viene calcolato nel tuo browser.</p>",
@@ -170,8 +171,7 @@ I18N.add("it", {
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Footer
-  footerData: "Ricerca luoghi e fusi orari: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), con dati di <a href=\"https://www.geonames.org/\">GeoNames</a> · Mappa e toponimi: © collaboratori di <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL) · Libreria cartografica: <a href=\"https://leafletjs.com/\">Leaflet</a> · Le posizioni del sole e le stime solari sono calcolate nel tuo browser.",
-  noCookies: "Niente cookie, niente tracciamento",
+  footerData: "Dati: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Note legali e privacy",
   sourceCode: "Codice sorgente",
   copyright: "© 2026 jgomezsa · Tutti i diritti riservati",

@@ -74,7 +74,7 @@
 }
   </script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <header class="top">
@@ -143,7 +143,13 @@
         </table>
       </div>
 
-      <p class="notes" data-i18n-html="notesTable"><strong>Notes:</strong> <em>Italic</em> = daylight saving time. * = next day, † = previous day. Dawn and dusk are civil twilight (sun 6° below the horizon). Change is compared with the first row.</p>
+      <details class="info">
+
+        <summary data-i18n="howToRead">How to read</summary>
+
+        <p class="notes" data-i18n-html="notesTable"><strong>Notes:</strong> <em>Italic</em> = daylight saving time. * = next day, † = previous day. Dawn and dusk are civil twilight (sun 6° below the horizon). Change is compared with the first row.</p>
+
+      </details>
     </section>
     <section class="chart-panel" aria-label="Year graph" data-i18n-attr="aria-label:yearGraph">
       <div class="chart-head">
@@ -159,6 +165,10 @@
       </div>
       <div id="chart" class="chart"></div>
       <p id="chart-info" class="notes"></p>
+      <details class="info">
+        <summary data-i18n="howToRead">How to read</summary>
+        <p class="notes" data-i18n="notesYear">Hover to read any day, click to select it. Steps in the bands are daylight-saving clock changes.</p>
+      </details>
     </section>
     <section class="chart-panel solar-panel" aria-label="Solar energy" data-i18n-attr="aria-label:solarEnergy">
       <div class="chart-head">
@@ -194,7 +204,13 @@
       </div>
       <div id="solar-daily" class="chart"></div>
 
-      <p class="notes" data-i18n-html="notesSolar">Clear-sky estimate (Ineichen–Perez model) for this latitude and elevation: the most sunlight that can reach the ground on a cloudless day. Real values are lower on cloudy days. <em>Flat surface</em> is a horizontal surface, such as a flat roof or the ground; <em>facing the sun</em> is a surface that turns to follow the sun all day, the most any panel can collect. The <em>Air</em> setting is how clear the air is (haze, dust, pollution). Hover for details, click to select a day.</p>
+      <details class="info">
+
+        <summary data-i18n="howToRead">How to read</summary>
+
+        <p class="notes" data-i18n-html="notesSolar">Clear-sky estimate (Ineichen–Perez model) for this latitude and elevation: the most sunlight that can reach the ground on a cloudless day. Real values are lower on cloudy days. <em>Flat surface</em> is a horizontal surface, such as a flat roof or the ground; <em>facing the sun</em> is a surface that turns to follow the sun all day, the most any panel can collect. The <em>Air</em> setting is how clear the air is (haze, dust, pollution). Hover for details, click to select a day.</p>
+
+      </details>
     </section>
 
     <section id="solar-panel" class="chart-panel pv-panel" aria-label="Solar panel" data-i18n-attr="aria-label:solarPanel">
@@ -245,7 +261,13 @@
         </div>
       </div>
 
-      <p class="notes" data-i18n-html="notesPanel"><em>Most per year</em> finds the angle that collects the most sunlight over the year; <em>Steadiest months</em> finds the one whose worst month is as good as possible (useful to secure a minimum in winter). Both only count the hours you choose. Tilt is 0° flat and 90° vertical; facing is the compass direction the panel looks to. Figures are sunlight reaching the panel on clear days (direct, sky and 20% ground reflection), without shade or clouds; a typical panel turns about 20% of it into electricity.</p>
+      <details class="info">
+
+        <summary data-i18n="howToRead">How to read</summary>
+
+        <p class="notes" data-i18n-html="notesPanel"><em>Most per year</em> finds the angle that collects the most sunlight over the year; <em>Steadiest months</em> finds the one whose worst month is as good as possible (useful to secure a minimum in winter). Both only count the hours you choose. Tilt is 0° flat and 90° vertical; facing is the compass direction the panel looks to. Figures are sunlight reaching the panel on clear days (direct, sky and 20% ground reflection), without shade or clouds; a typical panel turns about 20% of it into electricity.</p>
+
+      </details>
     </section>
 
     <section class="chart-panel sunpath-panel" aria-label="Sun path diagram" data-i18n-attr="aria-label:sunPathAria">
@@ -264,14 +286,6 @@
       <div class="sunpath-body">
         <div id="sunpath" class="sunpath"></div>
         <div class="sunpath-side">
-          <table class="sp-table">
-            <thead>
-              <tr><th data-i18n="day">Day</th><th data-i18n="sunrise">Sunrise</th><th data-i18n="noonAltitude">Noon altitude</th><th data-i18n="sunset">Sunset</th></tr>
-            </thead>
-            <tbody id="sunpath-rows"></tbody>
-          </table>
-          <p class="notes" data-i18n-html="notesSunPath">The circle is the horizon, seen from above with north up; the centre is straight overhead. Rings mark the sun's altitude every 10°. Dots are full hours; the part outside the circle is below the horizon. Azimuth is measured clockwise from north. Hover a path to read the time and position.</p>
-
           <div class="an-block">
             <h3 class="pv-h"><span data-i18n="analemma">Analemma</span> <span data-i18n="analemmaSub">· where the sun is at the same time every day</span></h3>
             <div class="an-controls">
@@ -283,34 +297,50 @@
               <label class="an-dst"><input id="an-dst" type="checkbox"> <span data-i18n="followDst">Follow summer time</span></label>
             </div>
             <div id="analemma" class="sunpath"></div>
-            <p class="notes" data-i18n-html="notesAnalemma">As a camera fixed in place would see it, photographing the sun at this time every day. The figure 8 appears because Earth's orbit is elliptical and its axis is tilted, so sundial time runs up to 16 minutes ahead of or behind the clock. With <em>Follow summer time</em>, the clock change splits it in two. Dots mark the 1st of each month; the large dot is the selected day.</p>
+            <details class="info">
+              <summary data-i18n="howToRead">How to read</summary>
+              <p class="notes" data-i18n-html="notesAnalemma">As a camera fixed in place would see it, photographing the sun at this time every day. The figure 8 appears because Earth's orbit is elliptical and its axis is tilted, so sundial time runs up to 16 minutes ahead of or behind the clock. With <em>Follow summer time</em>, the clock change splits it in two. Dots mark the 1st of each month; the large dot is the selected day.</p>
+            </details>
           </div>
         </div>
       </div>
+      <div class="sunpath-foot">
+        <table class="sp-table">
+          <thead>
+            <tr><th data-i18n="day">Day</th><th data-i18n="sunrise">Sunrise</th><th data-i18n="noonAltitude">Noon altitude</th><th data-i18n="sunset">Sunset</th></tr>
+          </thead>
+          <tbody id="sunpath-rows"></tbody>
+        </table>
+        <details class="info">
+          <summary data-i18n="howToRead">How to read</summary>
+          <p class="notes" data-i18n-html="notesSunPath">The circle is the horizon, seen from above with north up; the centre is straight overhead. Rings mark the sun's altitude every 10°. Dots are full hours; the part outside the circle is below the horizon. Azimuth is measured clockwise from north. Hover a path to read the time and position.</p>
+        </details>
+      </div>
     </section>
-    <section id="about" class="chart-panel about" aria-labelledby="about-title">
-      <h2 id="about-title" data-i18n="aboutTitle">About Sun Path</h2>
-      <div class="about-text" data-i18n-html="aboutHtml"><p>Sun Path calculates sunrise, sunset, dawn and dusk for any place on Earth and any day, in local time and with daylight saving time. Choose a place by searching, clicking the map or using your location, then pick a day.</p><p><strong>Dawn</strong> and <strong>dusk</strong> are civil twilight: the sun is less than 6° below the horizon and there is still enough light outdoors. <strong>Solar noon</strong> is when the sun is highest. The <strong>sun path</strong> shows how the sun moves across the sky, and the <strong>analemma</strong> is the figure 8 it traces when seen at the same clock time throughout the year.</p><p>Solar energy figures are clear-sky estimates: the most sunlight that can reach a flat surface, a surface facing the sun, or a solar panel at the angle you choose, on cloudless days. Everything is calculated in your browser.</p></div>
+    <section id="about" class="chart-panel about">
+      <details>
+        <summary><h2 id="about-title" data-i18n="aboutTitle">About Sun Path</h2></summary>
+        <div class="about-text" data-i18n-html="aboutHtml"><p>Sun Path calculates sunrise, sunset, dawn and dusk for any place on Earth and any day, in local time and with daylight saving time. Choose a place by searching, clicking the map or using your location, then pick a day.</p><p><strong>Dawn</strong> and <strong>dusk</strong> are civil twilight: the sun is less than 6° below the horizon and there is still enough light outdoors. <strong>Solar noon</strong> is when the sun is highest. The <strong>sun path</strong> shows how the sun moves across the sky, and the <strong>analemma</strong> is the figure 8 it traces when seen at the same clock time throughout the year.</p><p>Solar energy figures are clear-sky estimates: the most sunlight that can reach a flat surface, a surface facing the sun, or a solar panel at the angle you choose, on cloudless days. Everything is calculated in your browser.</p></div>
+      </details>
     </section>
   </main>
 
   <footer class="foot">
-    <p data-i18n-html="footerData">Place search &amp; time zones: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), with data from <a href="https://www.geonames.org/">GeoNames</a> · Map &amp; place names: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL) · Map library: <a href="https://leafletjs.com/">Leaflet</a> · Sun positions and solar estimates are computed in your browser.</p>
     <p>
-      <span data-i18n="noCookies">No cookies, no tracking</span> ·
+      <span data-i18n-html="footerData">Data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), <a href="https://www.geonames.org/">GeoNames</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span> ·
       <a id="legal-link" href="legal.html" data-i18n-html="legalLink">Legal notice &amp; privacy</a> ·
       <a href="https://github.com/jgomezsa/sunpath" data-i18n="sourceCode">Source code</a> ·
       <span data-i18n="copyright">© 2026 jgomezsa · All rights reserved</span>
     </p>
   </footer>
 
-  <script src="i18n.js?v=6"></script>
+  <script src="i18n.js?v=7"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="sun.js?v=6"></script>
-  <script src="chart.js?v=6"></script>
-  <script src="sunpath.js?v=6"></script>
-  <script src="solar.js?v=6"></script>
-  <script src="panel.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="sun.js?v=7"></script>
+  <script src="chart.js?v=7"></script>
+  <script src="sunpath.js?v=7"></script>
+  <script src="solar.js?v=7"></script>
+  <script src="panel.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

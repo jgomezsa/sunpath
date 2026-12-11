@@ -22,7 +22,7 @@
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "6";
+  const VERSION = "7";
 
   const DICT = {};
 
@@ -86,7 +86,6 @@
     row1w: "1 week",
     row2w: "2 weeks",
     row1m: "1 month",
-    row2m: "2 months",
     row3m: "3 months",
     row6m: "6 months",
     same: "same",
@@ -98,7 +97,6 @@
     yearGraph: "Year graph",
     selectedDay: "Selected day",
     yearGraphAria: "Night, dawn, daylight and dusk through the year",
-    chartInfo: "Selected day: {date} · Day of year {n} of {total} · Elapsed {elapsed}% · Remaining {remaining}%. Hover to read any day, click to select it. Steps in the bands are daylight-saving clock changes.",
 
     // Solar energy
     solarEnergy: "Solar energy",
@@ -188,6 +186,12 @@
     analemmaBelow: "At this time the sun is well below the horizon all year.",
     analemmaAria: "Analemma: the sun's position at the same time every day of the year",
 
+    howToRead: "How to read",
+
+    yearProgress: "Day {n} of {total} · {elapsed}% of the year",
+
+    notesYear: "Hover to read any day, click to select it. Steps in the bands are daylight-saving clock changes.",
+
     // SEO and About section
 
     metaDescription: "Free sunrise, sunset, dawn and dusk times for any place on Earth, with a year graph of daylight, sun path diagram, analemma, and clear-sky solar energy and solar-panel angle estimates.",
@@ -207,8 +211,7 @@
     compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
 
     // Footer
-    footerData: "Place search &amp; time zones: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), with data from <a href=\"https://www.geonames.org/\">GeoNames</a> · Map &amp; place names: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors (ODbL) · Map library: <a href=\"https://leafletjs.com/\">Leaflet</a> · Sun positions and solar estimates are computed in your browser.",
-    noCookies: "No cookies, no tracking",
+    footerData: "Data: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
     legalLink: "Legal notice &amp; privacy",
     sourceCode: "Source code",
     copyright: "© 2026 jgomezsa · All rights reserved",

@@ -346,10 +346,7 @@
         : `${pad(ev.hh)}:${pad(ev.mm)}${ev.dayOffset > 0 ? "*" : ev.dayOffset < 0 ? "†" : ""}`,
     });
     const elapsed = ((res.dayOfYear - 1) / res.daysInYear) * 100;
-    $("chart-info").textContent = t("chartInfo", {
-      date: formatDate(ref), n: res.dayOfYear, total: res.daysInYear,
-      elapsed: nf(elapsed, 1), remaining: nf(100 - elapsed, 1),
-    });
+    $("chart-info").textContent = t("yearProgress", { n: res.dayOfYear, total: res.daysInYear, elapsed: nf(elapsed, 1) });
   }
 
   // Colour bar for the intensity legend, built from the chart's own ramp.

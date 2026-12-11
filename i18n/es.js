@@ -58,7 +58,6 @@ I18N.add("es", {
   row1w: "1 semana",
   row2w: "2 semanas",
   row1m: "1 mes",
-  row2m: "2 meses",
   row3m: "3 meses",
   row6m: "6 meses",
   same: "igual",
@@ -70,7 +69,6 @@ I18N.add("es", {
   yearGraph: "Gráfico anual",
   selectedDay: "Día seleccionado",
   yearGraphAria: "Noche, alba, luz del día y anochecer a lo largo del año",
-  chartInfo: "Día seleccionado: {date} · Día {n} de {total} del año · Transcurrido {elapsed}% · Restante {remaining}%. Pasa el ratón para ver cualquier día y haz clic para seleccionarlo. Los saltos en las bandas son los cambios de hora.",
 
   // Energía solar
   solarEnergy: "Energía solar",
@@ -163,6 +161,9 @@ I18N.add("es", {
   // Brújula: 16 rumbos desde el norte, en sentido horario
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  howToRead: "Cómo leerlo",
+  yearProgress: "Día {n} de {total} · {elapsed} % del año",
+  notesYear: "Pasa el ratón para ver cualquier día y haz clic para seleccionarlo. Los saltos en las bandas son los cambios de hora (horario de verano).",
   metaDescription: "Horas de salida y puesta del sol, alba y anochecer para cualquier lugar de la Tierra, con gráfico anual de luz, trayectoria solar, analema y estimaciones de energía solar y de inclinación de paneles. Gratis.",
   aboutTitle: "Acerca de Sun Path",
   aboutHtml: "<p>Sun Path calcula la salida y la puesta del sol, el alba y el anochecer para cualquier lugar de la Tierra y cualquier día, en hora local y con el horario de verano. Elige un lugar buscándolo, haciendo clic en el mapa o usando tu ubicación, y después elige un día.</p><p>El <strong>alba</strong> y el <strong>anochecer</strong> corresponden al crepúsculo civil: el sol está a menos de 6° bajo el horizonte y todavía hay luz suficiente al aire libre. El <strong>mediodía solar</strong> es el momento en que el sol está más alto. La <strong>trayectoria solar</strong> muestra cómo se mueve el sol por el cielo, y el <strong>analema</strong> es el 8 que dibuja si se observa a la misma hora del reloj a lo largo del año.</p><p>Los datos de energía solar son estimaciones con cielo despejado: la máxima luz solar que puede llegar a una superficie horizontal, a una superficie orientada al sol o a un panel solar con el ángulo que elijas, en días sin nubes. Todo se calcula en tu navegador.</p>",
@@ -170,8 +171,7 @@ I18N.add("es", {
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Pie de página
-  footerData: "Búsqueda de lugares y zonas horarias: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), con datos de <a href=\"https://www.geonames.org/\">GeoNames</a> · Mapa y nombres de lugares: © colaboradores de <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> (ODbL) · Biblioteca de mapas: <a href=\"https://leafletjs.com/\">Leaflet</a> · Las posiciones del sol y las estimaciones solares se calculan en tu navegador.",
-  noCookies: "Sin cookies ni rastreo",
+  footerData: "Datos: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Aviso legal y privacidad",
   sourceCode: "Código fuente",
   copyright: "© 2026 jgomezsa · Todos los derechos reservados",
