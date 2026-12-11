@@ -161,6 +161,8 @@ I18N.add("de", {
   analemmaAria: "Analemma: die Position der Sonne an jedem Tag des Jahres zur gleichen Uhrzeit",
 
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = O, 8 = S, 12 = W)
+  unitKwh: "kWh/m²",
+  unitW: "W/m²",
   compass: ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
 
   // Footer

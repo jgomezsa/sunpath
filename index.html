@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daywheel</title>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="top">
@@ -107,7 +107,7 @@
       <div class="solar-sub">
         <h3><span data-i18n="intensityTitle"></span> <span data-i18n="intensitySub"></span></h3>
         <div class="ramp-legend">
-          <span>0</span><i id="ramp-bar"></i><span>1000+ W/m²</span>
+          <span>0</span><i id="ramp-bar"></i><span>1000+ <span data-i18n="unitW"></span></span>
         </div>
       </div>
       <div id="solar-heat" class="chart"></div>
@@ -165,11 +165,11 @@
 
       <div class="pv-charts">
         <div>
-          <h3 class="pv-h"><span data-i18n="avgByMonth"></span> <span>· kWh/m²</span></h3>
+          <h3 class="pv-h"><span data-i18n="avgByMonth"></span> <span>· <span data-i18n="unitKwh"></span></span></h3>
           <div id="pv-monthly" class="chart"></div>
         </div>
         <div>
-          <h3 class="pv-h"><span id="pv-day-title"></span> <span>· W/m²</span></h3>
+          <h3 class="pv-h"><span id="pv-day-title"></span> <span>· <span data-i18n="unitW"></span></span></h3>
           <div id="pv-day" class="chart"></div>
         </div>
       </div>
@@ -229,13 +229,13 @@
     </p>
   </footer>
 
-  <script src="i18n.js?v=4"></script>
+  <script src="i18n.js?v=5"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="sun.js?v=4"></script>
-  <script src="chart.js?v=4"></script>
-  <script src="sunpath.js?v=4"></script>
-  <script src="solar.js?v=4"></script>
-  <script src="panel.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="sun.js?v=5"></script>
+  <script src="chart.js?v=5"></script>
+  <script src="sunpath.js?v=5"></script>
+  <script src="solar.js?v=5"></script>
+  <script src="panel.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

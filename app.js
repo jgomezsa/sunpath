@@ -8,10 +8,15 @@
     lat: 41.65606, lon: -0.87734,
     name: "Zaragoza", region: "Aragon, Spain", tz: "Europe/Madrid", elev: 214,
   };
-  // The default place's region in each language (places picked later come from the services in the chosen language).
-  const DEFAULT_REGION = {
-    en: "Aragon, Spain", es: "Aragón, España", fr: "Aragon, Espagne",
-    pt: "Aragão, Espanha", de: "Aragonien, Spanien", it: "Aragona, Spagna",
+  // The default place's name and region in each language (places picked later come from the services in the chosen language).
+  const DEFAULT_NAMES = {
+    en: ["Zaragoza", "Aragon, Spain"], es: ["Zaragoza", "Aragón, España"], fr: ["Saragosse", "Aragon, Espagne"],
+    pt: ["Saragoça", "Aragão, Espanha"], de: ["Saragossa", "Aragonien, Spanien"], it: ["Saragozza", "Aragona, Spagna"],
+    ru: ["Сарагоса", "Арагон, Испания"], ja: ["サラゴサ", "アラゴン州、スペイン"],
+  };
+  const defaultNames = () => {
+    const [name, region] = DEFAULT_NAMES[I18N.lang] || DEFAULT_NAMES.en;
+    return { name, region };
   };
 
   const ROWS = [
@@ -20,7 +25,6 @@
     { label: "row1w", days: 7 },
     { label: "row2w", days: 14 },
     { label: "row1m", months: 1 },
-    { label: "row2m", months: 2 },
     { label: "row3m", months: 3 },
     { label: "row6m", months: 6 },
   ];
@@ -362,12 +366,12 @@
     });
     const day = isToday ? t("today") : formatDate(ref);
     const tiles = [
-      [t("tileFlat", { day }), `${nf(res.day.flat, 2)} kWh/m²`, ""],
-      [t("tileSun", { day }), `${nf(res.day.sun, 2)} kWh/m²`, ""],
-      [t("tilePeak", { day }), res.day.peak > 0 ? `${nf(res.day.peak)} W/m²` : "—",
+      [t("tileFlat", { day }), `${nf(res.day.flat, 2)} ${t("unitKwh")}`, ""],
+      [t("tileSun", { day }), `${nf(res.day.sun, 2)} ${t("unitKwh")}`, ""],
+      [t("tilePeak", { day }), res.day.peak > 0 ? `${nf(res.day.peak)} ${t("unitW")}` : "—",
         res.day.peak > 0 ? t("atTime", { t: res.day.peakTime }) : t("sunDoesntRise")],
-      [t("perYearFlat"), `${nf(res.year.flat)} kWh/m²`, t("avgPerDay", { v: nf(res.year.flat / 365, 2) })],
-      [t("perYearSun"), `${nf(res.year.sun)} kWh/m²`, t("avgPerDay", { v: nf(res.year.sun / 365, 2) })],
+      [t("perYearFlat"), `${nf(res.year.flat)} ${t("unitKwh")}`, t("avgPerDay", { v: nf(res.year.flat / 365, 2) })],
+      [t("perYearSun"), `${nf(res.year.sun)} ${t("unitKwh")}`, t("avgPerDay", { v: nf(res.year.sun / 365, 2) })],
     ];
     const box = $("solar-stats");
     box.innerHTML = "";
@@ -447,14 +451,14 @@
     const hours = allDay ? "" : ` · ${pad(pv.win[0])}–${pad(pv.win[1])} h`;
     const vsFlat = (res.panel.year / res.flat.year - 1) * 100;
     const tiles = [
-      [`${t("perYear")}${hours}`, `${nf(res.panel.year)} kWh/m²`,
+      [`${t("perYear")}${hours}`, `${nf(res.panel.year)} ${t("unitKwh")}`,
         t("electricity", { v: nf(res.panel.year * 0.2) }), ""],
       [t("vsFlat"), `${vsFlat >= 0 ? "+" : "−"}${nf(Math.abs(vsFlat))}%`,
         t("flatSurfaceValue", { v: nf(res.flat.year) }), vsFlat >= 0 ? "up" : "down"],
       [t("ofMaximum"), `${nf((res.panel.year / res.sun.year) * 100)}%`,
         t("facingSunValue", { v: nf(res.sun.year) }), ""],
       [t("worstMonth"), `${I18N.months()[res.lowest.month]} · ${nf(res.lowest.value, 2)}`, t("perDayUnit"), ""],
-      [`${isToday ? t("today") : formatDate(ref)}${hours}`, `${nf(res.day.panel, 2)} kWh/m²`,
+      [`${isToday ? t("today") : formatDate(ref)}${hours}`, `${nf(res.day.panel, 2)} ${t("unitKwh")}`,
         t("dayNote", { a: nf(res.day.flat, 2), b: nf(res.day.sun, 2) }), ""],
     ];
     const box = $("pv-stats");
@@ -697,7 +701,7 @@
     await I18N.set(langSel.value);
     state.langInUrl = true;
     updateLegalLink();
-    if (state.place?.isDefault) state.place.region = DEFAULT_REGION[I18N.lang] || DEFAULT.region;
+    if (state.place?.isDefault) Object.assign(state.place, defaultNames());
     if (state.place) { updateUrl(); render(); }
   });
 
@@ -721,7 +725,7 @@
     map.setView([fromUrl.lat, fromUrl.lon], 8);
     pickPoint(fromUrl.lat, fromUrl.lon);
   } else {
-    setPlace({ ...DEFAULT, region: DEFAULT_REGION[I18N.lang] || DEFAULT.region, isDefault: true, tzApprox: false }, { pan: false });
+    setPlace({ ...DEFAULT, ...defaultNames(), isDefault: true, tzApprox: false }, { pan: false });
   }
   }
 })();

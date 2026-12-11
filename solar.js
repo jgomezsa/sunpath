@@ -224,16 +224,16 @@
         if (c.slotAt) {
           const k = Math.max(0, Math.min(SLOTS - 1, c.slotAt(vy)));
           const g = data.ghi[i * SLOTS + k];
-          add(t("atClock", { t: slotTime(k) }), g > 0 ? `${nf(g)} W/m²` : t("sunDown"));
-          if (g > 0) add(t("directBeam"), `${nf(data.dni[i * SLOTS + k])} W/m²`);
+          add(t("atClock", { t: slotTime(k) }), g > 0 ? `${nf(g)} ${t("unitW")}` : t("sunDown"));
+          if (g > 0) add(t("directBeam"), `${nf(data.dni[i * SLOTS + k])} ${t("unitW")}`);
         } else {
           c.dotFlat.setAttribute("cx", x(i + 0.5)); c.dotFlat.setAttribute("cy", c.y(d.flat));
           c.dotSun.setAttribute("cx", x(i + 0.5)); c.dotSun.setAttribute("cy", c.y(d.sun));
           c.dotFlat.setAttribute("visibility", "visible");
           c.dotSun.setAttribute("visibility", "visible");
         }
-        add(t("flatSurface"), `${nf(d.flat, 2)} kWh/m²`);
-        add(t("facingSun"), `${nf(d.sun, 2)} kWh/m²`);
+        add(t("flatSurface"), `${nf(d.flat, 2)} ${t("unitKwh")}`);
+        add(t("facingSun"), `${nf(d.sun, 2)} ${t("unitKwh")}`);
         if (d.peak > 0) add(t("peak"), t("peakAt", { w: nf(d.peak), t: slotTime(d.peakSlot) }));
 
         const cr = c.el.getBoundingClientRect();

@@ -161,6 +161,8 @@ I18N.add("es", {
   analemmaAria: "Analema: la posición del sol a la misma hora cada día del año",
 
   // Brújula: 16 rumbos desde el norte, en sentido horario
+  unitKwh: "kWh/m²",
+  unitW: "W/m²",
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Pie de página

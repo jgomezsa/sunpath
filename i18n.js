@@ -16,11 +16,13 @@
     pt: { name: "Português", locale: "pt-PT" },
     de: { name: "Deutsch", locale: "de-DE" },
     it: { name: "Italiano", locale: "it-IT" },
+    ru: { name: "Русский", locale: "ru-RU" },
+    ja: { name: "日本語", locale: "ja-JP" },
   };
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "4";
+  const VERSION = "5";
 
   const DICT = {};
 
@@ -185,6 +187,10 @@
     sunBehind: "Sun {m} min behind mean time",
     analemmaBelow: "At this time the sun is well below the horizon all year.",
     analemmaAria: "Analemma: the sun's position at the same time every day of the year",
+
+    // Units (Russian writes them differently)
+    unitKwh: "kWh/m²",
+    unitW: "W/m²",
 
     // Compass: 16 points from north, clockwise (index 0 = N, 4 = E, 8 = S, 12 = W)
     compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],

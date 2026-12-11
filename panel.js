@@ -199,9 +199,9 @@
         hl.setAttribute("x", M.left + bw * m);
         hl.setAttribute("visibility", "visible");
         tip.show(evt, t("monthAverage", { month: root.I18N.months()[m] }), [
-          ["b-panel", t("panel"), `${nf(panel[m], 2)} kWh/m²`],
-          ["b-flat", t("flatSurface"), `${nf(flat[m], 2)} kWh/m²`],
-          ["b-track", t("facingSun"), `${nf(sun[m], 2)} kWh/m²`],
+          ["b-panel", t("panel"), `${nf(panel[m], 2)} ${t("unitKwh")}`],
+          ["b-flat", t("flatSurface"), `${nf(flat[m], 2)} ${t("unitKwh")}`],
+          ["b-track", t("facingSun"), `${nf(sun[m], 2)} ${t("unitKwh")}`],
         ]);
       });
       r.addEventListener("pointerleave", () => { tip.hide(); hl.setAttribute("visibility", "hidden"); });
@@ -265,9 +265,9 @@
       cross.setAttribute("visibility", "visible");
       const hh = Math.floor(p.h), mm = Math.round((p.h - hh) * 60);
       tip.show(evt, `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`, [
-        ["b-panel", t("panel"), `${nf(p.panel)} W/m²`],
-        ["b-flat", t("flatSurface"), `${nf(p.flat)} W/m²`],
-        ["b-track", t("facingSun"), `${nf(p.sun)} W/m²`],
+        ["b-panel", t("panel"), `${nf(p.panel)} ${t("unitW")}`],
+        ["b-flat", t("flatSurface"), `${nf(p.flat)} ${t("unitW")}`],
+        ["b-track", t("facingSun"), `${nf(p.sun)} ${t("unitW")}`],
       ]);
     });
     hit.addEventListener("pointerleave", () => { tip.hide(); cross.setAttribute("visibility", "hidden"); });

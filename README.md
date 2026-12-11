@@ -15,7 +15,7 @@ and clear-sky solar energy and solar-panel estimates for any place on Earth.
   or for the worst month), and only count the hours that matter to you.
 - Sun path diagram with the solstices, the equinox and the analemma for any time of day.
 
-Available in English, Spanish, French, Portuguese, German and Italian: the page picks your browser's language
+Available in English, Spanish, French, Portuguese, German, Italian, Russian and Japanese: the page picks your browser's language
 and has a selector in the top-right corner.
 
 All calculations run in the browser: the NOAA solar position algorithm for the sun, and the
