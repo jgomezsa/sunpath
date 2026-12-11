@@ -3,44 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daywheel</title>
+  <title>Sun Path — sunrise, sunset, daylight and solar energy</title>
+  <meta name="description" content="Free sunrise, sunset, dawn and dusk times for any place on Earth, with a year graph of daylight, sun path diagram, analemma, and clear-sky solar energy and solar-panel angle estimates.">
+  <link rel="canonical" href="https://jgomezsa.github.io/sunpath/">
+  <link rel="alternate" hreflang="en" href="https://jgomezsa.github.io/sunpath/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://jgomezsa.github.io/sunpath/?lang=es">
+  <link rel="alternate" hreflang="fr" href="https://jgomezsa.github.io/sunpath/?lang=fr">
+  <link rel="alternate" hreflang="pt" href="https://jgomezsa.github.io/sunpath/?lang=pt">
+  <link rel="alternate" hreflang="de" href="https://jgomezsa.github.io/sunpath/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://jgomezsa.github.io/sunpath/?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://jgomezsa.github.io/sunpath/?lang=ru">
+  <link rel="alternate" hreflang="ja" href="https://jgomezsa.github.io/sunpath/?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://jgomezsa.github.io/sunpath/">
+  <meta name="theme-color" content="#1f2a44">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sun Path">
+  <meta property="og:title" content="Sun Path — sunrise, sunset, daylight and solar energy">
+  <meta property="og:description" content="Free sunrise, sunset, dawn and dusk times for any place on Earth, with a year graph of daylight, sun path diagram, analemma, and clear-sky solar energy and solar-panel angle estimates.">
+  <meta property="og:url" content="https://jgomezsa.github.io/sunpath/">
+  <meta property="og:image" content="https://jgomezsa.github.io/sunpath/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sun Path: an orange arc of the sun over the horizon">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossorigin>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sun Path",
+  "url": "https://jgomezsa.github.io/sunpath/",
+  "description": "Free sunrise, sunset, dawn and dusk times for any place on Earth, with a year graph of daylight, sun path diagram, analemma, and clear-sky solar energy and solar-panel angle estimates.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": [
+    "en",
+    "es",
+    "fr",
+    "pt",
+    "de",
+    "it",
+    "ru",
+    "ja"
+  ],
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "jgomezsa",
+    "url": "https://github.com/jgomezsa"
+  },
+  "image": "https://jgomezsa.github.io/sunpath/icons/og-image.png"
+}
+  </script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <header class="top">
-    <h1>☀ Daywheel</h1>
-    <p class="tagline" data-i18n="tagline"></p>
+    <h1><img class="logo" src="icons/favicon.svg" alt="" width="30" height="30"> Sun Path</h1>
+    <p class="tagline" data-i18n="tagline">Sun times, sun path and solar energy for any place on Earth</p>
     <label class="lang-select">
-      <span class="sr-only" data-i18n="language"></span>
-      <select id="lang" data-i18n-attr="aria-label:language"></select>
+      <span class="sr-only" data-i18n="language">Language</span>
+      <select id="lang" aria-label="Language" data-i18n-attr="aria-label:language"></select>
     </label>
   </header>
 
+  <noscript><p class="status noscript">Sun Path needs JavaScript to calculate sun times. Please enable it in your browser.</p></noscript>
+
   <main class="layout">
-    <section class="picker" data-i18n-attr="aria-label:pickerAria">
+    <section class="picker" aria-label="Choose a location" data-i18n-attr="aria-label:pickerAria">
       <div class="search">
         <input id="search" type="search" autocomplete="off" spellcheck="false"
-               data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchAria"
+               placeholder="Search a city, or type coordinates (41.65, -0.88)" aria-label="Search a city" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchAria"
                aria-autocomplete="list" aria-controls="results">
-        <button id="locate" type="button" data-i18n="locate" data-i18n-attr="title:locateTitle"></button>
+        <button id="locate" type="button" data-i18n="locate" title="Use my location" data-i18n-attr="title:locateTitle">◎ My location</button>
         <ul id="results" class="results" role="listbox" hidden></ul>
       </div>
-      <div id="map" class="map" data-i18n-attr="aria-label:mapAria"></div>
-      <p class="hint" data-i18n="mapHint"></p>
+      <div id="map" class="map" aria-label="Map: click to choose a location" data-i18n-attr="aria-label:mapAria"></div>
+      <p class="hint" data-i18n="mapHint">Click or drag the marker on the map to pick any point.</p>
 
       <div class="daybar picker-day">
-        <label for="refdate" data-i18n="day"></label>
-        <button id="prev-day" type="button" data-i18n-attr="title:prevDay;aria-label:prevDay">‹</button>
+        <label for="refdate" data-i18n="day">Day</label>
+        <button id="prev-day" type="button" title="Previous day" aria-label="Previous day" data-i18n-attr="title:prevDay;aria-label:prevDay">‹</button>
         <input id="refdate" type="date">
-        <button id="next-day" type="button" data-i18n-attr="title:nextDay;aria-label:nextDay">›</button>
-        <button id="reset-date" type="button" data-i18n="today"></button>
+        <button id="next-day" type="button" title="Next day" aria-label="Next day" data-i18n-attr="title:nextDay;aria-label:nextDay">›</button>
+        <button id="reset-date" type="button" data-i18n="today">Today</button>
         <span id="day-name" class="day-name"></span>
       </div>
     </section>
 
     <section class="sun" aria-live="polite">
-      <h2 id="place-title" data-i18n="loading"></h2>
+      <h2 id="place-title" data-i18n="loading">Loading…</h2>
       <p id="place-meta" class="meta"></p>
       <p id="status" class="status" hidden></p>
 
@@ -48,8 +119,8 @@
 
       <div class="controls">
         <div class="tabs" role="tablist">
-          <button role="tab" data-dir="1" aria-selected="true" data-i18n="future"></button>
-          <button role="tab" data-dir="-1" aria-selected="false" data-i18n="past"></button>
+          <button role="tab" data-dir="1" aria-selected="true" data-i18n="future">Future</button>
+          <button role="tab" data-dir="-1" aria-selected="false" data-i18n="past">Past</button>
         </div>
       </div>
 
@@ -57,47 +128,47 @@
         <table id="table">
           <thead>
             <tr>
-              <th data-i18n="colDate"></th>
-              <th class="c-sun" data-i18n="sunrise"></th>
-              <th class="c-sun" data-i18n="sunset"></th>
-              <th data-i18n="colLength"></th>
-              <th data-i18n="colChange"></th>
-              <th class="c-dawn" data-i18n="dawn"></th>
-              <th class="c-dusk" data-i18n="dusk"></th>
-              <th data-i18n="colLength"></th>
-              <th data-i18n="colChange"></th>
+              <th data-i18n="colDate">Date</th>
+              <th class="c-sun" data-i18n="sunrise">Sunrise</th>
+              <th class="c-sun" data-i18n="sunset">Sunset</th>
+              <th data-i18n="colLength">Length</th>
+              <th data-i18n="colChange">Change</th>
+              <th class="c-dawn" data-i18n="dawn">Dawn</th>
+              <th class="c-dusk" data-i18n="dusk">Dusk</th>
+              <th data-i18n="colLength">Length</th>
+              <th data-i18n="colChange">Change</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
 
-      <p class="notes" data-i18n-html="notesTable"></p>
+      <p class="notes" data-i18n-html="notesTable"><strong>Notes:</strong> <em>Italic</em> = daylight saving time. * = next day, † = previous day. Dawn and dusk are civil twilight (sun 6° below the horizon). Change is compared with the first row.</p>
     </section>
-    <section class="chart-panel" data-i18n-attr="aria-label:yearGraph">
+    <section class="chart-panel" aria-label="Year graph" data-i18n-attr="aria-label:yearGraph">
       <div class="chart-head">
-        <h2 id="chart-title" data-i18n="yearGraph"></h2>
+        <h2 id="chart-title" data-i18n="yearGraph">Year graph</h2>
         <ul class="legend">
-          <li><i class="sw b-night"></i><span data-i18n="night"></span></li>
-          <li><i class="sw b-dawn"></i><span data-i18n="dawn"></span></li>
-          <li><i class="sw b-sun"></i><span data-i18n="daylight"></span></li>
-          <li><i class="sw b-dusk"></i><span data-i18n="dusk"></span></li>
-          <li><i class="sw-line selected"></i><span data-i18n="selectedDay"></span></li>
-          <li><i class="sw-line today"></i><span data-i18n="today"></span></li>
+          <li><i class="sw b-night"></i><span data-i18n="night">Night</span></li>
+          <li><i class="sw b-dawn"></i><span data-i18n="dawn">Dawn</span></li>
+          <li><i class="sw b-sun"></i><span data-i18n="daylight">Daylight</span></li>
+          <li><i class="sw b-dusk"></i><span data-i18n="dusk">Dusk</span></li>
+          <li><i class="sw-line selected"></i><span data-i18n="selectedDay">Selected day</span></li>
+          <li><i class="sw-line today"></i><span data-i18n="today">Today</span></li>
         </ul>
       </div>
       <div id="chart" class="chart"></div>
       <p id="chart-info" class="notes"></p>
     </section>
-    <section class="chart-panel solar-panel" data-i18n-attr="aria-label:solarEnergy">
+    <section class="chart-panel solar-panel" aria-label="Solar energy" data-i18n-attr="aria-label:solarEnergy">
       <div class="chart-head">
-        <h2 id="solar-title" data-i18n="solarEnergy"></h2>
-        <label class="clarity"><span data-i18n="air"></span>
+        <h2 id="solar-title" data-i18n="solarEnergy">Solar energy</h2>
+        <label class="clarity"><span data-i18n="air">Air</span>
           <select id="clarity">
-            <option value="2" data-i18n="air2"></option>
-            <option value="3" selected data-i18n="air3"></option>
-            <option value="4" data-i18n="air4"></option>
-            <option value="5.5" data-i18n="air55"></option>
+            <option value="2" data-i18n="air2">Very clean (mountains)</option>
+            <option value="3" selected data-i18n="air3">Average (countryside)</option>
+            <option value="4" data-i18n="air4">Hazy (city)</option>
+            <option value="5.5" data-i18n="air55">Very hazy (pollution, dust)</option>
           </select>
         </label>
       </div>
@@ -105,59 +176,59 @@
       <div id="solar-stats" class="summary solar-stats"></div>
 
       <div class="solar-sub">
-        <h3><span data-i18n="intensityTitle"></span> <span data-i18n="intensitySub"></span></h3>
+        <h3><span data-i18n="intensityTitle">Intensity through the day</span> <span data-i18n="intensitySub">· W/m² on a flat surface, clear sky</span></h3>
         <div class="ramp-legend">
-          <span>0</span><i id="ramp-bar"></i><span>1000+ <span data-i18n="unitW"></span></span>
+          <span>0</span><i id="ramp-bar"></i><span>1000+ <span data-i18n="unitW">W/m²</span></span>
         </div>
       </div>
       <div id="solar-heat" class="chart"></div>
 
       <div class="solar-sub">
-        <h3><span data-i18n="energyTitle"></span> <span data-i18n="energySub"></span></h3>
+        <h3><span data-i18n="energyTitle">Energy per day</span> <span data-i18n="energySub">· kWh/m², clear sky</span></h3>
         <ul class="legend">
-          <li><i class="sw-path e-flat"></i><span data-i18n="flatSurface"></span></li>
-          <li><i class="sw-path e-sun"></i><span data-i18n="facingSun"></span></li>
-          <li><i class="sw-line selected"></i><span data-i18n="selectedDay"></span></li>
-          <li><i class="sw-line today"></i><span data-i18n="today"></span></li>
+          <li><i class="sw-path e-flat"></i><span data-i18n="flatSurface">Flat surface</span></li>
+          <li><i class="sw-path e-sun"></i><span data-i18n="facingSun">Facing the sun</span></li>
+          <li><i class="sw-line selected"></i><span data-i18n="selectedDay">Selected day</span></li>
+          <li><i class="sw-line today"></i><span data-i18n="today">Today</span></li>
         </ul>
       </div>
       <div id="solar-daily" class="chart"></div>
 
-      <p class="notes" data-i18n-html="notesSolar"></p>
+      <p class="notes" data-i18n-html="notesSolar">Clear-sky estimate (Ineichen–Perez model) for this latitude and elevation: the most sunlight that can reach the ground on a cloudless day. Real values are lower on cloudy days. <em>Flat surface</em> is a horizontal surface, such as a flat roof or the ground; <em>facing the sun</em> is a surface that turns to follow the sun all day, the most any panel can collect. The <em>Air</em> setting is how clear the air is (haze, dust, pollution). Hover for details, click to select a day.</p>
     </section>
 
-    <section id="solar-panel" class="chart-panel pv-panel" data-i18n-attr="aria-label:solarPanel">
+    <section id="solar-panel" class="chart-panel pv-panel" aria-label="Solar panel" data-i18n-attr="aria-label:solarPanel">
       <div class="chart-head">
-        <h2 data-i18n="solarPanel"></h2>
+        <h2 data-i18n="solarPanel">Solar panel</h2>
         <ul class="legend">
-          <li><i class="sw b-panel"></i><span data-i18n="thisPanel"></span></li>
-          <li><i class="sw-path e-flat"></i><span data-i18n="flatSurface"></span></li>
-          <li><i class="sw-path e-sun"></i><span data-i18n="facingSun"></span></li>
+          <li><i class="sw b-panel"></i><span data-i18n="thisPanel">This panel</span></li>
+          <li><i class="sw-path e-flat"></i><span data-i18n="flatSurface">Flat surface</span></li>
+          <li><i class="sw-path e-sun"></i><span data-i18n="facingSun">Facing the sun</span></li>
         </ul>
       </div>
 
       <div class="pv-controls">
-        <div class="pv-presets" role="group" data-i18n-attr="aria-label:angleAria">
-          <span class="pv-label" data-i18n="angle"></span>
-          <button type="button" data-mode="year" data-i18n="mostPerYear"></button>
-          <button type="button" data-mode="steady" data-i18n="steadiest"></button>
-          <span id="pv-custom" class="pv-custom" hidden data-i18n="custom"></span>
+        <div class="pv-presets" role="group" aria-label="Choose the angle" data-i18n-attr="aria-label:angleAria">
+          <span class="pv-label" data-i18n="angle">Angle</span>
+          <button type="button" data-mode="year" data-i18n="mostPerYear">Most per year</button>
+          <button type="button" data-mode="steady" data-i18n="steadiest">Steadiest months</button>
+          <span id="pv-custom" class="pv-custom" hidden data-i18n="custom">Custom</span>
         </div>
         <label class="pv-slider">
-          <span class="pv-label" data-i18n="tilt"></span>
+          <span class="pv-label" data-i18n="tilt">Tilt</span>
           <input id="pv-tilt" type="range" min="0" max="90" step="1">
           <output id="pv-tilt-out"></output>
         </label>
         <label class="pv-slider">
-          <span class="pv-label" data-i18n="facing"></span>
+          <span class="pv-label" data-i18n="facing">Facing</span>
           <input id="pv-az" type="range" min="0" max="359" step="1">
           <output id="pv-az-out"></output>
         </label>
         <div class="pv-hours">
-          <span class="pv-label" data-i18n="hoursCount"></span>
-          <select id="pv-from" data-i18n-attr="aria-label:from"></select>
-          <span data-i18n="to"></span>
-          <select id="pv-to" data-i18n-attr="aria-label:to"></select>
+          <span class="pv-label" data-i18n="hoursCount">Hours that count</span>
+          <select id="pv-from" aria-label="From" data-i18n-attr="aria-label:from"></select>
+          <span data-i18n="to">to</span>
+          <select id="pv-to" aria-label="to" data-i18n-attr="aria-label:to"></select>
         </div>
       </div>
 
@@ -165,29 +236,29 @@
 
       <div class="pv-charts">
         <div>
-          <h3 class="pv-h"><span data-i18n="avgByMonth"></span> <span>· <span data-i18n="unitKwh"></span></span></h3>
+          <h3 class="pv-h"><span data-i18n="avgByMonth">Average per day, by month</span> <span>· <span data-i18n="unitKwh">kWh/m²</span></span></h3>
           <div id="pv-monthly" class="chart"></div>
         </div>
         <div>
-          <h3 class="pv-h"><span id="pv-day-title"></span> <span>· <span data-i18n="unitW"></span></span></h3>
+          <h3 class="pv-h"><span id="pv-day-title"></span> <span>· <span data-i18n="unitW">W/m²</span></span></h3>
           <div id="pv-day" class="chart"></div>
         </div>
       </div>
 
-      <p class="notes" data-i18n-html="notesPanel"></p>
+      <p class="notes" data-i18n-html="notesPanel"><em>Most per year</em> finds the angle that collects the most sunlight over the year; <em>Steadiest months</em> finds the one whose worst month is as good as possible (useful to secure a minimum in winter). Both only count the hours you choose. Tilt is 0° flat and 90° vertical; facing is the compass direction the panel looks to. Figures are sunlight reaching the panel on clear days (direct, sky and 20% ground reflection), without shade or clouds; a typical panel turns about 20% of it into electricity.</p>
     </section>
 
-    <section class="chart-panel sunpath-panel" data-i18n-attr="aria-label:sunPathAria">
+    <section class="chart-panel sunpath-panel" aria-label="Sun path diagram" data-i18n-attr="aria-label:sunPathAria">
       <div class="chart-head">
-        <h2 id="sunpath-title" data-i18n="sunPath"></h2>
+        <h2 id="sunpath-title" data-i18n="sunPath">Sun path</h2>
         <ul class="legend">
-          <li><i class="sw-path p-sel"></i><span data-i18n="selectedDay"></span></li>
-          <li><i class="sw-path p-jun"></i><span data-i18n="juneSolstice"></span></li>
-          <li><i class="sw-path p-dec"></i><span data-i18n="decemberSolstice"></span></li>
-          <li><i class="sw-path p-eq"></i><span data-i18n="equinox"></span></li>
-          <li><i class="sw-path p-an"></i><span data-i18n="analemma"></span></li>
-          <li><i class="sw b-sun"></i><span data-i18n="everyPosition"></span></li>
-          <li><i class="sw-now"></i><span data-i18n="sunNow"></span></li>
+          <li><i class="sw-path p-sel"></i><span data-i18n="selectedDay">Selected day</span></li>
+          <li><i class="sw-path p-jun"></i><span data-i18n="juneSolstice">June solstice</span></li>
+          <li><i class="sw-path p-dec"></i><span data-i18n="decemberSolstice">December solstice</span></li>
+          <li><i class="sw-path p-eq"></i><span data-i18n="equinox">Equinox</span></li>
+          <li><i class="sw-path p-an"></i><span data-i18n="analemma">Analemma</span></li>
+          <li><i class="sw b-sun"></i><span data-i18n="everyPosition">Every position in the year</span></li>
+          <li><i class="sw-now"></i><span data-i18n="sunNow">Sun now</span></li>
         </ul>
       </div>
       <div class="sunpath-body">
@@ -195,47 +266,51 @@
         <div class="sunpath-side">
           <table class="sp-table">
             <thead>
-              <tr><th data-i18n="day"></th><th data-i18n="sunrise"></th><th data-i18n="noonAltitude"></th><th data-i18n="sunset"></th></tr>
+              <tr><th data-i18n="day">Day</th><th data-i18n="sunrise">Sunrise</th><th data-i18n="noonAltitude">Noon altitude</th><th data-i18n="sunset">Sunset</th></tr>
             </thead>
             <tbody id="sunpath-rows"></tbody>
           </table>
-          <p class="notes" data-i18n-html="notesSunPath"></p>
+          <p class="notes" data-i18n-html="notesSunPath">The circle is the horizon, seen from above with north up; the centre is straight overhead. Rings mark the sun's altitude every 10°. Dots are full hours; the part outside the circle is below the horizon. Azimuth is measured clockwise from north. Hover a path to read the time and position.</p>
 
           <div class="an-block">
-            <h3 class="pv-h"><span data-i18n="analemma"></span> <span data-i18n="analemmaSub"></span></h3>
+            <h3 class="pv-h"><span data-i18n="analemma">Analemma</span> <span data-i18n="analemmaSub">· where the sun is at the same time every day</span></h3>
             <div class="an-controls">
               <label class="pv-slider">
-                <span class="pv-label" data-i18n="time"></span>
+                <span class="pv-label" data-i18n="time">Time</span>
                 <input id="an-time" type="range" min="0" max="1435" step="5" value="720">
                 <output id="an-time-out">12:00</output>
               </label>
-              <label class="an-dst"><input id="an-dst" type="checkbox"> <span data-i18n="followDst"></span></label>
+              <label class="an-dst"><input id="an-dst" type="checkbox"> <span data-i18n="followDst">Follow summer time</span></label>
             </div>
             <div id="analemma" class="sunpath"></div>
-            <p class="notes" data-i18n-html="notesAnalemma"></p>
+            <p class="notes" data-i18n-html="notesAnalemma">As a camera fixed in place would see it, photographing the sun at this time every day. The figure 8 appears because Earth's orbit is elliptical and its axis is tilted, so sundial time runs up to 16 minutes ahead of or behind the clock. With <em>Follow summer time</em>, the clock change splits it in two. Dots mark the 1st of each month; the large dot is the selected day.</p>
           </div>
         </div>
       </div>
     </section>
+    <section id="about" class="chart-panel about" aria-labelledby="about-title">
+      <h2 id="about-title" data-i18n="aboutTitle">About Sun Path</h2>
+      <div class="about-text" data-i18n-html="aboutHtml"><p>Sun Path calculates sunrise, sunset, dawn and dusk for any place on Earth and any day, in local time and with daylight saving time. Choose a place by searching, clicking the map or using your location, then pick a day.</p><p><strong>Dawn</strong> and <strong>dusk</strong> are civil twilight: the sun is less than 6° below the horizon and there is still enough light outdoors. <strong>Solar noon</strong> is when the sun is highest. The <strong>sun path</strong> shows how the sun moves across the sky, and the <strong>analemma</strong> is the figure 8 it traces when seen at the same clock time throughout the year.</p><p>Solar energy figures are clear-sky estimates: the most sunlight that can reach a flat surface, a surface facing the sun, or a solar panel at the angle you choose, on cloudless days. Everything is calculated in your browser.</p></div>
+    </section>
   </main>
 
   <footer class="foot">
-    <p data-i18n-html="footerData"></p>
+    <p data-i18n-html="footerData">Place search &amp; time zones: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), with data from <a href="https://www.geonames.org/">GeoNames</a> · Map &amp; place names: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL) · Map library: <a href="https://leafletjs.com/">Leaflet</a> · Sun positions and solar estimates are computed in your browser.</p>
     <p>
-      <span data-i18n="noCookies"></span> ·
-      <a id="legal-link" href="legal.html" data-i18n-html="legalLink"></a> ·
-      <a href="https://github.com/jgomezsa/sunpath" data-i18n="sourceCode"></a> ·
-      <span data-i18n="copyright"></span>
+      <span data-i18n="noCookies">No cookies, no tracking</span> ·
+      <a id="legal-link" href="legal.html" data-i18n-html="legalLink">Legal notice &amp; privacy</a> ·
+      <a href="https://github.com/jgomezsa/sunpath" data-i18n="sourceCode">Source code</a> ·
+      <span data-i18n="copyright">© 2026 jgomezsa · All rights reserved</span>
     </p>
   </footer>
 
-  <script src="i18n.js?v=5"></script>
+  <script src="i18n.js?v=6"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="sun.js?v=5"></script>
-  <script src="chart.js?v=5"></script>
-  <script src="sunpath.js?v=5"></script>
-  <script src="solar.js?v=5"></script>
-  <script src="panel.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="sun.js?v=6"></script>
+  <script src="chart.js?v=6"></script>
+  <script src="sunpath.js?v=6"></script>
+  <script src="solar.js?v=6"></script>
+  <script src="panel.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

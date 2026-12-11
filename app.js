@@ -703,6 +703,7 @@
     updateLegalLink();
     if (state.place?.isDefault) Object.assign(state.place, defaultNames());
     if (state.place) { updateUrl(); render(); }
+    I18N.apply(); // canonical address now includes ?lang=
   });
 
   // ---------------- Start ----------------

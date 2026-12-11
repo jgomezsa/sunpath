@@ -1,6 +1,6 @@
 I18N.add("es", {
   // Página
-  pageTitle: "Daywheel — horas del sol, trayectoria solar y energía solar",
+  pageTitle: "Sun Path — horas del sol, trayectoria solar y energía solar",
   tagline: "Horas del sol, trayectoria solar y energía solar para cualquier lugar de la Tierra",
   language: "Idioma",
 
@@ -163,6 +163,10 @@ I18N.add("es", {
   // Brújula: 16 rumbos desde el norte, en sentido horario
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  metaDescription: "Horas de salida y puesta del sol, alba y anochecer para cualquier lugar de la Tierra, con gráfico anual de luz, trayectoria solar, analema y estimaciones de energía solar y de inclinación de paneles. Gratis.",
+  aboutTitle: "Acerca de Sun Path",
+  aboutHtml: "<p>Sun Path calcula la salida y la puesta del sol, el alba y el anochecer para cualquier lugar de la Tierra y cualquier día, en hora local y con el horario de verano. Elige un lugar buscándolo, haciendo clic en el mapa o usando tu ubicación, y después elige un día.</p><p>El <strong>alba</strong> y el <strong>anochecer</strong> corresponden al crepúsculo civil: el sol está a menos de 6° bajo el horizonte y todavía hay luz suficiente al aire libre. El <strong>mediodía solar</strong> es el momento en que el sol está más alto. La <strong>trayectoria solar</strong> muestra cómo se mueve el sol por el cielo, y el <strong>analema</strong> es el 8 que dibuja si se observa a la misma hora del reloj a lo largo del año.</p><p>Los datos de energía solar son estimaciones con cielo despejado: la máxima luz solar que puede llegar a una superficie horizontal, a una superficie orientada al sol o a un panel solar con el ángulo que elijas, en días sin nubes. Todo se calcula en tu navegador.</p>",
+  noscript: "Sun Path necesita JavaScript para calcular las horas del sol. Actívalo en tu navegador.",
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Pie de página

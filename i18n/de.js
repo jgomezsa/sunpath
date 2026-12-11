@@ -1,6 +1,6 @@
 I18N.add("de", {
   // Page
-  pageTitle: "Daywheel — Sonnenzeiten, Sonnenbahn und Solarenergie",
+  pageTitle: "Sun Path — Sonnenzeiten, Sonnenbahn und Solarenergie",
   tagline: "Sonnenzeiten, Sonnenbahn und Solarenergie für jeden Ort der Erde",
   language: "Sprache",
 
@@ -163,6 +163,10 @@ I18N.add("de", {
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = O, 8 = S, 12 = W)
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  metaDescription: "Sonnenaufgang, Sonnenuntergang, Morgen- und Abenddämmerung für jeden Ort der Erde, mit Jahresverlauf des Tageslichts, Sonnenbahn, Analemma sowie Schätzungen zu Solarenergie und Modulneigung. Kostenlos.",
+  aboutTitle: "Über Sun Path",
+  aboutHtml: "<p>Sun Path berechnet Sonnenaufgang, Sonnenuntergang, Morgen- und Abenddämmerung für jeden Ort der Erde und jeden Tag, in Ortszeit und mit Sommerzeit. Einen Ort per Suche, Klick auf die Karte oder über den eigenen Standort wählen, dann einen Tag auswählen.</p><p><strong>Morgen-</strong> und <strong>Abenddämmerung</strong> meinen die bürgerliche Dämmerung: Die Sonne steht weniger als 6° unter dem Horizont, und draußen ist es noch hell genug. Der <strong>Sonnenmittag</strong> ist der Zeitpunkt, an dem die Sonne am höchsten steht. Die <strong>Sonnenbahn</strong> zeigt, wie die Sonne über den Himmel wandert, und das <strong>Analemma</strong> ist die Acht, die sie zur selben Uhrzeit im Lauf des Jahres beschreibt.</p><p>Die Solarenergie-Werte sind Schätzungen bei klarem Himmel: das Maximum an Sonnenlicht, das an wolkenlosen Tagen eine ebene Fläche, eine zur Sonne ausgerichtete Fläche oder ein Solarmodul im gewählten Winkel erreichen kann. Alles wird im Browser berechnet.</p>",
+  noscript: "Sun Path benötigt JavaScript, um die Sonnenzeiten zu berechnen. Bitte im Browser aktivieren.",
   compass: ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
 
   // Footer

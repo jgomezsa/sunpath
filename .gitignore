@@ -7,3 +7,6 @@ CLAUDE.local.md
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local list of possible improvements (not published)
+IMPROVEMENTS.md

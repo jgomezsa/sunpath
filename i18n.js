@@ -22,13 +22,13 @@
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "5";
+  const VERSION = "6";
 
   const DICT = {};
 
   DICT.en = {
     // Page
-    pageTitle: "Daywheel — sun times, sun path and solar energy",
+    pageTitle: "Sun Path — sunrise, sunset, daylight and solar energy",
     tagline: "Sun times, sun path and solar energy for any place on Earth",
     language: "Language",
 
@@ -188,6 +188,17 @@
     analemmaBelow: "At this time the sun is well below the horizon all year.",
     analemmaAria: "Analemma: the sun's position at the same time every day of the year",
 
+    // SEO and About section
+
+    metaDescription: "Free sunrise, sunset, dawn and dusk times for any place on Earth, with a year graph of daylight, sun path diagram, analemma, and clear-sky solar energy and solar-panel angle estimates.",
+
+    aboutTitle: "About Sun Path",
+
+    aboutHtml: "<p>Sun Path calculates sunrise, sunset, dawn and dusk for any place on Earth and any day, in local time and with daylight saving time. Choose a place by searching, clicking the map or using your location, then pick a day.</p><p><strong>Dawn</strong> and <strong>dusk</strong> are civil twilight: the sun is less than 6° below the horizon and there is still enough light outdoors. <strong>Solar noon</strong> is when the sun is highest. The <strong>sun path</strong> shows how the sun moves across the sky, and the <strong>analemma</strong> is the figure 8 it traces when seen at the same clock time throughout the year.</p><p>Solar energy figures are clear-sky estimates: the most sunlight that can reach a flat surface, a surface facing the sun, or a solar panel at the angle you choose, on cloudless days. Everything is calculated in your browser.</p>",
+
+    noscript: "Sun Path needs JavaScript to calculate sun times. Please enable it in your browser.",
+
+
     // Units (Russian writes them differently)
     unitKwh: "kWh/m²",
     unitW: "W/m²",
@@ -286,6 +297,14 @@
     });
     document.documentElement.lang = I18N.lang;
     document.title = I18N.t("pageTitle");
+    // Search engines that run scripts see the description and canonical address of the language shown.
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", I18N.t("metaDescription"));
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) {
+      const base = canon.href.split("?")[0];
+      canon.href = new URLSearchParams(location.search).has("lang") ? `${base}?lang=${I18N.lang}` : base;
+    }
   };
 
   /** Switch language; resolves once its texts are loaded and applied. */

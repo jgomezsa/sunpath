@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jgomezsa.github.io/sunpath/sitemap.xml

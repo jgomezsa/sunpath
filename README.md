@@ -1,4 +1,4 @@
-# Daywheel
+# Sun Path
 
 Sunrise, sunset, dawn and dusk times, a year graph of daylight, the sun path and analemma,
 and clear-sky solar energy and solar-panel estimates for any place on Earth.

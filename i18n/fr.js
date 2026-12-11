@@ -1,6 +1,6 @@
 I18N.add("fr", {
   // Page
-  pageTitle: "Daywheel — heures du soleil, course du soleil et énergie solaire",
+  pageTitle: "Sun Path — heures du soleil, course du soleil et énergie solaire",
   tagline: "Heures du soleil, course du soleil et énergie solaire partout sur Terre",
   language: "Langue",
 
@@ -163,6 +163,10 @@ I18N.add("fr", {
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = E, 8 = S, 12 = W)
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  metaDescription: "Heures de lever et de coucher du soleil, d'aube et de crépuscule partout sur Terre, avec graphique annuel de la lumière du jour, course du soleil, analemme et estimations d'énergie solaire et d'inclinaison de panneaux. Gratuit.",
+  aboutTitle: "À propos de Sun Path",
+  aboutHtml: "<p>Sun Path calcule le lever et le coucher du soleil, l'aube et le crépuscule pour n'importe quel lieu sur Terre et n'importe quel jour, en heure locale et avec l'heure d'été. Choisissez un lieu en le recherchant, en cliquant sur la carte ou avec votre position, puis choisissez un jour.</p><p>L'<strong>aube</strong> et le <strong>crépuscule</strong> correspondent au crépuscule civil : le soleil est à moins de 6° sous l'horizon et il fait encore assez clair dehors. Le <strong>midi solaire</strong> est le moment où le soleil est le plus haut. La <strong>course du soleil</strong> montre comment le soleil se déplace dans le ciel, et l'<strong>analemme</strong> est le 8 qu'il dessine lorsqu'on l'observe à la même heure tout au long de l'année.</p><p>Les données d'énergie solaire sont des estimations par ciel clair : le maximum de lumière solaire pouvant atteindre une surface plane, une surface face au soleil ou un panneau solaire incliné selon votre choix, par jour sans nuages. Tout est calculé dans votre navigateur.</p>",
+  noscript: "Sun Path a besoin de JavaScript pour calculer les heures du soleil. Activez-le dans votre navigateur.",
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Footer

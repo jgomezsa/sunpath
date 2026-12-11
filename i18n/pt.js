@@ -1,6 +1,6 @@
 I18N.add("pt", {
   // Page
-  pageTitle: "Daywheel — horas do sol, trajetória solar e energia solar",
+  pageTitle: "Sun Path — horas do sol, trajetória solar e energia solar",
   tagline: "Horas do sol, trajetória solar e energia solar para qualquer lugar da Terra",
   language: "Idioma",
 
@@ -163,6 +163,10 @@ I18N.add("pt", {
   // Compass: 16 points from north, clockwise (index 0 = N, 4 = E, 8 = S, 12 = W)
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  metaDescription: "Horas do nascer e do pôr do sol, alvorada e crepúsculo para qualquer lugar da Terra, com gráfico anual da luz do dia, trajetória do sol, analema e estimativas de energia solar e de inclinação de painéis. Grátis.",
+  aboutTitle: "Sobre o Sun Path",
+  aboutHtml: "<p>O Sun Path calcula o nascer e o pôr do sol, a alvorada e o crepúsculo para qualquer lugar da Terra e qualquer dia, na hora local e com a hora de verão. Escolha um lugar pesquisando, clicando no mapa ou usando a sua localização, e depois escolha um dia.</p><p>A <strong>alvorada</strong> e o <strong>crepúsculo</strong> correspondem ao crepúsculo civil: o sol está a menos de 6° abaixo do horizonte e ainda há luz suficiente ao ar livre. O <strong>meio-dia solar</strong> é o momento em que o sol está mais alto. A <strong>trajetória do sol</strong> mostra como o sol se move no céu, e o <strong>analema</strong> é o 8 que ele desenha quando observado à mesma hora do relógio ao longo do ano.</p><p>Os dados de energia solar são estimativas com céu limpo: o máximo de luz solar que pode chegar a uma superfície horizontal, a uma superfície virada para o sol ou a um painel solar com o ângulo que escolher, em dias sem nuvens. Tudo é calculado no seu navegador.</p>",
+  noscript: "O Sun Path precisa de JavaScript para calcular as horas do sol. Ative-o no seu navegador.",
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Footer

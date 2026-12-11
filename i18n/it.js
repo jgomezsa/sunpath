@@ -1,6 +1,6 @@
 I18N.add("it", {
   // Page
-  pageTitle: "Daywheel — orari del sole, percorso solare ed energia solare",
+  pageTitle: "Sun Path — orari del sole, percorso solare ed energia solare",
   tagline: "Orari del sole, percorso solare ed energia solare per qualsiasi luogo della Terra",
   language: "Lingua",
 
@@ -163,6 +163,10 @@ I18N.add("it", {
   // Compass: 16 points from north, clockwise
   unitKwh: "kWh/m²",
   unitW: "W/m²",
+  metaDescription: "Orari di alba, tramonto, aurora e crepuscolo per qualsiasi luogo della Terra, con grafico annuale della luce, percorso del sole, analemma e stime di energia solare e di inclinazione dei pannelli. Gratis.",
+  aboutTitle: "Informazioni su Sun Path",
+  aboutHtml: "<p>Sun Path calcola alba, tramonto, aurora e crepuscolo per qualsiasi luogo della Terra e qualsiasi giorno, in ora locale e con l'ora legale. Scegli un luogo cercandolo, facendo clic sulla mappa o usando la tua posizione, poi scegli un giorno.</p><p>L'<strong>aurora</strong> e il <strong>crepuscolo</strong> corrispondono al crepuscolo civile: il sole è a meno di 6° sotto l'orizzonte e all'aperto c'è ancora luce sufficiente. Il <strong>mezzogiorno solare</strong> è il momento in cui il sole è più alto. Il <strong>percorso del sole</strong> mostra come il sole si muove nel cielo, e l'<strong>analemma</strong> è l'8 che disegna se osservato alla stessa ora dell'orologio durante l'anno.</p><p>I dati sull'energia solare sono stime a cielo sereno: la massima luce solare che può raggiungere una superficie orizzontale, una superficie rivolta al sole o un pannello solare con l'inclinazione scelta, nei giorni senza nuvole. Tutto viene calcolato nel tuo browser.</p>",
+  noscript: "Sun Path ha bisogno di JavaScript per calcolare gli orari del sole. Attivalo nel browser.",
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Footer

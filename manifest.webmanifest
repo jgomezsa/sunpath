@@ -1,0 +1,27 @@
+{
+  "name": "Sun Path",
+  "short_name": "Sun Path",
+  "description": "Free sunrise, sunset, dawn and dusk times for any place on Earth, with a year graph of daylight, sun path diagram, analemma, and clear-sky solar energy and solar-panel angle estimates.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#1f2a44",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
