@@ -171,5 +171,6 @@ I18N.add("ru", {
   footerData: "Данные: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Правовая информация и конфиденциальность",
   sourceCode: "Исходный код",
+  citiesLink: "Города Европы",
   copyright: "© 2026 jgomezsa · Все права защищены",
 });

@@ -22,7 +22,7 @@
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "8";
+  const VERSION = "9";
 
   const DICT = {};
 
@@ -214,6 +214,7 @@
     footerData: "Data: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
     legalLink: "Legal notice &amp; privacy",
     sourceCode: "Source code",
+    citiesLink: "European cities",
     copyright: "© 2026 jgomezsa · All rights reserved",
   };
 

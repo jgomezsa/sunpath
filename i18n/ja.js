@@ -176,5 +176,6 @@ I18N.add("ja", {
   footerData: "データ： <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "サイトについて・プライバシー",
   sourceCode: "ソースコード",
+  citiesLink: "ヨーロッパの都市",
   copyright: "© 2026 jgomezsa · All rights reserved.",
 });

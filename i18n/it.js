@@ -174,5 +174,6 @@ I18N.add("it", {
   footerData: "Dati: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
   legalLink: "Note legali e privacy",
   sourceCode: "Codice sorgente",
+  citiesLink: "Città europee",
   copyright: "© 2026 jgomezsa · Tutti i diritti riservati",
 });
