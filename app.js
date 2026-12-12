@@ -548,7 +548,8 @@
       analemma: { samples, minutes: an.minutes },
       horizon: terrainActive(),
     });
-    SunPath.renderAnalemma($("analemma"), { samples, minutes: an.minutes, lon: p.lon, selected: ref, fmtDate: formatDate });
+    SunPath.renderAnalemma($("analemma"), { samples, minutes: an.minutes, lon: p.lon, selected: ref, fmtDate: formatDate,
+      horizon: terrainActive() });
     $("an-time-out").textContent = `${pad(Math.floor(an.minutes / 60))}:${pad(an.minutes % 60)}${an.dst ? "" : ` ${t("winterTime")}`}`;
     $("legend-terrain").hidden = !terrainActive();
     $("sunpath-title").textContent = `${t("sunPath")} · ${isToday ? t("todayLower") : formatDate(ref)}`;

@@ -12,7 +12,7 @@ const S = globalThis.SunTimes;
 const P = globalThis.SolarPanel;
 const ROOT = new URL("../", import.meta.url);
 const SITE = "https://jgomezsa.github.io/sunpath/";
-const V = "10";                      // cache-busting version, same as index.html
+const V = "11";                      // cache-busting version, same as index.html
 const YEAR = +(Deno.args[0] || 2027);
 const TL = 3;                        // air clarity, the site's default
 

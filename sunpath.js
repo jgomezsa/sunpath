@@ -308,7 +308,7 @@
   /**
    * The analemma as a camera pointed at it would see it (azimuthal equidistant
    * projection around the figure's centre, so shapes and angles stay true).
-   * opts: { samples, minutes, lon, selected, fmtDate }
+   * opts: { samples, minutes, lon, selected, fmtDate, horizon? }
    */
   function renderAnalemma(container, opts) {
     const VW = Math.round(Math.min(1000, Math.max(300, container.clientWidth || 520)));
@@ -420,6 +420,26 @@
     }
     flushSeg();
 
+    // Terrain skyline, drawn over the figure (like on the sun path) so days behind the mountains look dimmed.
+    const hz = opts.horizon;
+    const skyAt = (az) => {
+      const a = ((az % 360) + 360) % 360, i = Math.floor(a), f = a - i;
+      return hz.h[i] * (1 - f) + hz.h[(i + 1) % 360] * f;
+    };
+    if (hz) {
+      const azC = Math.atan2(c[0], c[1]) * 180 / Math.PI; // direction the camera faces
+      const line = [];
+      for (let az = azC - 179; az <= azC + 179; az += 0.5) {
+        const p = proj(Math.max(0, skyAt(az)), az);
+        if (p) line.push(toV(p));
+      }
+      if (line.length > 1) {
+        const poly = [[line[0][0], VH + 50], ...line, [line[line.length - 1][0], VH + 50]];
+        const shape = node("polygon", { points: poly.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" "), class: "sp-terrain" }, g);
+        node("title", {}, shape).textContent = t("terrain");
+      }
+    }
+
     // Month marks (1st of each month) with labels pushed away from the figure's centre.
     const cx = V.reduce((a, b) => a + b.v[0], 0) / V.length, cy = V.reduce((a, b) => a + b.v[1], 0) / V.length;
     const MONTHS = root.I18N.months();
@@ -470,6 +490,7 @@
         t("azimuthValue", { v: nf(s.az, 1), dir: compass(s.az) }),
         t("sundialTime", { t: hm(solar) }),
         t(s.eot >= 0 ? "sunAhead" : "sunBehind", { m: nf(Math.abs(s.eot), 1) }),
+        ...(hz && s.alt >= 0 && s.alt < skyAt(s.az) ? [t("behindTerrain")] : []),
       ]) {
         const d = document.createElement("div");
         d.textContent = line;
