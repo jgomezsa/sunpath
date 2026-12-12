@@ -233,6 +233,19 @@
       }
     }
 
+    // Terrain skyline: the ring between the flat horizon and the mountains, over the paths so hidden parts look dimmed.
+    if (opts.horizon) {
+      const h = opts.horizon.h;
+      let d = "";
+      for (let az = 0; az <= 360; az++) {
+        const [x, y] = xy(Math.max(0, h[az % 360]), az);
+        d += `${az ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+      }
+      d += `ZM${C - R},${C}A${R},${R} 0 1,0 ${C + R},${C}A${R},${R} 0 1,0 ${C - R},${C}Z`;
+      const ring = node("path", { d, class: "sp-terrain", "fill-rule": "evenodd" }, svg);
+      node("title", {}, ring).textContent = t("terrain");
+    }
+
     // Current sun position (only when the selected day is today).
     if (opts.now) {
       const pos = S.sunPosition(opts.now, opts.lat, opts.lon);

@@ -21,13 +21,22 @@
 
   /** Daily data for one year; cached per place and year. */
   function yearData(year, lat, lon, tz) {
-    const key = [year, lat, lon, tz].join("|");
+    const key = [year, lat, lon, tz, S.horizonKey()].join("|");
     if (cache.key === key) return cache.days;
     const days = [];
     let date = { y: year, m: 1, d: 1 };
     while (date.y === year) {
       const info = S.dayInfo(date, lat, lon, tz);
-      days.push({ info, bands: bandsFor(info) });
+      const terrain = S.terrainDay(date, lat, lon, tz);
+      const bands = bandsFor(info);
+      if (terrain) {
+        // Morning, evening and any midday shade as separate bands, so each is drawn as one smooth shape.
+        const sh = shadeFor(bands.sun, terrain);
+        bands.shadeA = sh.slice(0, 1);
+        bands.shadeB = sh.length > 1 ? sh.slice(-1) : [];
+        bands.shadeM = sh.slice(1, -1);
+      }
+      days.push({ info, bands, terrain });
       date = S.addDays(date, 1);
     }
     cache = { key, days };
@@ -69,6 +78,22 @@
     return b;
   }
 
+  /** Daylight hours when the sun is behind the terrain: daylight minus the periods above the skyline. */
+  function shadeFor(sun, terrain) {
+    const up = terrain.periods.flatMap((p) => pieces(p.openStart ? 0 : hours(p.from), p.openEnd ? 24 : hours(p.to)));
+    let out = sun.map((iv) => [...iv]);
+    for (const [c, d] of up) {
+      out = out.flatMap(([a, b]) => {
+        if (d <= a || c >= b) return [[a, b]];
+        const parts = [];
+        if (c > a) parts.push([a, c]);
+        if (d < b) parts.push([d, b]);
+        return parts;
+      });
+    }
+    return out.filter(([a, b]) => b - a > 1 / 60);
+  }
+
   const x = (dayIndex, n) => M.left + (dayIndex / n) * PW;
   const y = (h) => M.top + PH - (h / 24) * PH;
 
@@ -83,7 +108,7 @@
    * Draw one band. Runs of days with a single, continuous interval become a
    * smooth polygon; anything else (polar edges, midnight wrap) becomes columns.
    */
-  function drawBand(g, days, band) {
+  function drawBand(g, days, band, cls = `b-${band}`) {
     const n = days.length;
     let run = [];
     const flush = () => {
@@ -95,7 +120,7 @@
         if (k === run.length - 1) xs.push(x(i + 1, n));
         for (const xx of xs) { top.push(`${xx.toFixed(1)},${y(iv[1]).toFixed(1)}`); bottom.push(`${xx.toFixed(1)},${y(iv[0]).toFixed(1)}`); }
       });
-      node("polygon", { points: top.concat(bottom.reverse()).join(" "), class: `b-${band}` }, g);
+      node("polygon", { points: top.concat(bottom.reverse()).join(" "), class: cls }, g);
       run = [];
     };
 
@@ -109,7 +134,7 @@
       } else {
         flush();
         for (const [lo, hi] of ivs) {
-          node("rect", { x: x(i, n), y: y(hi), width: PW / n + 0.4, height: y(lo) - y(hi), class: `b-${band}` }, g);
+          node("rect", { x: x(i, n), y: y(hi), width: PW / n + 0.4, height: y(lo) - y(hi), class: cls }, g);
         }
       }
     });
@@ -135,6 +160,7 @@
     node("rect", { x: M.left, y: M.top, width: PW, height: PH, class: "b-night" }, svg);
     const bands = node("g", {}, svg);
     for (const b of BANDS) drawBand(bands, days, b);
+    if (days[0].terrain) for (const b of ["shadeA", "shadeB", "shadeM"]) drawBand(bands, days, b, "b-shade");
 
     // Grid: hours (every 1 h, labelled every 2 h) and month starts.
     const grid = node("g", { class: "grid" }, svg);
@@ -194,6 +220,15 @@
         row.append(`${label} `);
         const b = document.createElement("b");
         b.textContent = opts.fmt(ev, cls);
+        row.append(b);
+        tip.append(row);
+      }
+      if (days[i].terrain) {
+        const row = document.createElement("div");
+        row.innerHTML = `<i class="sw b-shade"></i>`;
+        row.append(`${t("terrainOver")} `);
+        const b = document.createElement("b");
+        b.textContent = opts.fmtTerrain(days[i].terrain);
         row.append(b);
         tip.append(row);
       }

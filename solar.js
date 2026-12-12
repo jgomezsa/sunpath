@@ -37,7 +37,7 @@
   let cache = { key: "", data: null };
 
   function yearData(year, lat, lon, tz, elev, tl) {
-    const key = [year, lat, lon, tz, elev, tl].join("|");
+    const key = [year, lat, lon, tz, elev, tl, S.horizonKey()].join("|");
     if (cache.key === key) return cache.data;
 
     const days = [];

@@ -135,7 +135,76 @@
     const dniB = (ghi * (1 - (0.1 - 0.2 * Math.exp(-tl)) / (0.1 + 0.882 / fh1))) / cz;
     const dni = Math.max(0, Math.min(dniA, dniB));
     const dhi = Math.max(0, ghi - dni * cz);
-    return { ghi, dni, dhi, alt: pos.alt, az: pos.az };
+    if (!horizon) return { ghi, dni, dhi, alt: pos.alt, az: pos.az };
+    // Terrain: the skyline hides part of the sky (less diffuse light) and, when the sun is behind it, the beam.
+    const dhiT = dhi * horizon.svf;
+    const hidden = pos.alt < horizonAt(pos.az) - refraction(horizonAt(pos.az));
+    return { ghi: dhiT + (hidden ? 0 : dni * cz), dni: hidden ? 0 : dni, dhi: dhiT, alt: pos.alt, az: pos.az, hidden };
+  }
+
+  // ---------- Terrain horizon (optional; see horizon.js) ----------
+
+  let horizon = null; // { h: Float32Array(360) degrees, svf, key } or null for a flat horizon
+
+  function setHorizon(hz) { horizon = hz || null; }
+  /** Part of every cache key that depends on the horizon. */
+  function horizonKey() { return horizon ? horizon.key : ""; }
+
+  /** Skyline height (degrees) towards azimuth `az`, interpolated between whole degrees. */
+  function horizonAt(az) {
+    const a = mod(az, 360), i = Math.floor(a), f = a - i;
+    return horizon.h[i] * (1 - f) + horizon.h[(i + 1) % 360] * f;
+  }
+
+  /** Atmospheric refraction (degrees) for an apparent altitude, Bennett's formula. */
+  function refraction(h) {
+    h = Math.max(h, -4);
+    return 1 / Math.tan((h + 7.31 / (h + 4.4)) * RAD) / 60;
+  }
+
+  /** Is the top of the sun's disc above the skyline? (Same rule as sunrise: −0.833° on a flat horizon.) */
+  function sunAboveTerrain(ms, lat, lon) {
+    const p = sunPosition(ms, lat, lon);
+    const hz = horizonAt(p.az);
+    return p.alt > hz - refraction(hz) - 0.2667;
+  }
+
+  /**
+   * When the sun is above the terrain skyline on a local date.
+   * Returns { periods: [{from, to}] (described events), minutes, first, last } or null without a horizon.
+   * The sun can hide behind a peak and come back, so there may be several periods.
+   */
+  function terrainDay(date, lat, lon, tz) {
+    if (!horizon) return null;
+    const off = offsetMinutes(Date.UTC(date.y, date.m - 1, date.d, 12), tz);
+    const t0 = Date.UTC(date.y, date.m - 1, date.d) - off * MIN;
+    const t1 = Date.UTC(date.y, date.m - 1, date.d + 1) - offsetMinutes(Date.UTC(date.y, date.m - 1, date.d + 1, 12), tz) * MIN;
+    const STEP = 3 * MIN;
+    const edge = (a, b, upAtB) => { // bisection to ~10 s
+      while (b - a > 10000) {
+        const m = (a + b) / 2;
+        if (sunAboveTerrain(m, lat, lon) === upAtB) b = m; else a = m;
+      }
+      return (a + b) / 2;
+    };
+    const periods = [];
+    let start = sunAboveTerrain(t0, lat, lon) ? t0 : null;
+    let prev = t0;
+    for (let t = t0 + STEP; ; t += STEP) {
+      const tt = Math.min(t, t1);
+      const up = sunAboveTerrain(tt, lat, lon);
+      if (up && start === null) start = edge(prev, tt, true);
+      if (!up && start !== null) { periods.push([start, edge(prev, tt, false)]); start = null; }
+      prev = tt;
+      if (tt >= t1) break;
+    }
+    if (start !== null) periods.push([start, t1]);
+    let minutes = 0;
+    const out = periods.map(([a, b]) => {
+      minutes += (b - a) / MIN;
+      return { from: describe({ ms: a }, date, tz), to: describe({ ms: b }, date, tz), openStart: a === t0, openEnd: b === t1 };
+    });
+    return { periods: out, minutes: Math.round(minutes), first: out[0] || null, last: out[out.length - 1] || null };
   }
 
   // ---------- Time-zone helpers (Intl based) ----------
@@ -263,5 +332,6 @@
   root.SunTimes = {
     dayInfo, solarPosition, sunPosition, clearSky, today, addDays, addMonths,
     localParts, offsetMinutes, isDst, ALT,
+    setHorizon, horizonKey, horizonAt, terrainDay, sunAboveTerrain,
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

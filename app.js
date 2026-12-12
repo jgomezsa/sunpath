@@ -36,6 +36,7 @@
     tl: 3,         // Linke turbidity (air clarity) for the solar-energy model
     pv: { mode: "year", tilt: 35, az: 180, win: [0, 24] }, // solar panel: preset or "custom"
     an: { minutes: 720, dst: false },                      // analemma time of day
+    terrain: { on: true, hz: null, failed: false },        // terrain horizon (horizon.js)
   };
 
   const $ = (id) => document.getElementById(id);
@@ -133,8 +134,58 @@
     marker.setLatLng([place.lat, place.lon]);
     if (pan) map.setView([place.lat, place.lon], Math.max(map.getZoom(), 8));
     updateUrl();
+    loadTerrain(place);
     render();
   }
+
+  // ---------------- Terrain horizon ----------------
+  // Loaded after the first render; everything is drawn again once the skyline is known.
+
+  const TERRAIN_MIN = 1; // degrees: below this the skyline is treated as flat (data noise, distant hills)
+  let terrainToken = 0;
+
+  function loadTerrain(place) {
+    const token = ++terrainToken;
+    state.terrain.hz = null;
+    state.terrain.failed = false;
+    applyTerrain();
+    if (!window.Horizon) return;
+    Horizon.compute(place.lat, place.lon).then((hz) => {
+      if (token !== terrainToken) return;
+      state.terrain.hz = hz;
+      applyTerrain();
+      render();
+    }).catch(() => {
+      if (token !== terrainToken) return;
+      state.terrain.failed = true;
+      renderTerrainLine();
+    });
+  }
+
+  /** The skyline in use, or null (flat horizon). */
+  const terrainActive = () => {
+    const { on, hz } = state.terrain;
+    return on && hz && hz.max >= TERRAIN_MIN ? hz : null;
+  };
+  function applyTerrain() { S.setHorizon(terrainActive()); }
+
+  function renderTerrainLine() {
+    const { hz, failed } = state.terrain;
+    const line = $("terrain-line");
+    const shown = failed || (hz && hz.max >= TERRAIN_MIN);
+    line.hidden = !shown;
+    if (!shown) return;
+    $("terrain-on").disabled = failed;
+    $("terrain-text").textContent = failed ? t("terrainFailed")
+      : t("terrainLine", { h: nf(hz.max), dir: I18N.compass(hz.maxAz) });
+    line.title = t("terrainInfo");
+  }
+
+  $("terrain-on").addEventListener("change", (e) => {
+    state.terrain.on = e.target.checked;
+    applyTerrain();
+    render();
+  });
 
   // ---------------- Search box ----------------
 
@@ -295,7 +346,8 @@
     el.refdate.value = isoDate(ref);
     el.resetDate.disabled = isToday;
     el.dayName.textContent = (isToday ? `${t("today")} · ` : "") + I18N.dateLong(ref);
-    renderSummary(S.dayInfo(ref, p.lat, p.lon, p.tz));
+    renderSummary(S.dayInfo(ref, p.lat, p.lon, p.tz), S.terrainDay(ref, p.lat, p.lon, p.tz));
+    renderTerrainLine();
     drawnWidth = $("chart").clientWidth;
     drawnHeight = innerHeight;
     renderChart(p, ref, today);
@@ -342,9 +394,11 @@
       year: ref.y, lat: p.lat, lon: p.lon, tz: p.tz, selected: ref, today,
       onSelect: (date) => { state.refDate = date; render(); },
       fmtDate: formatDate,
+      fmtTerrain: terrainText,
       fmt: (ev, kind) => ev.always ? polarText(ev, kind !== "sun")
         : `${pad(ev.hh)}:${pad(ev.mm)}${ev.dayOffset > 0 ? "*" : ev.dayOffset < 0 ? "†" : ""}`,
     });
+    $("legend-shade").hidden = !terrainActive();
     const elapsed = ((res.dayOfYear - 1) / res.daysInYear) * 100;
     $("chart-info").textContent = t("yearProgress", { n: res.dayOfYear, total: res.daysInYear, elapsed: nf(elapsed, 1) });
   }
@@ -428,7 +482,7 @@
     const pv = state.pv;
     const base = { year: ref.y, lat: p.lat, lon: p.lon, tz: p.tz, elev: p.elev || 0, tl: state.tl, win: pv.win };
     if (pv.mode !== "custom") {
-      const key = JSON.stringify([base, pv.mode]);
+      const key = JSON.stringify([base, pv.mode, S.horizonKey()]);
       if (pvBestCache.key !== key) pvBestCache = { key, angle: SolarPanel.best(base, pv.mode) };
       pv.tilt = pvBestCache.angle.tilt;
       pv.az = pvBestCache.angle.az;
@@ -492,9 +546,11 @@
       lat: p.lat, lon: p.lon, tz: p.tz, paths, fmtTime, fmtDate: formatDate, selected: ref,
       now: isToday ? Date.now() : null,
       analemma: { samples, minutes: an.minutes },
+      horizon: terrainActive(),
     });
     SunPath.renderAnalemma($("analemma"), { samples, minutes: an.minutes, lon: p.lon, selected: ref, fmtDate: formatDate });
     $("an-time-out").textContent = `${pad(Math.floor(an.minutes / 60))}:${pad(an.minutes % 60)}${an.dst ? "" : ` ${t("winterTime")}`}`;
+    $("legend-terrain").hidden = !terrainActive();
     $("sunpath-title").textContent = `${t("sunPath")} · ${isToday ? t("todayLower") : formatDate(ref)}`;
 
     // Side table: selected day first, then the reference days.
@@ -555,7 +611,14 @@
     }
   }, 60000);
 
-  function renderSummary(info) {
+  /** "12:24–16:00" (first to last moment above the skyline) or "hidden all day". */
+  function terrainText(td) {
+    if (!td.periods.length) return t("terrainHiddenAllDay");
+    const f = (e, open) => (open ? "" : `${pad(e.hh)}:${pad(e.mm)}${e.dayOffset > 0 ? "*" : e.dayOffset < 0 ? "†" : ""}`);
+    return `${f(td.first.from, td.first.openStart)}–${f(td.last.to, td.last.openEnd)}`;
+  }
+
+  function renderSummary(info, terrain) {
     const cards = [
       [t("dawn"), info.dawn, "c-dawn"],
       [t("sunrise"), info.sunrise, "c-sun"],
@@ -564,6 +627,7 @@
       [t("dusk"), info.dusk, "c-dusk"],
       [t("daylight"), info.daylight, ""],
     ];
+    if (terrain) cards.push([t("terrainOver"), { terrain }, "c-terrain"]);
     el.summary.innerHTML = "";
     for (const [name, v, cls] of cards) {
       const div = document.createElement("div");
@@ -571,7 +635,14 @@
       const span = document.createElement("span");
       span.textContent = name;
       const b = document.createElement("b");
-      if ("minutes" in v) {
+      if (v.terrain) {
+        b.textContent = terrainText(v.terrain);
+        const small = document.createElement("small");
+        small.textContent = t("hoursMinutes", { h: Math.floor(v.terrain.minutes / 60), m: pad(v.terrain.minutes % 60) });
+        div.append(span, b, small);
+        el.summary.append(div);
+        continue;
+      } else if ("minutes" in v) {
         b.textContent = t("hoursMinutes", { h: Math.floor(v.minutes / 60), m: pad(v.minutes % 60) });
       } else if (v.always) {
         b.textContent = polarText(v, cls !== "c-sun");

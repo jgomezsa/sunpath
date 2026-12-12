@@ -173,7 +173,14 @@ I18N.add("ja", {
   compass: ["北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西"],
 
   // Footer
-  footerData: "データ： <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+  footerData: "データ： <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">Terrain Tiles</a>",
+  terrainOver: "地形の上",
+  terrainHiddenAllDay: "終日隠れる",
+  terrainLine: "地形の影 · 山の高さ最大 {h}°（{dir}）",
+  terrainInfo: "半径40 km以内の標高データから計算（解像度約30～60 m）。建物や樹木は含みません。",
+  behindTerrain: "地形に隠れた太陽",
+  terrain: "地形",
+  terrainFailed: "地形データを取得できません",
   legalLink: "サイトについて・プライバシー",
   sourceCode: "ソースコード",
   citiesLink: "ヨーロッパの都市",

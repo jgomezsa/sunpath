@@ -168,7 +168,14 @@ I18N.add("ru", {
 
   compass: ["С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ", "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ"],
 
-  footerData: "Данные: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+  footerData: "Данные: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">Terrain Tiles</a>",
+  terrainOver: "Над рельефом",
+  terrainHiddenAllDay: "скрыто весь день",
+  terrainLine: "Тень рельефа · горы до {h}° ({dir})",
+  terrainInfo: "Рассчитано по данным о высотах в радиусе 40 км (детализация около 30–60 м). Здания и деревья не учитываются.",
+  behindTerrain: "Солнце за рельефом",
+  terrain: "Рельеф",
+  terrainFailed: "Данные о рельефе недоступны",
   legalLink: "Правовая информация и конфиденциальность",
   sourceCode: "Исходный код",
   citiesLink: "Города Европы",

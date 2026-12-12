@@ -28,7 +28,7 @@
   /** Daylight samples of a whole year, in flat arrays for fast evaluation. */
   let cache = { key: "", data: null };
   function yearSamples(year, lat, lon, tz, elev, tl) {
-    const key = [year, lat, lon, tz, elev, tl].join("|");
+    const key = [year, lat, lon, tz, elev, tl, S.horizonKey()].join("|");
     if (cache.key === key) return cache.data;
     const per = 1440 / STEP_MIN;
     const cap = 366 * per;

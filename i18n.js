@@ -22,7 +22,7 @@
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "9";
+  const VERSION = "10";
 
   const DICT = {};
 
@@ -211,7 +211,14 @@
     compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
 
     // Footer
-    footerData: "Data: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    footerData: "Data: <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">Terrain Tiles</a>",
+    terrainOver: "Over terrain",
+    terrainHiddenAllDay: "hidden all day",
+    terrainLine: "Terrain shadow · mountains up to {h}° ({dir})",
+    terrainInfo: "From elevation data within 40 km (about 30–60 m detail). Buildings and trees are not included.",
+    behindTerrain: "Sun behind terrain",
+    terrain: "Terrain",
+    terrainFailed: "Terrain data unavailable",
     legalLink: "Legal notice &amp; privacy",
     sourceCode: "Source code",
     citiesLink: "European cities",

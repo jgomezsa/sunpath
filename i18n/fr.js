@@ -171,7 +171,14 @@ I18N.add("fr", {
   compass: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
 
   // Footer
-  footerData: "Données : <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+  footerData: "Données : <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> (CC BY 4.0), <a href=\"https://www.geonames.org/\">GeoNames</a>, © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">Terrain Tiles</a>",
+  terrainOver: "Au-dessus du relief",
+  terrainHiddenAllDay: "caché toute la journée",
+  terrainLine: "Ombre du relief · montagnes jusqu'à {h}° ({dir})",
+  terrainInfo: "Calculé à partir de données d'altitude dans un rayon de 40 km (détail d'environ 30 à 60 m). Les bâtiments et les arbres ne sont pas pris en compte.",
+  behindTerrain: "Soleil derrière le relief",
+  terrain: "Relief",
+  terrainFailed: "Données du relief indisponibles",
   legalLink: "Mentions légales &amp; confidentialité",
   sourceCode: "Code source",
   citiesLink: "Villes européennes",

@@ -75,7 +75,7 @@
 }
   </script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="top">
@@ -117,6 +117,7 @@
       <p id="status" class="status" hidden></p>
 
       <div id="summary" class="summary"></div>
+      <p id="terrain-line" class="terrain-line" hidden><label><input type="checkbox" id="terrain-on" checked> <span id="terrain-text"></span></label></p>
 
       <div class="controls">
         <div class="tabs" role="tablist">
@@ -160,6 +161,7 @@
           <li><i class="sw b-dawn"></i><span data-i18n="dawn">Dawn</span></li>
           <li><i class="sw b-sun"></i><span data-i18n="daylight">Daylight</span></li>
           <li><i class="sw b-dusk"></i><span data-i18n="dusk">Dusk</span></li>
+          <li id="legend-shade" hidden><i class="sw b-shade"></i><span data-i18n="behindTerrain">Sun behind terrain</span></li>
           <li><i class="sw-line selected"></i><span data-i18n="selectedDay">Selected day</span></li>
           <li><i class="sw-line today"></i><span data-i18n="today">Today</span></li>
         </ul>
@@ -282,6 +284,7 @@
           <li><i class="sw-path p-an"></i><span data-i18n="analemma">Analemma</span></li>
           <li><i class="sw b-sun"></i><span data-i18n="everyPosition">Every position in the year</span></li>
           <li><i class="sw-now"></i><span data-i18n="sunNow">Sun now</span></li>
+          <li id="legend-terrain" hidden><i class="sw sp-terrain-sw"></i><span data-i18n="terrain">Terrain</span></li>
         </ul>
       </div>
       <div class="sunpath-body">
@@ -328,7 +331,7 @@
 
   <footer class="foot">
     <p>
-      <span data-i18n-html="footerData">Data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), <a href="https://www.geonames.org/">GeoNames</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span> ·
+      <span data-i18n-html="footerData">Data: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), <a href="https://www.geonames.org/">GeoNames</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a></span> ·
       <a id="legal-link" href="legal.html" data-i18n-html="legalLink">Legal notice &amp; privacy</a> ·
       <a href="cities/" data-i18n="citiesLink">European cities</a> ·
       <a href="https://github.com/jgomezsa/sunpath" data-i18n="sourceCode">Source code</a> ·
@@ -336,14 +339,15 @@
     </p>
   </footer>
 
-  <script src="i18n.js?v=9"></script>
+  <script src="i18n.js?v=10"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="sun.js?v=9"></script>
-  <script src="chart.js?v=9"></script>
-  <script src="sunpath.js?v=9"></script>
-  <script src="solar.js?v=9"></script>
-  <script src="panel.js?v=9"></script>
-  <script src="visit.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="sun.js?v=10"></script>
+  <script src="horizon.js?v=10"></script>
+  <script src="chart.js?v=10"></script>
+  <script src="sunpath.js?v=10"></script>
+  <script src="solar.js?v=10"></script>
+  <script src="panel.js?v=10"></script>
+  <script src="visit.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
