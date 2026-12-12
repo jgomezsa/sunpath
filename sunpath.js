@@ -25,6 +25,21 @@
     return [C + r * Math.sin(a), C - r * Math.cos(a)];
   };
 
+  /** Skyline height (°) towards `az`, interpolated; h = Float32Array(360). */
+  const skylineAt = (h, az) => {
+    const a = ((az % 360) + 360) % 360, i = Math.floor(a), f = a - i;
+    return h[i] * (1 - f) + h[(i + 1) % 360] * f;
+  };
+  /** SVG path: closed skyline at clip(h) plus the flat horizon circle (fill-rule evenodd fills the area between). */
+  const skylineRing = (h, clip) => {
+    let d = "";
+    for (let az = 0; az <= 360; az++) {
+      const [x, y] = xy(clip(h[az % 360]), az);
+      d += `${az ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+    }
+    return d + `ZM${C - R},${C}A${R},${R} 0 1,0 ${C + R},${C}A${R},${R} 0 1,0 ${C - R},${C}Z`;
+  };
+
   function node(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -83,8 +98,8 @@
     return out;
   }
 
-  function drawPath(g, samples, cls) {
-    // Split into runs above / below the horizon; break where out of range.
+  function drawPath(g, samples, cls, floor = () => 0) {
+    // Split into runs above / below the horizon (or a skyline below it); break where out of range.
     let run = [], kind = null;
     const flush = () => {
       if (run.length > 1) {
@@ -96,7 +111,7 @@
       run = [];
     };
     for (const s of samples) {
-      const k = s.alt >= 0 ? "above" : s.alt >= MIN_ALT ? "below" : null;
+      const k = s.alt >= floor(s.az) ? "above" : s.alt >= MIN_ALT ? "below" : null;
       if (k !== kind) {
         const last = run[run.length - 1];
         flush();
@@ -163,6 +178,10 @@
     node("circle", { cx: C, cy: C, r: rOf(MIN_ALT), class: "sp-below" }, svg);
     node("circle", { cx: C, cy: C, r: R, class: "sp-sky" }, svg);
     node("image", { href: annualArea(opts.lat), x: C - R, y: C - R, width: 2 * R, height: 2 * R }, svg);
+    // Where the skyline dips below the flat horizon (land falling away), sky is visible beyond the circle.
+    if (opts.horizon && opts.horizon.h.some((v) => v < 0)) {
+      node("path", { d: skylineRing(opts.horizon.h, (v) => Math.max(MIN_ALT, Math.min(0, v))), class: "sp-sky", "fill-rule": "evenodd" }, svg);
+    }
 
     // Grid: altitude rings and azimuth spokes.
     const grid = node("g", { class: "sp-grid" }, svg);
@@ -185,7 +204,7 @@
     const paths = node("g", {}, svg);
     for (const p of opts.paths) {
       const samples = samplesFor(p.date, opts.lat, opts.lon, opts.tz);
-      drawPath(paths, samples, p.cls);
+      drawPath(paths, samples, p.cls, opts.horizon ? (az) => Math.min(0, skylineAt(opts.horizon.h, az)) : undefined);
       drawHours(paths, samples, p.cls, p.labelEvery);
       for (const s of samples) if (s.alt >= MIN_ALT) all.push({ s, p });
 
@@ -233,17 +252,15 @@
       }
     }
 
-    // Terrain skyline: the ring between the flat horizon and the mountains, over the paths so hidden parts look dimmed.
+    // Terrain skyline: the ring between the flat horizon and the mountains, over the paths so hidden parts
+    // look dimmed; then the skyline itself as a line, also where it dips below the flat horizon.
     if (opts.horizon) {
       const h = opts.horizon.h;
-      let d = "";
-      for (let az = 0; az <= 360; az++) {
-        const [x, y] = xy(Math.max(0, h[az % 360]), az);
-        d += `${az ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
-      }
-      d += `ZM${C - R},${C}A${R},${R} 0 1,0 ${C + R},${C}A${R},${R} 0 1,0 ${C - R},${C}Z`;
-      const ring = node("path", { d, class: "sp-terrain", "fill-rule": "evenodd" }, svg);
+      const ring = node("path", { d: skylineRing(h, (v) => Math.max(0, v)), class: "sp-terrain", "fill-rule": "evenodd" }, svg);
       node("title", {}, ring).textContent = t("terrain");
+      const pts = [];
+      for (let az = 0; az <= 360; az++) pts.push(xy(Math.max(MIN_ALT, h[az % 360]), az).map((v) => v.toFixed(1)).join(","));
+      node("polyline", { points: pts.join(" "), class: "sp-skyline" }, svg);
     }
 
     // Current sun position (only when the selected day is today).
@@ -369,9 +386,9 @@
       flush();
     };
 
-    // Ground below the horizon.
+    // Ground below the horizon (with terrain, the skyline drawn further down is the ground).
     const horizon = curve((az) => [0, az], 0, 360, 1).filter(Boolean).sort((a, b) => a[0] - b[0]);
-    if (horizon.length > 1) {
+    if (horizon.length > 1 && !opts.horizon) {
       const pts2 = [[horizon[0][0], VH + 50], ...horizon, [horizon[horizon.length - 1][0], VH + 50]];
       node("polygon", { points: pts2.map((p) => p.join(",")).join(" "), class: "an-ground" }, g);
     }
@@ -422,15 +439,12 @@
 
     // Terrain skyline, drawn over the figure (like on the sun path) so days behind the mountains look dimmed.
     const hz = opts.horizon;
-    const skyAt = (az) => {
-      const a = ((az % 360) + 360) % 360, i = Math.floor(a), f = a - i;
-      return hz.h[i] * (1 - f) + hz.h[(i + 1) % 360] * f;
-    };
+    const skyAt = (az) => skylineAt(hz.h, az);
     if (hz) {
       const azC = Math.atan2(c[0], c[1]) * 180 / Math.PI; // direction the camera faces
       const line = [];
       for (let az = azC - 179; az <= azC + 179; az += 0.5) {
-        const p = proj(Math.max(0, skyAt(az)), az);
+        const p = proj(skyAt(az), az);
         if (p) line.push(toV(p));
       }
       if (line.length > 1) {
@@ -490,7 +504,7 @@
         t("azimuthValue", { v: nf(s.az, 1), dir: compass(s.az) }),
         t("sundialTime", { t: hm(solar) }),
         t(s.eot >= 0 ? "sunAhead" : "sunBehind", { m: nf(Math.abs(s.eot), 1) }),
-        ...(hz && s.alt >= 0 && s.alt < skyAt(s.az) ? [t("behindTerrain")] : []),
+        ...(hz && s.alt < skyAt(s.az) ? [t("behindTerrain")] : []),
       ]) {
         const d = document.createElement("div");
         d.textContent = line;

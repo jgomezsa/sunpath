@@ -175,6 +175,7 @@ I18N.add("it", {
   terrainOver: "Sopra il rilievo",
   terrainHiddenAllDay: "nascosto tutto il giorno",
   terrainLine: "Ombra del rilievo · montagne fino a {h}° ({dir})",
+  terrainLow: "Rilievo · orizzonte che scende fino a {h}° ({dir})",
   terrainInfo: "Calcolato da dati di altitudine entro 40 km (dettaglio di circa 30–60 m). Edifici e alberi non sono inclusi.",
   behindTerrain: "Sole dietro il rilievo",
   terrain: "Rilievo",

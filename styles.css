@@ -547,3 +547,4 @@ details.info > .notes { margin-top: 6px; }
 .sp-terrain { fill: #7d6b4f; fill-opacity: .55; stroke: #5e4f37; stroke-width: 1; }
 .sp-terrain-sw { background: #7d6b4f; opacity: .7; }
 .summary .c-terrain b { white-space: nowrap; font-size: 1.05rem; }
+.sp-skyline { fill: none; stroke: #5e4f37; stroke-width: 1.2; }

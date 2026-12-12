@@ -177,6 +177,7 @@ I18N.add("ja", {
   terrainOver: "地形の上",
   terrainHiddenAllDay: "終日隠れる",
   terrainLine: "地形の影 · 山の高さ最大 {h}°（{dir}）",
+  terrainLow: "地形 · 地平線は最低 {h}°（{dir}）",
   terrainInfo: "半径40 km以内の標高データから計算（解像度約30～60 m）。建物や樹木は含みません。",
   behindTerrain: "地形に隠れた太陽",
   terrain: "地形",

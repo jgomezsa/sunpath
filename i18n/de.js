@@ -175,6 +175,7 @@ I18N.add("de", {
   terrainOver: "Über dem Gelände",
   terrainHiddenAllDay: "den ganzen Tag verdeckt",
   terrainLine: "Geländeschatten · Berge bis {h}° ({dir})",
+  terrainLow: "Gelände · Horizont bis {h}° hinab ({dir})",
   terrainInfo: "Berechnet aus Höhendaten im Umkreis von 40 km (etwa 30–60 m Auflösung). Gebäude und Bäume sind nicht berücksichtigt.",
   behindTerrain: "Sonne hinter dem Gelände",
   terrain: "Gelände",

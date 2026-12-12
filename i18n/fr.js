@@ -175,6 +175,7 @@ I18N.add("fr", {
   terrainOver: "Au-dessus du relief",
   terrainHiddenAllDay: "caché toute la journée",
   terrainLine: "Ombre du relief · montagnes jusqu'à {h}° ({dir})",
+  terrainLow: "Relief · horizon descendant jusqu'à {h}° ({dir})",
   terrainInfo: "Calculé à partir de données d'altitude dans un rayon de 40 km (détail d'environ 30 à 60 m). Les bâtiments et les arbres ne sont pas pris en compte.",
   behindTerrain: "Soleil derrière le relief",
   terrain: "Relief",

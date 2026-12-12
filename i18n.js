@@ -22,7 +22,7 @@
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "11";
+  const VERSION = "12";
 
   const DICT = {};
 
@@ -215,6 +215,7 @@
     terrainOver: "Over terrain",
     terrainHiddenAllDay: "hidden all day",
     terrainLine: "Terrain shadow · mountains up to {h}° ({dir})",
+    terrainLow: "Terrain · skyline down to {h}° ({dir})",
     terrainInfo: "From elevation data within 40 km (about 30–60 m detail). Buildings and trees are not included.",
     behindTerrain: "Sun behind terrain",
     terrain: "Terrain",

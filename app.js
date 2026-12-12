@@ -141,7 +141,9 @@
   // ---------------- Terrain horizon ----------------
   // Loaded after the first render; everything is drawn again once the skyline is known.
 
-  const TERRAIN_MIN = 1; // degrees: below this the skyline is treated as flat (data noise, distant hills)
+  const TERRAIN_MIN = 1; // degrees: a skyline within ±this of flat is treated as flat (data noise, distant hills)
+  const lowest = (hz) => hz.h.reduce((b, v, az) => (v < b.v ? { v, az } : b), { v: Infinity, az: 0 });
+  const terrainMatters = (hz) => hz && (hz.max >= TERRAIN_MIN || lowest(hz).v <= -TERRAIN_MIN);
   let terrainToken = 0;
 
   function loadTerrain(place) {
@@ -165,19 +167,21 @@
   /** The skyline in use, or null (flat horizon). */
   const terrainActive = () => {
     const { on, hz } = state.terrain;
-    return on && hz && hz.max >= TERRAIN_MIN ? hz : null;
+    return on && terrainMatters(hz) ? hz : null;
   };
   function applyTerrain() { S.setHorizon(terrainActive()); }
 
   function renderTerrainLine() {
     const { hz, failed } = state.terrain;
     const line = $("terrain-line");
-    const shown = failed || (hz && hz.max >= TERRAIN_MIN);
+    const shown = failed || terrainMatters(hz);
     line.hidden = !shown;
     if (!shown) return;
     $("terrain-on").disabled = failed;
+    const low = hz && lowest(hz);
     $("terrain-text").textContent = failed ? t("terrainFailed")
-      : t("terrainLine", { h: nf(hz.max), dir: I18N.compass(hz.maxAz) });
+      : hz.max >= TERRAIN_MIN ? t("terrainLine", { h: nf(hz.max), dir: I18N.compass(hz.maxAz) })
+      : t("terrainLow", { h: nf(low.v, 1), dir: I18N.compass(low.az) }); // a summit or ridge: the land falls away
     line.title = t("terrainInfo");
   }
 

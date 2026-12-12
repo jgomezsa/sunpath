@@ -31,10 +31,16 @@
       const bands = bandsFor(info);
       if (terrain) {
         // Morning, evening and any midday shade as separate bands, so each is drawn as one smooth shape.
-        const sh = shadeFor(bands.sun, terrain);
-        bands.shadeA = sh.slice(0, 1);
-        bands.shadeB = sh.length > 1 ? sh.slice(-1) : [];
-        bands.shadeM = sh.slice(1, -1);
+        // Shade: daylight with the sun behind the terrain. Extra: sun above a skyline that dips below
+        // the flat horizon (higher than the land around), before sunrise or after sunset.
+        const up = terrain.periods.flatMap((p) => pieces(p.openStart ? 0 : hours(p.from), p.openEnd ? 24 : hours(p.to)));
+        const split = (list, name) => {
+          bands[name + "A"] = list.slice(0, 1);
+          bands[name + "B"] = list.length > 1 ? list.slice(-1) : [];
+          bands[name + "M"] = list.slice(1, -1);
+        };
+        split(subtract(bands.sun, up), "shade");
+        split(subtract(up, bands.sun), "extra");
       }
       days.push({ info, bands, terrain });
       date = S.addDays(date, 1);
@@ -78,20 +84,19 @@
     return b;
   }
 
-  /** Daylight hours when the sun is behind the terrain: daylight minus the periods above the skyline. */
-  function shadeFor(sun, terrain) {
-    const up = terrain.periods.flatMap((p) => pieces(p.openStart ? 0 : hours(p.from), p.openEnd ? 24 : hours(p.to)));
-    let out = sun.map((iv) => [...iv]);
-    for (const [c, d] of up) {
-      out = out.flatMap(([a, b]) => {
-        if (d <= a || c >= b) return [[a, b]];
+  /** Intervals of `a` not covered by any interval of `b` (hours); slivers under a minute are dropped. */
+  function subtract(a, b) {
+    let out = a.map((iv) => [...iv]);
+    for (const [c, d] of b) {
+      out = out.flatMap(([lo, hi]) => {
+        if (d <= lo || c >= hi) return [[lo, hi]];
         const parts = [];
-        if (c > a) parts.push([a, c]);
-        if (d < b) parts.push([d, b]);
+        if (c > lo) parts.push([lo, c]);
+        if (d < hi) parts.push([d, hi]);
         return parts;
       });
     }
-    return out.filter(([a, b]) => b - a > 1 / 60);
+    return out.filter(([lo, hi]) => hi - lo > 1 / 60);
   }
 
   const x = (dayIndex, n) => M.left + (dayIndex / n) * PW;
@@ -160,7 +165,10 @@
     node("rect", { x: M.left, y: M.top, width: PW, height: PH, class: "b-night" }, svg);
     const bands = node("g", {}, svg);
     for (const b of BANDS) drawBand(bands, days, b);
-    if (days[0].terrain) for (const b of ["shadeA", "shadeB", "shadeM"]) drawBand(bands, days, b, "b-shade");
+    if (days[0].terrain) {
+      for (const b of ["extraA", "extraB", "extraM"]) drawBand(bands, days, b, "b-sun");
+      for (const b of ["shadeA", "shadeB", "shadeM"]) drawBand(bands, days, b, "b-shade");
+    }
 
     // Grid: hours (every 1 h, labelled every 2 h) and month starts.
     const grid = node("g", { class: "grid" }, svg);
