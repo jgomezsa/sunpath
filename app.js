@@ -767,16 +767,18 @@
   state.langInUrl = new URLSearchParams(location.search).has("lang");
 
   function updateLegalLink() {
-    $("legal-link").href = I18N.lang === "en" ? "legal.html" : `legal.${I18N.lang}.html`;
+    $("legal-link").href = `${I18N.base}${I18N.lang === "en" ? "legal.html" : `legal.${I18N.lang}.html`}`;
   }
 
-  langSel.addEventListener("change", async () => {
-    await I18N.set(langSel.value);
-    state.langInUrl = true;
-    updateLegalLink();
-    if (state.place?.isDefault) Object.assign(state.place, defaultNames());
-    if (state.place) { updateUrl(); render(); }
-    I18N.apply(); // canonical address now includes ?lang=
+  // Each language has its own page: go there, keeping the place, day and section.
+  langSel.addEventListener("change", () => {
+    const lang = langSel.value;
+    const q = new URLSearchParams(location.search);
+    q.delete("lang");
+    // The default place is named in each language: let the new page show it in its own words.
+    if (state.place?.isDefault) for (const k of ["lat", "lon", "tz", "name", "region", "elev", "approx"]) q.delete(k);
+    if (lang === "en") q.set("lang", "en"); // the root page would otherwise follow the browser's language
+    location.href = `${I18N.pageUrl(lang)}${q.toString() ? "?" + q : ""}${location.hash}`;
   });
 
   // ---------------- Start ----------------
