@@ -183,6 +183,7 @@ I18N.add("it", {
   legalLink: "Note legali e privacy",
   sourceCode: "Codice sorgente",
   citiesLink: "Alba e tramonto per città",
+  popularCities: "Alba e tramonto nelle città più cercate",
   shortestDayLink: "Il giorno più corto dell'anno",
   copyright: "© 2026 jgomezsa · Tutti i diritti riservati",
 });

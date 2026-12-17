@@ -586,3 +586,8 @@ details.info > .notes { margin-top: 6px; }
 .sw-line.sk-dec { border-color: #5f3dc4; }
 .sw-line.sk-jun { border-color: #0c8599; }
 .sk-ground-sw { background: #7d6b4f; opacity: .8; }
+
+/* ---------- Popular cities (main page, filled by tools/langs.mjs) ---------- */
+.popular h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.popular-links { margin: 0; line-height: 1.9; }
+.popular-links a { color: var(--accent); }

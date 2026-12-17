@@ -183,6 +183,7 @@ I18N.add("fr", {
   legalLink: "Mentions légales &amp; confidentialité",
   sourceCode: "Code source",
   citiesLink: "Lever et coucher du soleil par ville",
+  popularCities: "Lever et coucher du soleil dans les villes populaires",
   shortestDayLink: "Le jour le plus court",
   copyright: "© 2026 jgomezsa · Tous droits réservés",
 });

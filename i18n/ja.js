@@ -185,6 +185,7 @@ I18N.add("ja", {
   legalLink: "サイトについて・プライバシー",
   sourceCode: "ソースコード",
   citiesLink: "都市別の日の出と日の入り",
+  popularCities: "人気都市の日の出と日の入り",
   shortestDayLink: "一年で最も昼が短い日",
   copyright: "© 2026 jgomezsa · All rights reserved.",
 });

@@ -183,6 +183,7 @@ I18N.add("de", {
   legalLink: "Impressum &amp; Datenschutz",
   sourceCode: "Quellcode",
   citiesLink: "Sonnenzeiten nach Städten",
+  popularCities: "Sonnenaufgang und -untergang in beliebten Städten",
   shortestDayLink: "Kürzester Tag des Jahres",
   copyright: "© 2026 jgomezsa · Alle Rechte vorbehalten",
 });

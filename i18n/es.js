@@ -183,6 +183,7 @@ I18N.add("es", {
   legalLink: "Aviso legal y privacidad",
   sourceCode: "Código fuente",
   citiesLink: "Amanecer y atardecer por ciudades",
+  popularCities: "Amanecer y atardecer en ciudades populares",
   shortestDayLink: "El día más corto del año",
   copyright: "© 2026 jgomezsa · Todos los derechos reservados",
 });
