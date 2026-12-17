@@ -1,16 +1,18 @@
 // Seasonal page "Shortest day of the year" in every language: shortest-day/ (English) and xx/shortest-day/.
 // December solstice moment, why the earliest sunset comes before it and the latest sunrise after it
 // (chart for one city per language), and a table for the European cities. Also the <!-- seasonal --> sitemap block.
-//   deno run --allow-read --allow-write --allow-net tools/seasonal.mjs [year]
-// year = the December of the season (default: this year). Re-run every autumn; city names in each language come
-// from Open-Meteo's geocoding once and are cached in tools/city-names.json (commit it).
+//   deno run --allow-read --allow-write --allow-net=geocoding-api.open-meteo.com tools/seasonal.mjs [year]
+// year = the December of the season (default: this year). Re-run every autumn. City names in each language:
+// tools/city-names.mjs (cached in tools/city-names.json). Cities north of the equator: shortest day, grouped by
+// region and country; south of it: the longest day, in a second table.
 
 import "../sun.js";
 import { CITIES } from "./cities-data.mjs";
+import { cityNames } from "./city-names.mjs";
 
 const ROOT = new URL("../", import.meta.url);
 const SITE = "https://jgomezsa.github.io/sunpath/";
-const V = "14";                                   // cache-busting version, same as index.html
+const V = "15";                                   // cache-busting version, same as index.html
 const YEAR = +(Deno.args[0] || new Date().getUTCFullYear());
 const SLUG = "shortest-day";
 const S = globalThis.SunTimes;
@@ -37,11 +39,14 @@ const T = {
     sunrise: "Sunrise", sunset: "Sunset", shortest: "Shortest day", earliestSunset: "Earliest sunset", latestSunrise: "Latest sunrise",
     longer: "When do the days start getting longer?",
     longerText: "The day after the solstice, but slowly: only a few seconds a day at first. By 31 January, days in {city} are {gain} longer than on the shortest day. The evenings show it first, because sunsets have been getting later since mid-December.",
-    table: "The shortest day in European cities",
+    table: "The shortest day by city",
+    south: "South of the equator: the longest day",
+    southCols: ["City", "Longest day", "Earliest sunrise", "Latest sunset", "Shorter by 31 Jan"],
+    europe: "Europe", americas: "Latin America",
     cols: ["City", "Shortest day", "Earliest sunset", "Latest sunrise", "Longer by 31 Jan"],
     note: "Local time, calculated for a flat horizon: mountains can hide the sun earlier.",
     cta: "See the sun times for your own place →",
-    desc: "When is the shortest day of the year {year}? The December solstice is on {date}. Why the earliest sunset comes before it and the latest sunrise after it, with times for 50 European cities.",
+    desc: "When is the shortest day of the year {year}? The December solstice is on {date}. Why the earliest sunset comes before it and the latest sunrise after it, with times for {n} cities in Europe and Latin America.",
     crumb: "Shortest day of the year",
   },
   es: {
@@ -54,11 +59,14 @@ const T = {
     sunrise: "Amanecer", sunset: "Atardecer", shortest: "Día más corto", earliestSunset: "Atardecer más temprano", latestSunrise: "Amanecer más tardío",
     longer: "¿Cuándo empiezan a alargarse los días?",
     longerText: "Al día siguiente del solsticio, pero despacio: al principio, solo unos segundos al día. El 31 de enero, los días en {city} son {gain} más largos que el día más corto. Por la tarde se nota antes, porque los atardeceres se retrasan desde mediados de diciembre.",
-    table: "El día más corto en ciudades europeas",
+    table: "El día más corto por ciudades",
+    south: "Al sur del ecuador: el día más largo",
+    southCols: ["Ciudad", "Día más largo", "Amanecer más temprano", "Atardecer más tardío", "Más corto el 31 de enero"],
+    europe: "Europa", americas: "América Latina",
     cols: ["Ciudad", "Día más corto", "Atardecer más temprano", "Amanecer más tardío", "Más largo el 31 de enero"],
     note: "Hora local, calculada para un horizonte plano: las montañas pueden ocultar el sol antes.",
     cta: "Consulta las horas del sol en tu lugar →",
-    desc: "¿Cuándo es el día más corto del año {year}? El solsticio de diciembre es el {date}. Por qué el atardecer más temprano llega antes y el amanecer más tardío después, con horarios de 50 ciudades europeas.",
+    desc: "¿Cuándo es el día más corto del año {year}? El solsticio de diciembre es el {date}. Por qué el atardecer más temprano llega antes y el amanecer más tardío después, con horarios de {n} ciudades de Europa y América Latina.",
     crumb: "El día más corto del año",
   },
   fr: {
@@ -71,11 +79,14 @@ const T = {
     sunrise: "Lever du soleil", sunset: "Coucher du soleil", shortest: "Jour le plus court", earliestSunset: "Coucher le plus tôt", latestSunrise: "Lever le plus tardif",
     longer: "Quand les jours commencent-ils à rallonger ?",
     longerText: "Dès le lendemain du solstice, mais lentement : quelques secondes par jour au début. Le 31 janvier, les jours à {city} sont plus longs de {gain} que le jour le plus court. Le soir, on le remarque plus tôt, car les couchers de soleil reculent depuis la mi-décembre.",
-    table: "Le jour le plus court dans les villes européennes",
+    table: "Le jour le plus court par ville",
+    south: "Au sud de l'équateur : le jour le plus long",
+    southCols: ["Ville", "Jour le plus long", "Lever le plus tôt", "Coucher le plus tardif", "Perdu au 31 janvier"],
+    europe: "Europe", americas: "Amérique latine",
     cols: ["Ville", "Jour le plus court", "Coucher le plus tôt", "Lever le plus tardif", "Gagné au 31 janvier"],
     note: "Heure locale, calculée pour un horizon plat : les montagnes peuvent cacher le soleil plus tôt.",
     cta: "Voir les heures du soleil pour votre lieu →",
-    desc: "Quand est le jour le plus court de l'année {year} ? Le solstice de décembre a lieu le {date}. Pourquoi le coucher de soleil le plus tôt arrive avant et le lever le plus tardif après, avec les horaires de 50 villes européennes.",
+    desc: "Quand est le jour le plus court de l'année {year} ? Le solstice de décembre a lieu le {date}. Pourquoi le coucher de soleil le plus tôt arrive avant et le lever le plus tardif après, avec les horaires de {n} villes d'Europe et d'Amérique latine.",
     crumb: "Le jour le plus court de l'année",
   },
   pt: {
@@ -88,11 +99,14 @@ const T = {
     sunrise: "Nascer do sol", sunset: "Pôr do sol", shortest: "Dia mais curto", earliestSunset: "Pôr do sol mais cedo", latestSunrise: "Nascer do sol mais tardio",
     longer: "Quando é que os dias começam a crescer?",
     longerText: "No dia seguinte ao solstício, mas devagar: ao início, só alguns segundos por dia. A 31 de janeiro, os dias em {city} são {gain} mais longos do que o dia mais curto. Ao fim da tarde nota-se mais cedo, porque o pôr do sol se atrasa desde meados de dezembro.",
-    table: "O dia mais curto em cidades europeias",
+    table: "O dia mais curto por cidade",
+    south: "A sul do equador: o dia mais longo",
+    southCols: ["Cidade", "Dia mais longo", "Nascer do sol mais cedo", "Pôr do sol mais tardio", "A menos a 31 de janeiro"],
+    europe: "Europa", americas: "América Latina",
     cols: ["Cidade", "Dia mais curto", "Pôr do sol mais cedo", "Nascer do sol mais tardio", "A mais a 31 de janeiro"],
     note: "Hora local, calculada para um horizonte plano: as montanhas podem esconder o Sol mais cedo.",
     cta: "Veja as horas do sol no seu local →",
-    desc: "Quando é o dia mais curto do ano {year}? O solstício de dezembro é a {date}. Porque é que o pôr do sol mais cedo acontece antes e o nascer do sol mais tardio depois, com horários de 50 cidades europeias.",
+    desc: "Quando é o dia mais curto do ano {year}? O solstício de dezembro é a {date}. Porque é que o pôr do sol mais cedo acontece antes e o nascer do sol mais tardio depois, com horários de {n} cidades da Europa e da América Latina.",
     crumb: "O dia mais curto do ano",
   },
   de: {
@@ -105,11 +119,14 @@ const T = {
     sunrise: "Sonnenaufgang", sunset: "Sonnenuntergang", shortest: "Kürzester Tag", earliestSunset: "Frühester Sonnenuntergang", latestSunrise: "Spätester Sonnenaufgang",
     longer: "Ab wann werden die Tage wieder länger?",
     longerText: "Ab dem Tag nach der Sonnenwende, aber langsam: anfangs nur wenige Sekunden pro Tag. Am 31. Januar sind die Tage in {city} {gain} länger als am kürzesten Tag. Abends merkt man es zuerst, weil die Sonne schon seit Mitte Dezember später untergeht.",
-    table: "Der kürzeste Tag in europäischen Städten",
+    table: "Der kürzeste Tag nach Städten",
+    south: "Südlich des Äquators: der längste Tag",
+    southCols: ["Stadt", "Längster Tag", "Frühester Sonnenaufgang", "Spätester Sonnenuntergang", "Kürzer bis 31. Januar"],
+    europe: "Europa", americas: "Lateinamerika",
     cols: ["Stadt", "Kürzester Tag", "Frühester Sonnenuntergang", "Spätester Sonnenaufgang", "Länger bis 31. Januar"],
     note: "Ortszeit, berechnet für einen flachen Horizont: Berge können die Sonne früher verdecken.",
     cta: "Sonnenzeiten für Ihren Ort ansehen →",
-    desc: "Wann ist der kürzeste Tag des Jahres {year}? Die Wintersonnenwende ist am {date}. Warum der früheste Sonnenuntergang davor und der späteste Sonnenaufgang danach kommt, mit Zeiten für 50 europäische Städte.",
+    desc: "Wann ist der kürzeste Tag des Jahres {year}? Die Wintersonnenwende ist am {date}. Warum der früheste Sonnenuntergang davor und der späteste Sonnenaufgang danach kommt, mit Zeiten für {n} Städte in Europa und Lateinamerika.",
     crumb: "Kürzester Tag des Jahres",
   },
   it: {
@@ -122,11 +139,14 @@ const T = {
     sunrise: "Alba", sunset: "Tramonto", shortest: "Giorno più corto", earliestSunset: "Tramonto più presto", latestSunrise: "Alba più tardi",
     longer: "Quando cominciano ad allungarsi le giornate?",
     longerText: "Dal giorno dopo il solstizio, ma lentamente: all'inizio solo pochi secondi al giorno. Il 31 gennaio le giornate a {city} sono più lunghe di {gain} rispetto al giorno più corto. La sera lo si nota prima, perché i tramonti ritardano già da metà dicembre.",
-    table: "Il giorno più corto nelle città europee",
+    table: "Il giorno più corto per città",
+    south: "A sud dell'equatore: il giorno più lungo",
+    southCols: ["Città", "Giorno più lungo", "Alba più presto", "Tramonto più tardi", "In meno al 31 gennaio"],
+    europe: "Europa", americas: "America Latina",
     cols: ["Città", "Giorno più corto", "Tramonto più presto", "Alba più tardi", "In più al 31 gennaio"],
     note: "Ora locale, calcolata per un orizzonte piatto: le montagne possono nascondere il sole prima.",
     cta: "Guarda gli orari del sole per il tuo luogo →",
-    desc: "Quando è il giorno più corto dell'anno {year}? Il solstizio di dicembre è il {date}. Perché il tramonto più presto arriva prima e l'alba più tardi dopo, con gli orari di 50 città europee.",
+    desc: "Quando è il giorno più corto dell'anno {year}? Il solstizio di dicembre è il {date}. Perché il tramonto più presto arriva prima e l'alba più tardi dopo, con gli orari di {n} città d'Europa e dell'America Latina.",
     crumb: "Il giorno più corto dell'anno",
   },
   ru: {
@@ -139,11 +159,14 @@ const T = {
     sunrise: "Восход", sunset: "Закат", shortest: "Самый короткий день", earliestSunset: "Самый ранний закат", latestSunrise: "Самый поздний восход",
     longer: "Когда дни начинают удлиняться?",
     longerText: "Со следующего дня после солнцестояния, но медленно: сначала всего на несколько секунд в день. К 31 января день становится на {gain} длиннее, чем в самый короткий день ({city}). Вечером это заметно раньше, потому что закаты сдвигаются на более позднее время уже с середины декабря.",
-    table: "Самый короткий день в городах Европы",
+    table: "Самый короткий день по городам",
+    south: "К югу от экватора: самый длинный день",
+    southCols: ["Город", "Самый длинный день", "Самый ранний восход", "Самый поздний закат", "Убыль к 31 января"],
+    europe: "Европа", americas: "Латинская Америка",
     cols: ["Город", "Самый короткий день", "Самый ранний закат", "Самый поздний восход", "Прибавка к 31 января"],
     note: "Местное время, рассчитано для ровного горизонта: горы могут скрыть Солнце раньше.",
     cta: "Посмотреть время солнца для вашего места →",
-    desc: "Когда самый короткий день в году {year}? Декабрьское солнцестояние — {date}. Почему самый ранний закат бывает до него, а самый поздний восход — после, с временем для 50 городов Европы.",
+    desc: "Когда самый короткий день в году {year}? Декабрьское солнцестояние — {date}. Почему самый ранний закат бывает до него, а самый поздний восход — после, с временем для {n} городов Европы и Латинской Америки.",
     crumb: "Самый короткий день в году",
   },
   ja: {
@@ -156,11 +179,14 @@ const T = {
     sunrise: "日の出", sunset: "日の入り", shortest: "昼が最も短い日", earliestSunset: "最も早い日の入り", latestSunrise: "最も遅い日の出",
     longer: "昼はいつから長くなる？",
     longerText: "冬至の翌日からですが、最初は1日に数秒ずつとゆっくりです。1月31日には、{city}の昼は最も短い日より{gain}長くなります。日の入りは12月中旬から遅くなっているので、夕方のほうが早く変化に気づきます。",
-    table: "ヨーロッパの都市の最も昼が短い日",
+    table: "都市別の最も昼が短い日",
+    south: "赤道より南：最も昼が長い日",
+    southCols: ["都市", "最も長い昼", "最も早い日の出", "最も遅い日の入り", "1月31日までの減少"],
+    europe: "ヨーロッパ", americas: "中南米",
     cols: ["都市", "最も短い昼", "最も早い日の入り", "最も遅い日の出", "1月31日までの増加"],
     note: "現地時間。平らな地平線で計算しています。山があると太陽はもっと早く隠れます。",
     cta: "あなたの場所の太陽の時刻を見る →",
-    desc: "{year}年の一年で最も昼が短い日はいつ？冬至は{date}です。最も早い日の入りが冬至の前に、最も遅い日の出が後に来る理由と、ヨーロッパ50都市の時刻。",
+    desc: "{year}年の一年で最も昼が短い日はいつ？冬至は{date}です。最も早い日の入りが冬至の前に、最も遅い日の出が後に来る理由と、ヨーロッパと中南米の{n}都市の時刻。",
     crumb: "一年で最も昼が短い日",
   },
 };
@@ -177,38 +203,9 @@ const CHART = {
   ja: { name: "東京", lat: 35.6762, lon: 139.6503, tz: "Asia/Tokyo" },
 };
 
-// ---------- City names in each language (Open-Meteo geocoding, cached) ----------
+// ---------- City names in each language (shared with tools/cities.mjs) ----------
 
-const namesUrl = new URL("tools/city-names.json", ROOT);
-let NAMES = {};
-try { NAMES = JSON.parse(await Deno.readTextFile(namesUrl)); } catch { /* first run */ }
-let fetched = 0;
-for (const c of CITIES) {
-  for (const l of LANGS) {
-    if (l === "en" || NAMES[c.slug]?.[l]) continue;
-    const u = new URL("https://geocoding-api.open-meteo.com/v1/search");
-    u.search = new URLSearchParams({ name: c.name, count: 10, language: l, format: "json" });
-    const j = await (await fetch(u)).json();
-    // Towns and cities only (not airports), within ~30 km, the most populous first.
-    const near = (j.results || [])
-      .filter((r) => r.country_code === c.cc && /^PPL/.test(r.feature_code || ""))
-      .filter((r) => Math.hypot(r.latitude - c.lat, (r.longitude - c.lon) * Math.cos(c.lat * Math.PI / 180)) < 0.3)
-      .sort((a, b) => (b.population || 0) - (a.population || 0))[0];
-    (NAMES[c.slug] ||= {})[l] = near ? near.name : c.name;
-    fetched++;
-    await new Promise((r) => setTimeout(r, 120)); // gentle on the free API
-  }
-}
-if (fetched) await Deno.writeTextFile(namesUrl, JSON.stringify(NAMES, null, 1) + "\n");
-// Where the geocoder has no good local name (its main entries are "Köln", "Sevilla"…), or a wrong one.
-const OVERRIDES = {
-  cologne: { es: "Colonia", fr: "Cologne", pt: "Colónia", de: "Köln", it: "Colonia", ru: "Кёльн", ja: "ケルン" },
-  "nizhny-novgorod": { es: "Nizhni Nóvgorod", fr: "Nijni Novgorod", pt: "Níjni Novgorod", de: "Nischni Nowgorod", it: "Nižnij Novgorod", ru: "Нижний Новгород", ja: "ニジニ・ノヴゴロド" },
-  seville: { es: "Sevilla", fr: "Séville", pt: "Sevilha", de: "Sevilla", it: "Siviglia", ru: "Севилья", ja: "セビリア" },
-  amsterdam: { pt: "Amesterdão", ja: "アムステルダム" },
-};
-for (const [slug, m] of Object.entries(OVERRIDES)) Object.assign(NAMES[slug] ||= {}, m);
-const cityName = (c, l) => (l === "en" ? c.name : NAMES[c.slug]?.[l] || c.name);
+const cityName = await cityNames(CITIES, LANGS);
 
 // ---------- Calculations ----------
 
@@ -236,7 +233,12 @@ function season(c) {
   const earliestSunset = extreme((d) => minutesOf(d.sunset), -1, false);
   const latestSunrise = extreme((d) => minutesOf(d.sunrise), 1, false);
   const gain = days[days.length - 1].daylight.minutes - shortest.daylight.minutes;
-  return { days, shortest, earliestSunset, latestSunrise, gain };
+  // South of the equator the same season is summer: longest day, earliest sunrise, latest sunset.
+  const longest = extreme((d) => d.daylight.minutes, 1, true);
+  const earliestSunrise = extreme((d) => minutesOf(d.sunrise), -1, false);
+  const latestSunset = extreme((d) => minutesOf(d.sunset), 1, false);
+  const loss = longest.daylight.minutes - days[days.length - 1].daylight.minutes;
+  return { days, shortest, earliestSunset, latestSunrise, gain, longest, earliestSunrise, latestSunset, loss };
 }
 
 // ---------- Formatting ----------
@@ -303,13 +305,26 @@ function page(lang) {
   const t10 = new Date(Math.round(SOLSTICE / 600000) * 600000);
   const time = `${pad(t10.getUTCHours())}:${pad(t10.getUTCMinutes())}`;
   const v = { year: YEAR, date, time };
-  const title = fill(t.title, v), desc = fill(t.desc, v);
+  const title = fill(t.title, v), desc = fill(t.desc, { ...v, n: CITIES.length });
   const cc = CHART[lang];
   const cr = season(cc);
-  const rows = CITIES.map((c) => ({ c, r: season(c), name: cityName(c, lang) }))
-    .sort((a, b) => a.name.localeCompare(b.name, I18N.locale))
-    .map(({ c, r, name }) => `<tr><th><a href="${up}cities/${c.slug}/">${esc(name)}</a></th><td>${duration(r.shortest.daylight.minutes)}<small>${dayMonth(r.shortest.date)}</small></td><td>${clock(r.earliestSunset.sunset)}<small>${dayMonth(r.earliestSunset.date)}</small></td><td>${clock(r.latestSunrise.sunrise)}<small>${dayMonth(r.latestSunrise.date)}</small></td><td>+${duration(r.gain)}</td></tr>`)
-    .join("\n          ");
+  // Cities grouped by region, then country (sorted in this language); south of the equator in its own table.
+  const cityUrl = (c) => `${up}${lang === "en" ? "" : lang + "/"}cities/${c.slug}/`;
+  const ctry = new Intl.DisplayNames(I18N.locale, { type: "region" });
+  const all = CITIES.map((c) => ({ c, r: season(c), name: cityName(c, lang), country: ctry.of(c.cc) }));
+  const grouped = (list, row) => ["europe", "americas"].map((region) => {
+    const inRegion = list.filter((x) => x.c.region === region);
+    if (!inRegion.length) return "";
+    const countries = [...new Set(inRegion.map((x) => x.country))].sort((a, b) => a.localeCompare(b, I18N.locale));
+    return `<tr class="region"><th colspan="5">${esc(t[region])}</th></tr>\n          ` + countries.map((k) =>
+      `<tr class="group"><th colspan="5">${esc(k)}</th></tr>\n          ` +
+      inRegion.filter((x) => x.country === k).sort((a, b) => a.name.localeCompare(b.name, I18N.locale)).map(row).join("\n          ")).join("\n          ");
+  }).join("\n          ");
+  const sub = (e, d) => `${clock(e)}<small>${dayMonth(d.date)}</small>`;
+  const rows = grouped(all.filter((x) => x.c.lat >= 0), ({ c, r, name }) =>
+    `<tr><th><a href="${cityUrl(c)}">${esc(name)}</a></th><td>${duration(r.shortest.daylight.minutes)}<small>${dayMonth(r.shortest.date)}</small></td><td>${sub(r.earliestSunset.sunset, r.earliestSunset)}</td><td>${sub(r.latestSunrise.sunrise, r.latestSunrise)}</td><td>+${duration(r.gain)}</td></tr>`);
+  const southRows = grouped(all.filter((x) => x.c.lat < 0), ({ c, r, name }) =>
+    `<tr><th><a href="${cityUrl(c)}">${esc(name)}</a></th><td>${duration(r.longest.daylight.minutes)}<small>${dayMonth(r.longest.date)}</small></td><td>${sub(r.earliestSunrise.sunrise, r.earliestSunrise)}</td><td>${sub(r.latestSunset.sunset, r.latestSunset)}</td><td>−${duration(r.loss)}</td></tr>`);
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${pageUrl(l)}">`).join("\n") +
     `\n  <link rel="alternate" hreflang="x-default" href="${pageUrl("en")}">`;
   const langLinks = LANGS.map((l) => `<a href="${up}${l === "en" ? "" : l + "/"}${SLUG}/" hreflang="${l}"${l === lang ? ' aria-current="page"' : ""}>${I18N.LANGS[l].name}</a>`).join("\n      ");
@@ -373,12 +388,22 @@ ${alternates}
         </tbody>
       </table>
     </div>
+
+    <h2>${esc(t.south)}</h2>
+    <div class="table-wrap">
+      <table class="season-table">
+        <thead><tr>${t.southCols.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${southRows}
+        </tbody>
+      </table>
+    </div>
     <p class="note">${esc(t.note)}</p>
   </main>
 
   <footer class="foot">
     <p>
-      <a href="${up}cities/">${esc(I18N.t("citiesLink"))}</a> ·
+      <a href="${up}${lang === "en" ? "" : lang + "/"}cities/">${esc(I18N.t("citiesLink"))}</a> ·
       <a href="${up}${lang === "en" ? "legal.html" : `legal.${lang}.html`}">${I18N.t("legalLink")}</a> ·
       <a href="https://github.com/jgomezsa/sunpath">${esc(I18N.t("sourceCode"))}</a> ·
       ${esc(I18N.t("copyright"))}
@@ -408,7 +433,7 @@ const marked = /  <!-- seasonal:[\s\S]*?<!-- \/seasonal -->\n/;
 sm = marked.test(sm) ? sm.replace(marked, block) : sm.replace("</urlset>", block + "</urlset>");
 await Deno.writeTextFile(smUrl, sm);
 
-console.log(`Solstice ${new Date(SOLSTICE).toISOString()}; pages for ${LANGS.join(", ")}; ${fetched} names fetched`);
+console.log(`Solstice ${new Date(SOLSTICE).toISOString()}; pages for ${LANGS.join(", ")}`);
 const lon = season(CHART.en), mad = season(CHART.es);
 const f = (r) => `shortest ${r.shortest.date.d}/${r.shortest.date.m} ${r.shortest.daylight.minutes} min, earliest sunset ${r.earliestSunset.date.d}/${r.earliestSunset.date.m} ${clock(r.earliestSunset.sunset)}, latest sunrise ${r.latestSunrise.date.d}/${r.latestSunrise.date.m} ${clock(r.latestSunrise.sunrise)}, gain ${r.gain}`;
 console.log("London:", f(lon));

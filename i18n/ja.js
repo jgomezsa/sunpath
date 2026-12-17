@@ -184,7 +184,7 @@ I18N.add("ja", {
   terrainFailed: "地形データを取得できません",
   legalLink: "サイトについて・プライバシー",
   sourceCode: "ソースコード",
-  citiesLink: "ヨーロッパの都市",
+  citiesLink: "都市別の日の出と日の入り",
   shortestDayLink: "一年で最も昼が短い日",
   copyright: "© 2026 jgomezsa · All rights reserved.",
 });

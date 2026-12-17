@@ -182,7 +182,7 @@ I18N.add("it", {
   terrainFailed: "Dati del rilievo non disponibili",
   legalLink: "Note legali e privacy",
   sourceCode: "Codice sorgente",
-  citiesLink: "Città europee",
+  citiesLink: "Alba e tramonto per città",
   shortestDayLink: "Il giorno più corto dell'anno",
   copyright: "© 2026 jgomezsa · Tutti i diritti riservati",
 });

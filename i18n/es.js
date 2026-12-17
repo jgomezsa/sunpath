@@ -182,7 +182,7 @@ I18N.add("es", {
   terrainFailed: "Datos del relieve no disponibles",
   legalLink: "Aviso legal y privacidad",
   sourceCode: "Código fuente",
-  citiesLink: "Ciudades europeas",
+  citiesLink: "Amanecer y atardecer por ciudades",
   shortestDayLink: "El día más corto del año",
   copyright: "© 2026 jgomezsa · Todos los derechos reservados",
 });

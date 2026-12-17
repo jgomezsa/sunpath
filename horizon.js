@@ -85,6 +85,37 @@
 
   // ---------- Tiles ----------
 
+  // Single bad cells in the data (Odesa's flat port has one at 607 m) would make a fake mountain. A cell
+  // higher than all 8 neighbours' median by more than this is replaced by that median. Real summits never
+  // jump that much in one cell (Matterhorn-like faces: ~100 m per 57 m cell at zoom 11).
+  const SPIKE = { 11: 150, 9: 500 };
+  // Near the sea the data also has small blobs of false heights next to negative values (Odesa: a 3×3 patch
+  // of 300–900 m beside −277 m): where a 5×5 window holds sea (below −20 m), a cell more than 100 m above
+  // the window's median is also replaced. Inland mountains never meet that condition.
+  function despike(e, z) {
+    const lim = SPIKE[z] ?? 300;
+    const out = new Float32Array(e);
+    const nb = new Float32Array(8), w = new Float32Array(25);
+    for (let y = 2; y < 254; y++) {
+      for (let x = 2; x < 254; x++) {
+        const i = y * 256 + x, v = e[i];
+        let k = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) nb[k++] = e[i + dy * 256 + dx];
+        nb.sort();
+        const med = (nb[3] + nb[4]) / 2;
+        if (v - med > lim) out[i] = med;
+        if (v < 100) continue;
+        k = 0;
+        let sea = false;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const u = e[i + dy * 256 + dx]; w[k++] = u; if (u < -20) sea = true; }
+        if (!sea) continue;
+        w.sort();
+        if (v - w[12] > 100) out[i] = Math.min(out[i], w[12]);
+      }
+    }
+    return out;
+  }
+
   const tiles = new Map(); // "z/x/y" → Promise<Float32Array>
   function tile(z, x, y) {
     const n = 1 << z;
@@ -95,7 +126,7 @@
       tiles.set(key, fetch(TILE_URL(z, x, y)).then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.arrayBuffer();
-      }).then(decodePng).catch((e) => { tiles.delete(key); throw e; }));
+      }).then(decodePng).then((e) => despike(e, z)).catch((e) => { tiles.delete(key); throw e; }));
     }
     return tiles.get(key);
   }
@@ -131,7 +162,9 @@
 
   // ---------- Horizon ----------
 
-  async function compute(lat, lon) {
+  /** opts.start: first distance in metres (city pages use 2000 to leave out hills inside the city). */
+  async function compute(lat, lon, opts = {}) {
+    const start = opts.start ?? START;
     const [near, far] = await Promise.all([sampler(NEAR.z, lat, lon, NEAR.radius), sampler(FAR.z, lat, lon, FAR.radius)]);
     const ground = near(lat, lon);
     if (!isFinite(ground)) throw new Error("no elevation data");
@@ -142,7 +175,7 @@
     for (let az = 0; az < 360; az++) {
       const sa = Math.sin(az * RAD), ca = Math.cos(az * RAD);
       let best = -90;
-      for (let d = START; d <= FAR.radius; d += d < NEAR.radius ? 20 : Math.max(60, d * 0.006)) {
+      for (let d = start; d <= FAR.radius; d += d < NEAR.radius ? 20 : Math.max(60, d * 0.006)) {
         const f = d < NEAR.radius ? near : far;
         const e = f(lat + d * ca * mLat, lon + d * sa * mLon);
         if (!isFinite(e) || (d < NEAR_CLUTTER && e - z0 < CLUTTER)) continue;
@@ -159,5 +192,5 @@
     return { h, max, maxAz, svf: sky / 360, ground, key };
   }
 
-  root.Horizon = { compute, decodePng };
+  root.Horizon = { compute, decodePng, despike };
 })(globalThis);

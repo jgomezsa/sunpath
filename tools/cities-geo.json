@@ -1,0 +1,778 @@
+{
+ "ES:A Coruña": {
+  "lat": 43.3713,
+  "lon": -8.396,
+  "tz": "Europe/Madrid",
+  "elev": 22,
+  "found": "A Coruña",
+  "pop": 250438
+ },
+ "ES:Albacete": {
+  "lat": 38.9942,
+  "lon": -1.8564,
+  "tz": "Europe/Madrid",
+  "elev": 695,
+  "found": "Albacete",
+  "pop": 173050
+ },
+ "ES:Alicante": {
+  "lat": 38.3452,
+  "lon": -0.4815,
+  "tz": "Europe/Madrid",
+  "elev": 18,
+  "found": "Alicante",
+  "pop": 348901
+ },
+ "ES:Almería": {
+  "lat": 36.8381,
+  "lon": -2.4597,
+  "tz": "Europe/Madrid",
+  "elev": 21,
+  "found": "Almería",
+  "pop": 196851
+ },
+ "ES:Ávila": {
+  "lat": 40.6572,
+  "lon": -4.6995,
+  "tz": "Europe/Madrid",
+  "elev": 1127,
+  "found": "Ávila",
+  "pop": 57657
+ },
+ "ES:Badajoz": {
+  "lat": 38.8779,
+  "lon": -6.9706,
+  "tz": "Europe/Madrid",
+  "elev": 192,
+  "found": "Badajoz",
+  "pop": 150530
+ },
+ "ES:Bilbao": {
+  "lat": 43.2627,
+  "lon": -2.9253,
+  "tz": "Europe/Madrid",
+  "elev": 20,
+  "found": "Bilbao",
+  "pop": 347342
+ },
+ "ES:Burgos": {
+  "lat": 42.3411,
+  "lon": -3.7018,
+  "tz": "Europe/Madrid",
+  "elev": 863,
+  "found": "Burgos",
+  "pop": 176418
+ },
+ "ES:Cáceres": {
+  "lat": 39.4765,
+  "lon": -6.3722,
+  "tz": "Europe/Madrid",
+  "elev": 441,
+  "found": "Cáceres",
+  "pop": 96068
+ },
+ "ES:Cádiz": {
+  "lat": 36.5267,
+  "lon": -6.2891,
+  "tz": "Europe/Madrid",
+  "elev": 22,
+  "found": "Cadiz",
+  "pop": 116979
+ },
+ "ES:Castellón de la Plana": {
+  "lat": 39.9857,
+  "lon": -0.0493,
+  "tz": "Europe/Madrid",
+  "elev": 30,
+  "found": "Castellon",
+  "pop": 183711
+ },
+ "ES:Ciudad Real": {
+  "lat": 38.9863,
+  "lon": -3.9291,
+  "tz": "Europe/Madrid",
+  "elev": 633,
+  "found": "Ciudad Real",
+  "pop": 74743
+ },
+ "ES:Córdoba": {
+  "lat": 37.8916,
+  "lon": -4.7728,
+  "tz": "Europe/Madrid",
+  "elev": 117,
+  "found": "Córdoba",
+  "pop": 325708
+ },
+ "ES:Cuenca": {
+  "lat": 40.0667,
+  "lon": -2.1333,
+  "tz": "Europe/Madrid",
+  "elev": 941,
+  "found": "Cuenca",
+  "pop": 54898
+ },
+ "ES:Girona": {
+  "lat": 41.9831,
+  "lon": 2.8249,
+  "tz": "Europe/Madrid",
+  "elev": 81,
+  "found": "Girona",
+  "pop": 100266
+ },
+ "ES:Granada": {
+  "lat": 37.1882,
+  "lon": -3.6067,
+  "tz": "Europe/Madrid",
+  "elev": 689,
+  "found": "Granada",
+  "pop": 233532
+ },
+ "ES:Guadalajara": {
+  "lat": 40.6286,
+  "lon": -3.1618,
+  "tz": "Europe/Madrid",
+  "elev": 722,
+  "found": "Guadalajara",
+  "pop": 93470
+ },
+ "ES:Huelva": {
+  "lat": 37.2664,
+  "lon": -6.94,
+  "tz": "Europe/Madrid",
+  "elev": 34,
+  "found": "Huelva",
+  "pop": 144258
+ },
+ "ES:Huesca": {
+  "lat": 42.1362,
+  "lon": -0.4087,
+  "tz": "Europe/Madrid",
+  "elev": 476,
+  "found": "Huesca",
+  "pop": 53956
+ },
+ "ES:Jaén": {
+  "lat": 37.7692,
+  "lon": -3.7903,
+  "tz": "Europe/Madrid",
+  "elev": 558,
+  "found": "Jaén",
+  "pop": 113457
+ },
+ "ES:Las Palmas de Gran Canaria": {
+  "lat": 28.1018,
+  "lon": -15.4157,
+  "tz": "Atlantic/Canary",
+  "elev": 122,
+  "found": "Las Palmas de Gran Canaria",
+  "pop": 383516
+ },
+ "ES:León": {
+  "lat": 42.6,
+  "lon": -5.5703,
+  "tz": "Europe/Madrid",
+  "elev": 844,
+  "found": "León",
+  "pop": 124772
+ },
+ "ES:Lleida": {
+  "lat": 41.6167,
+  "lon": 0.6222,
+  "tz": "Europe/Madrid",
+  "elev": 155,
+  "found": "Lleida",
+  "pop": 140797
+ },
+ "ES:Logroño": {
+  "lat": 42.4661,
+  "lon": -2.4512,
+  "tz": "Europe/Madrid",
+  "elev": 380,
+  "found": "Logroño",
+  "pop": 151164
+ },
+ "ES:Lugo": {
+  "lat": 43.0099,
+  "lon": -7.556,
+  "tz": "Europe/Madrid",
+  "elev": 465,
+  "found": "Lugo",
+  "pop": 98025
+ },
+ "ES:Málaga": {
+  "lat": 36.7202,
+  "lon": -4.4203,
+  "tz": "Europe/Madrid",
+  "elev": 22,
+  "found": "Málaga",
+  "pop": 592346
+ },
+ "ES:Mérida": {
+  "lat": 38.918,
+  "lon": -6.3429,
+  "tz": "Europe/Madrid",
+  "elev": 223,
+  "found": "Mérida",
+  "pop": 59857
+ },
+ "ES:Murcia": {
+  "lat": 37.987,
+  "lon": -1.13,
+  "tz": "Europe/Madrid",
+  "elev": 53,
+  "found": "Murcia",
+  "pop": 471982
+ },
+ "ES:Ourense": {
+  "lat": 42.3367,
+  "lon": -7.8641,
+  "tz": "Europe/Madrid",
+  "elev": 146,
+  "found": "Ourense",
+  "pop": 105233
+ },
+ "ES:Oviedo": {
+  "lat": 43.3603,
+  "lon": -5.8448,
+  "tz": "Europe/Madrid",
+  "elev": 237,
+  "found": "Oviedo",
+  "pop": 220027
+ },
+ "ES:Palencia": {
+  "lat": 42.0095,
+  "lon": -4.5241,
+  "tz": "Europe/Madrid",
+  "elev": 739,
+  "found": "Palencia",
+  "pop": 78629
+ },
+ "ES:Palma": {
+  "lat": 39.5694,
+  "lon": 2.6502,
+  "tz": "Europe/Madrid",
+  "elev": 34,
+  "found": "Palma",
+  "pop": 438234
+ },
+ "ES:Pamplona": {
+  "lat": 42.8169,
+  "lon": -1.6432,
+  "tz": "Europe/Madrid",
+  "elev": 460,
+  "found": "Pamplona",
+  "pop": 208243
+ },
+ "ES:Pontevedra": {
+  "lat": 42.431,
+  "lon": -8.6443,
+  "tz": "Europe/Madrid",
+  "elev": 29,
+  "found": "Pontevedra",
+  "pop": 82802
+ },
+ "ES:Santa Cruz de Tenerife": {
+  "lat": 28.4682,
+  "lon": -16.2546,
+  "tz": "Atlantic/Canary",
+  "elev": 10,
+  "found": "Santa Cruz de Tenerife",
+  "pop": 211359
+ },
+ "ES:Santander": {
+  "lat": 43.4659,
+  "lon": -3.8049,
+  "tz": "Europe/Madrid",
+  "elev": 1,
+  "found": "Santander",
+  "pop": 173635
+ },
+ "ES:Santiago de Compostela": {
+  "lat": 42.8805,
+  "lon": -8.5457,
+  "tz": "Europe/Madrid",
+  "elev": 257,
+  "found": "Santiago de Compostela",
+  "pop": 99536
+ },
+ "ES:Segovia": {
+  "lat": 40.9481,
+  "lon": -4.1184,
+  "tz": "Europe/Madrid",
+  "elev": 996,
+  "found": "Segovia",
+  "pop": 51683
+ },
+ "ES:Soria": {
+  "lat": 41.764,
+  "lon": -2.4688,
+  "tz": "Europe/Madrid",
+  "elev": 1064,
+  "found": "Soria",
+  "pop": 39112
+ },
+ "ES:Tarragona": {
+  "lat": 41.1191,
+  "lon": 1.2454,
+  "tz": "Europe/Madrid",
+  "elev": 60,
+  "found": "Tarragona",
+  "pop": 141542
+ },
+ "ES:Teruel": {
+  "lat": 40.3456,
+  "lon": -1.1065,
+  "tz": "Europe/Madrid",
+  "elev": 908,
+  "found": "Teruel",
+  "pop": 36240
+ },
+ "ES:Toledo": {
+  "lat": 39.8581,
+  "lon": -4.0226,
+  "tz": "Europe/Madrid",
+  "elev": 533,
+  "found": "Toledo",
+  "pop": 86526
+ },
+ "ES:Valladolid": {
+  "lat": 41.6554,
+  "lon": -4.7235,
+  "tz": "Europe/Madrid",
+  "elev": 702,
+  "found": "Valladolid",
+  "pop": 300618
+ },
+ "ES:Vitoria-Gasteiz": {
+  "lat": 42.85,
+  "lon": -2.6727,
+  "tz": "Europe/Madrid",
+  "elev": 547,
+  "found": "Vitoria-Gasteiz",
+  "pop": 257407
+ },
+ "ES:Zamora": {
+  "lat": 41.5063,
+  "lon": -5.7446,
+  "tz": "Europe/Madrid",
+  "elev": 662,
+  "found": "Zamora",
+  "pop": 61827
+ },
+ "ES:Ceuta": {
+  "lat": 35.8892,
+  "lon": -5.3204,
+  "tz": "Europe/Madrid",
+  "elev": 22,
+  "found": "Ceuta",
+  "pop": 83179
+ },
+ "ES:Melilla": {
+  "lat": 35.2937,
+  "lon": -2.9383,
+  "tz": "Africa/Ceuta",
+  "elev": 14,
+  "found": "Melilla",
+  "pop": 85985
+ },
+ "MX:Mexico City": {
+  "lat": 19.4285,
+  "lon": -99.1277,
+  "tz": "America/Mexico_City",
+  "elev": 2240,
+  "found": "Mexico City",
+  "pop": 12294193
+ },
+ "MX:Guadalajara": {
+  "lat": 20.6774,
+  "lon": -103.3475,
+  "tz": "America/Mexico_City",
+  "elev": 1546,
+  "found": "Guadalajara",
+  "pop": 1385629
+ },
+ "MX:Monterrey": {
+  "lat": 25.6843,
+  "lon": -100.3172,
+  "tz": "America/Monterrey",
+  "elev": 560,
+  "found": "Monterrey",
+  "pop": 1135512
+ },
+ "MX:Puebla": {
+  "lat": 19.0478,
+  "lon": -98.2072,
+  "tz": "America/Mexico_City",
+  "elev": 2166,
+  "found": "Puebla City",
+  "pop": 1692181
+ },
+ "MX:Tijuana": {
+  "lat": 32.5027,
+  "lon": -117.0037,
+  "tz": "America/Tijuana",
+  "elev": 97,
+  "found": "Tijuana",
+  "pop": 1922523
+ },
+ "MX:León": {
+  "lat": 21.1218,
+  "lon": -101.6825,
+  "tz": "America/Mexico_City",
+  "elev": 1803,
+  "found": "León",
+  "pop": 1579803
+ },
+ "MX:Mérida": {
+  "lat": 20.967,
+  "lon": -89.6232,
+  "tz": "America/Merida",
+  "elev": 10,
+  "found": "Mérida",
+  "pop": 1201000
+ },
+ "MX:Cancún": {
+  "lat": 21.1743,
+  "lon": -86.8466,
+  "tz": "America/Cancun",
+  "elev": 11,
+  "found": "Cancún",
+  "pop": 888797
+ },
+ "GT:Guatemala City": {
+  "lat": 14.6407,
+  "lon": -90.5133,
+  "tz": "America/Guatemala",
+  "elev": 1508,
+  "found": "Guatemala City",
+  "pop": 994938
+ },
+ "SV:San Salvador": {
+  "lat": 13.6893,
+  "lon": -89.1872,
+  "tz": "America/El_Salvador",
+  "elev": 653,
+  "found": "San Salvador",
+  "pop": 525990
+ },
+ "HN:Tegucigalpa": {
+  "lat": 14.0818,
+  "lon": -87.2068,
+  "tz": "America/Tegucigalpa",
+  "elev": 944,
+  "found": "Tegucigalpa",
+  "pop": 850848
+ },
+ "NI:Managua": {
+  "lat": 12.1328,
+  "lon": -86.2504,
+  "tz": "America/Managua",
+  "elev": 108,
+  "found": "Managua",
+  "pop": 973087
+ },
+ "CR:San José": {
+  "lat": 9.9339,
+  "lon": -84.0849,
+  "tz": "America/Costa_Rica",
+  "elev": 1133,
+  "found": "San José",
+  "pop": 335007
+ },
+ "PA:Panama City": {
+  "lat": 8.9936,
+  "lon": -79.5197,
+  "tz": "America/Panama",
+  "elev": 17,
+  "found": "Panama City",
+  "pop": 408168
+ },
+ "CU:Havana": {
+  "lat": 23.133,
+  "lon": -82.383,
+  "tz": "America/Havana",
+  "elev": 41,
+  "found": "Havana",
+  "pop": 2163824
+ },
+ "DO:Santo Domingo": {
+  "lat": 18.4719,
+  "lon": -69.8923,
+  "tz": "America/Santo_Domingo",
+  "elev": 24,
+  "found": "Santo Domingo",
+  "pop": 2201941
+ },
+ "PR:San Juan": {
+  "lat": 18.4663,
+  "lon": -66.1057,
+  "tz": "America/Puerto_Rico",
+  "elev": 7,
+  "found": "San Juan",
+  "pop": 418140
+ },
+ "VE:Caracas": {
+  "lat": 10.488,
+  "lon": -66.8792,
+  "tz": "America/Caracas",
+  "elev": 887,
+  "found": "Caracas",
+  "pop": 3000000
+ },
+ "CO:Bogotá": {
+  "lat": 4.6097,
+  "lon": -74.0817,
+  "tz": "America/Bogota",
+  "elev": 2582,
+  "found": "Bogotá",
+  "pop": 7674366
+ },
+ "CO:Medellín": {
+  "lat": 6.245,
+  "lon": -75.5715,
+  "tz": "America/Bogota",
+  "elev": 1405,
+  "found": "Medellín",
+  "pop": 1999979
+ },
+ "CO:Cali": {
+  "lat": 3.4305,
+  "lon": -76.5199,
+  "tz": "America/Bogota",
+  "elev": 758,
+  "found": "Cali",
+  "pop": 2392877
+ },
+ "CO:Barranquilla": {
+  "lat": 10.9685,
+  "lon": -74.7813,
+  "tz": "America/Bogota",
+  "elev": 24,
+  "found": "Barranquilla",
+  "pop": 1206319
+ },
+ "EC:Quito": {
+  "lat": -0.2298,
+  "lon": -78.525,
+  "tz": "America/Guayaquil",
+  "elev": 2854,
+  "found": "Quito",
+  "pop": 2781641
+ },
+ "EC:Guayaquil": {
+  "lat": -2.1962,
+  "lon": -79.8862,
+  "tz": "America/Guayaquil",
+  "elev": 14,
+  "found": "Guayaquil",
+  "pop": 2723665
+ },
+ "PE:Lima": {
+  "lat": -12.0432,
+  "lon": -77.0282,
+  "tz": "America/Lima",
+  "elev": 152,
+  "found": "Lima",
+  "pop": 7737002
+ },
+ "PE:Arequipa": {
+  "lat": -16.399,
+  "lon": -71.5375,
+  "tz": "America/Lima",
+  "elev": 2397,
+  "found": "Arequipa",
+  "pop": 1195700
+ },
+ "PE:Cusco": {
+  "lat": -13.5319,
+  "lon": -71.967,
+  "tz": "America/Lima",
+  "elev": 3312,
+  "found": "Cusco",
+  "pop": 428450
+ },
+ "BO:La Paz": {
+  "lat": -16.5,
+  "lon": -68.15,
+  "tz": "America/La_Paz",
+  "elev": 3782,
+  "found": "La Paz",
+  "pop": 2004652
+ },
+ "BO:Santa Cruz de la Sierra": {
+  "lat": -17.7863,
+  "lon": -63.1812,
+  "tz": "America/La_Paz",
+  "elev": 433,
+  "found": "Santa Cruz de la Sierra",
+  "pop": 1831434
+ },
+ "PY:Asunción": {
+  "lat": -25.2865,
+  "lon": -57.647,
+  "tz": "America/Asuncion",
+  "elev": 113,
+  "found": "Asunción",
+  "pop": 1482200
+ },
+ "CL:Santiago": {
+  "lat": -33.4569,
+  "lon": -70.6483,
+  "tz": "America/Santiago",
+  "elev": 556,
+  "found": "Santiago",
+  "pop": 4837295
+ },
+ "CL:Valparaíso": {
+  "lat": -33.036,
+  "lon": -71.6296,
+  "tz": "America/Santiago",
+  "elev": 15,
+  "found": "Valparaíso",
+  "pop": 282448
+ },
+ "AR:Buenos Aires": {
+  "lat": -34.6131,
+  "lon": -58.3772,
+  "tz": "America/Argentina/Buenos_Aires",
+  "elev": 31,
+  "found": "Buenos Aires",
+  "pop": 2891082
+ },
+ "AR:Córdoba": {
+  "lat": -31.4065,
+  "lon": -64.1885,
+  "tz": "America/Argentina/Cordoba",
+  "elev": 378,
+  "found": "Córdoba",
+  "pop": 2106734
+ },
+ "AR:Rosario": {
+  "lat": -32.9468,
+  "lon": -60.6393,
+  "tz": "America/Argentina/Cordoba",
+  "elev": 38,
+  "found": "Rosario",
+  "pop": 948312
+ },
+ "AR:Mendoza": {
+  "lat": -32.8895,
+  "lon": -68.8458,
+  "tz": "America/Argentina/Mendoza",
+  "elev": 853,
+  "found": "Mendoza",
+  "pop": 114893
+ },
+ "UY:Montevideo": {
+  "lat": -34.9033,
+  "lon": -56.1882,
+  "tz": "America/Montevideo",
+  "elev": 34,
+  "found": "Montevideo",
+  "pop": 1270737
+ },
+ "BR:São Paulo": {
+  "lat": -23.5475,
+  "lon": -46.6361,
+  "tz": "America/Sao_Paulo",
+  "elev": 769,
+  "found": "São Paulo",
+  "pop": 12400232
+ },
+ "BR:Rio de Janeiro": {
+  "lat": -22.9064,
+  "lon": -43.1822,
+  "tz": "America/Sao_Paulo",
+  "elev": 12,
+  "found": "Rio de Janeiro",
+  "pop": 6747815
+ },
+ "BR:Brasília": {
+  "lat": -15.7797,
+  "lon": -47.9297,
+  "tz": "America/Sao_Paulo",
+  "elev": 1136,
+  "found": "Brasília",
+  "pop": 2207718
+ },
+ "BR:Salvador": {
+  "lat": -12.9756,
+  "lon": -38.491,
+  "tz": "America/Bahia",
+  "elev": 4,
+  "found": "Salvador",
+  "pop": 2711840
+ },
+ "BR:Fortaleza": {
+  "lat": -3.7172,
+  "lon": -38.5431,
+  "tz": "America/Fortaleza",
+  "elev": 18,
+  "found": "Fortaleza",
+  "pop": 2400000
+ },
+ "BR:Belo Horizonte": {
+  "lat": -19.9208,
+  "lon": -43.9378,
+  "tz": "America/Sao_Paulo",
+  "elev": 888,
+  "found": "Belo Horizonte",
+  "pop": 2721564
+ },
+ "BR:Manaus": {
+  "lat": -3.1019,
+  "lon": -60.025,
+  "tz": "America/Manaus",
+  "elev": 20,
+  "found": "Manaus",
+  "pop": 2219580
+ },
+ "BR:Curitiba": {
+  "lat": -25.4278,
+  "lon": -49.2731,
+  "tz": "America/Sao_Paulo",
+  "elev": 924,
+  "found": "Curitiba",
+  "pop": 1948626
+ },
+ "BR:Recife": {
+  "lat": -8.0539,
+  "lon": -34.8811,
+  "tz": "America/Recife",
+  "elev": 8,
+  "found": "Recife",
+  "pop": 1653461
+ },
+ "BR:Porto Alegre": {
+  "lat": -30.0328,
+  "lon": -51.2302,
+  "tz": "America/Sao_Paulo",
+  "elev": 46,
+  "found": "Porto Alegre",
+  "pop": 1488252
+ },
+ "ES:Salamanca": {
+  "lat": 40.9688,
+  "lon": -5.6639,
+  "tz": "Europe/Madrid",
+  "elev": 815,
+  "found": "Salamanca",
+  "pop": 144825
+ },
+ "ES:San Sebastián": {
+  "lat": 43.3128,
+  "lon": -1.975,
+  "tz": "Europe/Madrid",
+  "elev": 17,
+  "found": "Donostia / San Sebastian",
+  "pop": 185357
+ },
+ "VE:Maracaibo": {
+  "lat": 10.6423,
+  "lon": -71.6109,
+  "tz": "America/Caracas",
+  "elev": 0,
+  "found": "Maracaibo",
+  "pop": 1752602
+ }
+}

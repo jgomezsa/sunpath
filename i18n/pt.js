@@ -182,7 +182,7 @@ I18N.add("pt", {
   terrainFailed: "Dados do relevo indisponíveis",
   legalLink: "Aviso legal &amp; privacidade",
   sourceCode: "Código-fonte",
-  citiesLink: "Cidades europeias",
+  citiesLink: "Nascer e pôr do sol por cidade",
   shortestDayLink: "O dia mais curto do ano",
   copyright: "© 2026 jgomezsa · Todos os direitos reservados",
 });

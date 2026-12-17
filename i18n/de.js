@@ -182,7 +182,7 @@ I18N.add("de", {
   terrainFailed: "Geländedaten nicht verfügbar",
   legalLink: "Impressum &amp; Datenschutz",
   sourceCode: "Quellcode",
-  citiesLink: "Europäische Städte",
+  citiesLink: "Sonnenzeiten nach Städten",
   shortestDayLink: "Kürzester Tag des Jahres",
   copyright: "© 2026 jgomezsa · Alle Rechte vorbehalten",
 });

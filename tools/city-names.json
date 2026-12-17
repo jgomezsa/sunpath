@@ -448,5 +448,878 @@
   "it": "Porto",
   "ru": "Порту",
   "ja": "ポルト"
+ },
+ "a-coruna": {
+  "es": "La Coruña",
+  "fr": "La Corogne",
+  "pt": "Corunha",
+  "de": "A Coruña",
+  "it": "A Coruña",
+  "ru": "Ла-Корунья",
+  "ja": "ア・コルーニャ"
+ },
+ "albacete": {
+  "es": "Albacete",
+  "fr": "Albacete",
+  "pt": "Albacete",
+  "de": "Albacete",
+  "it": "Albacete",
+  "ru": "Альбасете",
+  "ja": "アルバセテ"
+ },
+ "alicante": {
+  "es": "Alicante",
+  "fr": "Alicante",
+  "pt": "Alacante",
+  "de": "Alicante",
+  "it": "Alicante",
+  "ru": "Аликанте",
+  "ja": "アリカンテ"
+ },
+ "almeria": {
+  "es": "Almería",
+  "fr": "Almería",
+  "pt": "Almeria",
+  "de": "Almería",
+  "it": "Almería",
+  "ru": "Альмерия",
+  "ja": "アルメリア"
+ },
+ "avila": {
+  "es": "Ávila",
+  "fr": "Ávila",
+  "pt": "Ávila",
+  "de": "Ávila",
+  "it": "Ávila",
+  "ru": "Авила",
+  "ja": "アビラ"
+ },
+ "badajoz": {
+  "es": "Badajoz",
+  "fr": "Badajoz",
+  "pt": "Badajoz",
+  "de": "Badajoz",
+  "it": "Badajoz",
+  "ru": "Бадахос",
+  "ja": "バダホス"
+ },
+ "bilbao": {
+  "es": "Bilbao",
+  "fr": "Bilbao",
+  "pt": "Bilbau",
+  "de": "Bilbao",
+  "it": "Bilbao",
+  "ru": "Бильбао",
+  "ja": "ビルバオ"
+ },
+ "burgos": {
+  "es": "Burgos",
+  "fr": "Burgos",
+  "pt": "Burgos",
+  "de": "Burgos",
+  "it": "Burgos",
+  "ru": "Бургос",
+  "ja": "ブルゴス"
+ },
+ "caceres": {
+  "es": "Cáceres",
+  "fr": "Cáceres",
+  "pt": "Cáceres",
+  "de": "Cáceres",
+  "it": "Cáceres",
+  "ru": "Касерес",
+  "ja": "カセレス"
+ },
+ "cadiz": {
+  "es": "Cádiz",
+  "fr": "Cadix",
+  "pt": "Cádiz",
+  "de": "Cádiz",
+  "it": "Cádice",
+  "ru": "Кадис",
+  "ja": "カディス"
+ },
+ "castellon-de-la-plana": {
+  "es": "Castellón de la Plana",
+  "fr": "Castellón de la Plana",
+  "pt": "Castellón de la Plana",
+  "de": "Castellón de la Plana",
+  "it": "Castellón de la Plana",
+  "ru": "Castellón de la Plana",
+  "ja": "Castellón de la Plana"
+ },
+ "ciudad-real": {
+  "es": "Ciudad Real",
+  "fr": "Ciudad Real",
+  "pt": "Ciudad Real",
+  "de": "Ciudad Real",
+  "it": "Ciudad Real",
+  "ru": "Сьюдад-Реаль",
+  "ja": "シウダー・レアル"
+ },
+ "cordoba": {
+  "es": "Córdoba",
+  "fr": "Cordoue",
+  "pt": "Córdova",
+  "de": "Córdoba",
+  "it": "Cordova",
+  "ru": "Кордова",
+  "ja": "コルドバ"
+ },
+ "cuenca": {
+  "es": "Cuenca",
+  "fr": "Cuenca",
+  "pt": "Cuenca",
+  "de": "Cuenca",
+  "it": "Cuenca",
+  "ru": "Куэнка",
+  "ja": "クエンカ"
+ },
+ "girona": {
+  "es": "Girona",
+  "fr": "Gérone",
+  "pt": "Girona",
+  "de": "Girona",
+  "it": "Girona",
+  "ru": "Жерона",
+  "ja": "ジローナ"
+ },
+ "granada": {
+  "es": "Granada",
+  "fr": "Grenade",
+  "pt": "Granada",
+  "de": "Granada",
+  "it": "Granada",
+  "ru": "Гранада",
+  "ja": "グラナダ"
+ },
+ "guadalajara": {
+  "es": "Guadalajara",
+  "fr": "Guadalajara",
+  "pt": "Guadalajara",
+  "de": "Guadalajara",
+  "it": "Guadalajara",
+  "ru": "Гвадалахара",
+  "ja": "グアダラハラ"
+ },
+ "huelva": {
+  "es": "Huelva",
+  "fr": "Huelva",
+  "pt": "Huelva",
+  "de": "Huelva",
+  "it": "Huelva",
+  "ru": "Уэльва",
+  "ja": "ウェルバ"
+ },
+ "huesca": {
+  "es": "Huesca",
+  "fr": "Huesca",
+  "pt": "Huesca",
+  "de": "Huesca",
+  "it": "Huesca",
+  "ru": "Уэска",
+  "ja": "ウエスカ"
+ },
+ "jaen": {
+  "es": "Jaén",
+  "fr": "Jaén",
+  "pt": "Jaén",
+  "de": "Jaén",
+  "it": "Jaén",
+  "ru": "Хаэн",
+  "ja": "ハエン"
+ },
+ "las-palmas-de-gran-canaria": {
+  "es": "Las Palmas de Gran Canaria",
+  "fr": "Las Palmas de Gran Canaria",
+  "pt": "Las Palmas",
+  "de": "Las Palmas de Gran Canaria",
+  "it": "Las Palmas de Gran Canaria",
+  "ru": "Лас-Пальмас-де-Гран-Канария",
+  "ja": "ラス・パルマス・デ・グラン・カナリア"
+ },
+ "leon": {
+  "es": "León",
+  "fr": "León",
+  "pt": "León",
+  "de": "León",
+  "it": "León",
+  "ru": "Леон",
+  "ja": "レオン"
+ },
+ "lleida": {
+  "es": "Lleida",
+  "fr": "Lérida",
+  "pt": "Lérida",
+  "de": "Lleida",
+  "it": "Lleida",
+  "ru": "Лерида",
+  "ja": "レリダ"
+ },
+ "logrono": {
+  "es": "Logroño",
+  "fr": "Logroño",
+  "pt": "Logroño",
+  "de": "Logroño",
+  "it": "Logroño",
+  "ru": "Логроньо",
+  "ja": "ログローニョ"
+ },
+ "lugo": {
+  "es": "Lugo",
+  "fr": "Lugo",
+  "pt": "Lugo",
+  "de": "Lugo",
+  "it": "Lugo",
+  "ru": "Луго",
+  "ja": "ルーゴ"
+ },
+ "malaga": {
+  "es": "Málaga",
+  "fr": "Málaga",
+  "pt": "Málaga",
+  "de": "Málaga",
+  "it": "Málaga",
+  "ru": "Малага",
+  "ja": "マラガ"
+ },
+ "merida": {
+  "es": "Mérida",
+  "fr": "Mérida",
+  "pt": "Mérida",
+  "de": "Mérida",
+  "it": "Mérida",
+  "ru": "Мерида",
+  "ja": "メリダ"
+ },
+ "murcia": {
+  "es": "Murcia",
+  "fr": "Murcie",
+  "pt": "Múrcia",
+  "de": "Murcia",
+  "it": "Murcia",
+  "ru": "Мурсия",
+  "ja": "ムルシア"
+ },
+ "ourense": {
+  "es": "Ourense",
+  "fr": "Ourense",
+  "pt": "Ourense",
+  "de": "Ourense",
+  "it": "Ourense",
+  "ru": "Оренсе",
+  "ja": "オウレンセ"
+ },
+ "oviedo": {
+  "es": "Oviedo",
+  "fr": "Oviedo",
+  "pt": "Oviedo",
+  "de": "Oviedo",
+  "it": "Oviedo",
+  "ru": "Овьедо",
+  "ja": "オビエド"
+ },
+ "palencia": {
+  "es": "Palencia",
+  "fr": "Palencia",
+  "pt": "Palência",
+  "de": "Palencia",
+  "it": "Palencia",
+  "ru": "Паленсия",
+  "ja": "パレンシア"
+ },
+ "palma": {
+  "es": "Palma de Mallorca",
+  "fr": "Palma",
+  "pt": "Palma de Maiorca",
+  "de": "Palma de Mallorca",
+  "it": "Palma di Maiorca",
+  "ru": "Пальма",
+  "ja": "パルマ・デ・マリョルカ"
+ },
+ "pamplona": {
+  "es": "Pamplona",
+  "fr": "Pampelune",
+  "pt": "Pamplona",
+  "de": "Pamplona",
+  "it": "Pamplona",
+  "ru": "Памплона",
+  "ja": "パンプローナ"
+ },
+ "pontevedra": {
+  "es": "Pontevedra",
+  "fr": "Pontevedra",
+  "pt": "Pontevedra",
+  "de": "Pontevedra",
+  "it": "Pontevedra",
+  "ru": "Понтеведра",
+  "ja": "ポンテベドラ"
+ },
+ "salamanca": {
+  "es": "Salamanca",
+  "fr": "Salamanque",
+  "pt": "Salamanca",
+  "de": "Salamanca",
+  "it": "Salamanca",
+  "ru": "Саламанка",
+  "ja": "サラマンカ"
+ },
+ "san-sebastian": {
+  "es": "San Sebastián",
+  "fr": "San Sebastián",
+  "pt": "San Sebastián",
+  "de": "San Sebastián",
+  "it": "San Sebastián",
+  "ru": "San Sebastián",
+  "ja": "San Sebastián"
+ },
+ "santa-cruz-de-tenerife": {
+  "es": "Santa Cruz de Tenerife",
+  "fr": "Santa Cruz de Ténérife",
+  "pt": "Santa Cruz de Tenerife",
+  "de": "Santa Cruz de Tenerife",
+  "it": "Santa Cruz de Tenerife",
+  "ru": "Санта-Крус-де-Тенерифе",
+  "ja": "サンタ・クルス・デ・テネリフェ"
+ },
+ "santander": {
+  "es": "Santander",
+  "fr": "Santander",
+  "pt": "Santander",
+  "de": "Santander",
+  "it": "Santander",
+  "ru": "Сантандер",
+  "ja": "サンタンデール"
+ },
+ "santiago-de-compostela": {
+  "es": "Santiago de Compostela",
+  "fr": "Saint-Jacques-de-Compostelle",
+  "pt": "Santiago de Compostela",
+  "de": "Santiago de Compostela",
+  "it": "Santiago di Compostela",
+  "ru": "Сантьяго-де-Компостела",
+  "ja": "サンティアゴ・デ・コンポステーラ"
+ },
+ "segovia": {
+  "es": "Segovia",
+  "fr": "Ségovie",
+  "pt": "Segóvia",
+  "de": "Segovia",
+  "it": "Segovia",
+  "ru": "Сеговия",
+  "ja": "セゴビア"
+ },
+ "soria": {
+  "es": "Soria",
+  "fr": "Soria",
+  "pt": "Sória",
+  "de": "Soria",
+  "it": "Soria",
+  "ru": "Сория",
+  "ja": "ソリア"
+ },
+ "tarragona": {
+  "es": "Tarragona",
+  "fr": "Tarragone",
+  "pt": "Tarragona",
+  "de": "Tarragona",
+  "it": "Tarragona",
+  "ru": "Таррагона",
+  "ja": "タラゴナ"
+ },
+ "teruel": {
+  "es": "Teruel",
+  "fr": "Teruel",
+  "pt": "Teruel",
+  "de": "Teruel",
+  "it": "Teruel",
+  "ru": "Теруэль",
+  "ja": "テルエル"
+ },
+ "toledo": {
+  "es": "Toledo",
+  "fr": "Tolède",
+  "pt": "Toledo",
+  "de": "Toledo",
+  "it": "Toledo",
+  "ru": "Толедо",
+  "ja": "トレド"
+ },
+ "valladolid": {
+  "es": "Valladolid",
+  "fr": "Valladolid",
+  "pt": "Valladolid",
+  "de": "Valladolid",
+  "it": "Valladolid",
+  "ru": "Вальядолид",
+  "ja": "バリャドリッド"
+ },
+ "vitoria-gasteiz": {
+  "es": "Vitoria",
+  "fr": "Vitoria",
+  "pt": "Vitória",
+  "de": "Vitoria",
+  "it": "Vitoria",
+  "ru": "Витория-Гастейс",
+  "ja": "ビトリア"
+ },
+ "zamora": {
+  "es": "Zamora",
+  "fr": "Zamora",
+  "pt": "Zamora",
+  "de": "Zamora",
+  "it": "Zamora",
+  "ru": "Самора",
+  "ja": "サモラ"
+ },
+ "ceuta": {
+  "es": "Ceuta",
+  "fr": "Ceuta",
+  "pt": "Ceuta",
+  "de": "Ceuta",
+  "it": "Ceuta",
+  "ru": "Сеута",
+  "ja": "Ceuta"
+ },
+ "melilla": {
+  "es": "Melilla",
+  "fr": "Melilla",
+  "pt": "Melilla",
+  "de": "Melilla",
+  "it": "Melilla",
+  "ru": "Мелилья",
+  "ja": "メリリャ"
+ },
+ "mexico-city": {
+  "es": "Ciudad de México",
+  "fr": "Mexico",
+  "pt": "Cidade do México",
+  "de": "Mexiko-Stadt",
+  "it": "Città del Messico",
+  "ru": "Мехико",
+  "ja": "メキシコシティ"
+ },
+ "guadalajara-mexico": {
+  "es": "Guadalajara",
+  "fr": "Guadalajara",
+  "pt": "Guadalajara",
+  "de": "Guadalajara",
+  "it": "Guadalajara",
+  "ru": "Гвадалахара",
+  "ja": "グアダラハラ"
+ },
+ "monterrey": {
+  "es": "Monterrey",
+  "fr": "Monterrey",
+  "pt": "Monterrei",
+  "de": "Monterrey",
+  "it": "Monterrey",
+  "ru": "Монтеррей",
+  "ja": "モンテレイ"
+ },
+ "puebla": {
+  "es": "Puebla de Zaragoza",
+  "fr": "Puebla",
+  "pt": "Puebla",
+  "de": "Puebla",
+  "it": "Puebla",
+  "ru": "Пуэбла-де-Сарагоса",
+  "ja": "プエブラ"
+ },
+ "tijuana": {
+  "es": "Tijuana",
+  "fr": "Tijuana",
+  "pt": "Tijuana",
+  "de": "Tijuana",
+  "it": "Tijuana",
+  "ru": "Тихуана",
+  "ja": "ティフアナ"
+ },
+ "leon-mexico": {
+  "es": "León de los Aldama",
+  "fr": "León",
+  "pt": "León",
+  "de": "León",
+  "it": "León de los Aldama",
+  "ru": "Леон-де-лос-Альдама",
+  "ja": "レオン"
+ },
+ "merida-mexico": {
+  "es": "Mérida",
+  "fr": "Mérida",
+  "pt": "Mérida",
+  "de": "Mérida",
+  "it": "Mérida",
+  "ru": "Мерида",
+  "ja": "メリダ"
+ },
+ "cancun": {
+  "es": "Cancún",
+  "fr": "Cancún",
+  "pt": "Cancún",
+  "de": "Cancún",
+  "it": "Cancún",
+  "ru": "Канкун",
+  "ja": "カンクン"
+ },
+ "guatemala-city": {
+  "es": "Ciudad de Guatemala",
+  "fr": "Guatemala",
+  "pt": "Cidade da Guatemala",
+  "de": "Guatemala-Stadt",
+  "it": "Città del Guatemala",
+  "ru": "Гватемала",
+  "ja": "グアテマラシティ"
+ },
+ "san-salvador": {
+  "es": "San Salvador",
+  "fr": "San Salvador",
+  "pt": "San Salvador",
+  "de": "San Salvador",
+  "it": "San Salvador",
+  "ru": "Сан-Сальвадор",
+  "ja": "サンサルバドル"
+ },
+ "tegucigalpa": {
+  "es": "Tegucigalpa",
+  "fr": "Tegucigalpa",
+  "pt": "Tegucigalpa",
+  "de": "Tegucigalpa",
+  "it": "Tegucigalpa",
+  "ru": "Тегусигальпа",
+  "ja": "テグシガルパ"
+ },
+ "managua": {
+  "es": "Managua",
+  "fr": "Managua",
+  "pt": "Manágua",
+  "de": "Managua",
+  "it": "Managua",
+  "ru": "Манагуа",
+  "ja": "マナグア"
+ },
+ "san-jose": {
+  "es": "San José",
+  "fr": "San José",
+  "pt": "San José",
+  "de": "San José",
+  "it": "San José",
+  "ru": "Сан-Хосе",
+  "ja": "サンホセ"
+ },
+ "panama-city": {
+  "es": "Panamá",
+  "fr": "Panamá",
+  "pt": "Panamá",
+  "de": "Panama-Stadt",
+  "it": "Panamá",
+  "ru": "Панама",
+  "ja": "パナマシティ"
+ },
+ "havana": {
+  "es": "La Habana",
+  "fr": "La Havane",
+  "pt": "Havana",
+  "de": "Havanna",
+  "it": "L'Avana",
+  "ru": "Гавана",
+  "ja": "ハバナ"
+ },
+ "santo-domingo": {
+  "es": "Santo Domingo",
+  "fr": "Saint Domingue",
+  "pt": "Santo Domingo",
+  "de": "Santo Domingo",
+  "it": "Santo Domingo",
+  "ru": "Санто-Доминго",
+  "ja": "Santo Domingo"
+ },
+ "san-juan": {
+  "es": "San Juan",
+  "fr": "San Juan",
+  "pt": "San Juan",
+  "de": "San Juan",
+  "it": "San Juan",
+  "ru": "Сан-Хуан",
+  "ja": "サンフアン"
+ },
+ "caracas": {
+  "es": "Caracas",
+  "fr": "Caracas",
+  "pt": "Caracas",
+  "de": "Caracas",
+  "it": "Caracas",
+  "ru": "Каракас",
+  "ja": "カラカス"
+ },
+ "maracaibo": {
+  "es": "Maracaibo",
+  "fr": "Maracaibo",
+  "pt": "Maracaibo",
+  "de": "Maracaibo",
+  "it": "Maracaibo",
+  "ru": "Маракайбо",
+  "ja": "マラカイボ"
+ },
+ "bogota": {
+  "es": "Bogotá",
+  "fr": "Bogota",
+  "pt": "Bogotá",
+  "de": "Bogotá",
+  "it": "Bogotá",
+  "ru": "Богота",
+  "ja": "ボゴタ"
+ },
+ "medellin": {
+  "es": "Medellín",
+  "fr": "Medellín",
+  "pt": "Medelim",
+  "de": "Medellín",
+  "it": "Medellín",
+  "ru": "Медельин",
+  "ja": "メデジン"
+ },
+ "cali": {
+  "es": "Santiago de Cali",
+  "fr": "Cali",
+  "pt": "Cali",
+  "de": "Cali",
+  "it": "Cali",
+  "ru": "Кали",
+  "ja": "サンティアゴ・デ・カリ"
+ },
+ "barranquilla": {
+  "es": "Barranquilla",
+  "fr": "Barranquilla",
+  "pt": "Barranquilha",
+  "de": "Barranquilla",
+  "it": "Barranquilla",
+  "ru": "Барранкилья",
+  "ja": "バランキージャ"
+ },
+ "quito": {
+  "es": "Quito",
+  "fr": "Quito",
+  "pt": "Quito",
+  "de": "Quito",
+  "it": "Quito",
+  "ru": "Кито",
+  "ja": "キト"
+ },
+ "guayaquil": {
+  "es": "Guayaquil",
+  "fr": "Guayaquil",
+  "pt": "Guaiaquil",
+  "de": "Guayaquil",
+  "it": "Guayaquil",
+  "ru": "Гуаякиль",
+  "ja": "グアヤキル"
+ },
+ "lima": {
+  "es": "Lima",
+  "fr": "Lima",
+  "pt": "Lima",
+  "de": "Lima",
+  "it": "Lima",
+  "ru": "Лима",
+  "ja": "リマ"
+ },
+ "arequipa": {
+  "es": "Arequipa",
+  "fr": "Arequipa",
+  "pt": "Arequipa",
+  "de": "Arequipa",
+  "it": "Arequipa",
+  "ru": "Арекипа",
+  "ja": "アレキパ"
+ },
+ "cusco": {
+  "es": "Cuzco",
+  "fr": "Cuzco",
+  "pt": "Cusco",
+  "de": "Cusco",
+  "it": "Cusco",
+  "ru": "Куско",
+  "ja": "クスコ"
+ },
+ "la-paz": {
+  "es": "La Paz",
+  "fr": "La Paz",
+  "pt": "La Paz",
+  "de": "La Paz",
+  "it": "La Paz",
+  "ru": "Ла-Пас",
+  "ja": "ラパス"
+ },
+ "santa-cruz-de-la-sierra": {
+  "es": "Santa Cruz de la Sierra",
+  "fr": "Santa Cruz de la Sierra",
+  "pt": "Santa Cruz de la Sierra",
+  "de": "Santa Cruz de la Sierra",
+  "it": "Santa Cruz de la Sierra",
+  "ru": "Санта-Крус-де-ла-Сиерра",
+  "ja": "サンタクルス"
+ },
+ "asuncion": {
+  "es": "Asunción",
+  "fr": "Asunción",
+  "pt": "Assunção",
+  "de": "Asunción",
+  "it": "Asunción",
+  "ru": "Асунсьон",
+  "ja": "アスンシオン"
+ },
+ "santiago": {
+  "es": "Santiago de Chile",
+  "fr": "Santiago",
+  "pt": "Santiago do Chile",
+  "de": "Santiago",
+  "it": "Santiago del Cile",
+  "ru": "Сантьяго",
+  "ja": "サンティアゴ"
+ },
+ "valparaiso": {
+  "es": "Valparaíso",
+  "fr": "Valparaiso",
+  "pt": "Valparaíso",
+  "de": "Valparaíso",
+  "it": "Valparaíso",
+  "ru": "Вальпараисо",
+  "ja": "バルパライソ"
+ },
+ "buenos-aires": {
+  "es": "Buenos Aires",
+  "fr": "Buenos Aires",
+  "pt": "Buenos Aires",
+  "de": "Buenos Aires",
+  "it": "Buenos Aires",
+  "ru": "Буэнос-Айрес",
+  "ja": "ブエノスアイレス"
+ },
+ "cordoba-argentina": {
+  "es": "Córdoba",
+  "fr": "Córdoba",
+  "pt": "Córdova",
+  "de": "Córdoba",
+  "it": "Córdoba",
+  "ru": "Кордова",
+  "ja": "コルドバ"
+ },
+ "rosario": {
+  "es": "Rosario",
+  "fr": "Rosario",
+  "pt": "Rosario",
+  "de": "Rosario",
+  "it": "Rosario",
+  "ru": "Росарио",
+  "ja": "ロサリオ"
+ },
+ "mendoza": {
+  "es": "Mendoza",
+  "fr": "Mendoza",
+  "pt": "Mendoza",
+  "de": "Mendoza",
+  "it": "Mendoza",
+  "ru": "Мендоса",
+  "ja": "メンドーサ"
+ },
+ "montevideo": {
+  "es": "Montevideo",
+  "fr": "Montevideo",
+  "pt": "Montevidéu",
+  "de": "Montevideo",
+  "it": "Montevideo",
+  "ru": "Монтевидео",
+  "ja": "モンテビデオ"
+ },
+ "sao-paulo": {
+  "es": "São Paulo",
+  "fr": "São Paulo",
+  "pt": "São Paulo",
+  "de": "São Paulo",
+  "it": "San Paolo",
+  "ru": "Сан-Паулу",
+  "ja": "サンパウロ"
+ },
+ "rio-de-janeiro": {
+  "es": "Río de Janeiro",
+  "fr": "Rio de Janeiro",
+  "pt": "Rio de Janeiro",
+  "de": "Rio de Janeiro",
+  "it": "Rio de Janeiro",
+  "ru": "Рио-де-Жанейро",
+  "ja": "リオデジャネイロ"
+ },
+ "brasilia": {
+  "es": "Brasilia",
+  "fr": "Brasilia",
+  "pt": "Brasília",
+  "de": "Brasília",
+  "it": "Brasília",
+  "ru": "Бразилия",
+  "ja": "ブラジリア"
+ },
+ "salvador": {
+  "es": "Salvador",
+  "fr": "Salvador",
+  "pt": "Salvador",
+  "de": "Salvador",
+  "it": "Salvador",
+  "ru": "Салвадор",
+  "ja": "サルバドール"
+ },
+ "fortaleza": {
+  "es": "Fortaleza",
+  "fr": "Fortaleza",
+  "pt": "Fortaleza",
+  "de": "Fortaleza",
+  "it": "Fortaleza",
+  "ru": "Форталеза",
+  "ja": "フォルタレザ"
+ },
+ "belo-horizonte": {
+  "es": "Belo Horizonte",
+  "fr": "Belo Horizonte",
+  "pt": "Belo Horizonte",
+  "de": "Belo Horizonte",
+  "it": "Belo Horizonte",
+  "ru": "Белу-Оризонти",
+  "ja": "ベロオリゾンチ"
+ },
+ "manaus": {
+  "es": "Manaos",
+  "fr": "Manaus",
+  "pt": "Manaus",
+  "de": "Manaus",
+  "it": "Manaus",
+  "ru": "Манаус",
+  "ja": "マナウス"
+ },
+ "curitiba": {
+  "es": "Curitiba",
+  "fr": "Curitiba",
+  "pt": "Curitiba",
+  "de": "Curitiba",
+  "it": "Curitiba",
+  "ru": "Куритиба",
+  "ja": "クリチバ"
+ },
+ "recife": {
+  "es": "Recife",
+  "fr": "Recife",
+  "pt": "Recife",
+  "de": "Recife",
+  "it": "Recife",
+  "ru": "Ресифи",
+  "ja": "レシフェ"
+ },
+ "porto-alegre": {
+  "es": "Porto Alegre",
+  "fr": "Porto Alegre",
+  "pt": "Porto Alegre",
+  "de": "Porto Alegre",
+  "it": "Porto Alegre",
+  "ru": "Порту-Алегри",
+  "ja": "ポルト・アレグレ"
  }
 }

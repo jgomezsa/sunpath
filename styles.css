@@ -570,3 +570,19 @@ details.info > .notes { margin-top: 6px; }
 .season-table tbody th { text-align: left; }
 .season-table th a { color: var(--accent); }
 .season .lang-links { margin-left: auto; }
+
+/* ---------- City pages in every language: grouped tables, skyline chart ---------- */
+.cities-table tr.group th, .season-table tr.group th { background: #f1f3f6; text-align: left; font-weight: 600; color: var(--muted); font-size: .85rem; }
+.season-table tr.region th { background: var(--head); text-align: left; font-size: 1rem; }
+.city td.c-terrain { background: #ece6d3; }
+.skyline-chart { margin-top: 6px; }
+.sk-sky { fill: #f4f7fb; }
+.sk-grid { stroke: #e3e6eb; stroke-width: 1; }
+.sk-zero { stroke: #8a94a6; stroke-width: 1; stroke-dasharray: 4 3; }
+.sk-ground { fill: #7d6b4f; fill-opacity: .75; stroke: #5e4f37; stroke-width: 1; }
+.sk-sun { fill: none; stroke-width: 2.2; }
+.sk-sun-dec { stroke: #5f3dc4; }
+.sk-sun-jun { stroke: #0c8599; }
+.sw-line.sk-dec { border-color: #5f3dc4; }
+.sw-line.sk-jun { border-color: #0c8599; }
+.sk-ground-sw { background: #7d6b4f; opacity: .8; }

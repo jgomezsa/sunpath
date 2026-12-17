@@ -179,7 +179,7 @@ I18N.add("ru", {
   terrainFailed: "Данные о рельефе недоступны",
   legalLink: "Правовая информация и конфиденциальность",
   sourceCode: "Исходный код",
-  citiesLink: "Города Европы",
+  citiesLink: "Восход и закат по городам",
   shortestDayLink: "Самый короткий день в году",
   copyright: "© 2026 jgomezsa · Все права защищены",
 });

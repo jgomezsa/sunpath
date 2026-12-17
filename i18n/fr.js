@@ -182,7 +182,7 @@ I18N.add("fr", {
   terrainFailed: "Données du relief indisponibles",
   legalLink: "Mentions légales &amp; confidentialité",
   sourceCode: "Code source",
-  citiesLink: "Villes européennes",
+  citiesLink: "Lever et coucher du soleil par ville",
   shortestDayLink: "Le jour le plus court",
   copyright: "© 2026 jgomezsa · Tous droits réservés",
 });

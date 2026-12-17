@@ -1,11 +1,13 @@
-// The cities with static pages (and used by the seasonal pages). Shared by tools/cities.mjs and tools/seasonal.mjs.
-// cc: ISO country code (to match localized names from Open-Meteo's geocoding).
+// Every city with a static page (also used by the seasonal pages). Shared by tools/cities.mjs and tools/seasonal.mjs.
+// Each city: { name (English), cc (ISO country), region ("europe" | "americas"), lat, lon, tz, elev, slug }.
+// The first 50 have checked coordinates here. The others only have a name and country: their coordinates, time zone
+// (districts "PPLX" excluded: "Salamanca" also names a district of Madrid) and elevation come from Open-Meteo's geocoding (populated places, the most populous match), fetched once and cached
+// in tools/cities-geo.json (commit it). Fetching needs --allow-net; without it, cities not yet in the cache are skipped.
 
 const CC = {"Turkey": "TR", "Russia": "RU", "United Kingdom": "GB", "Germany": "DE", "Spain": "ES", "Ukraine": "UA", "Italy": "IT", "France": "FR", "Romania": "RO", "Belarus": "BY", "Austria": "AT", "Poland": "PL", "Hungary": "HU", "Serbia": "RS", "Czechia": "CZ", "Bulgaria": "BG", "Croatia": "HR", "Latvia": "LV", "Netherlands": "NL", "Greece": "GR", "Sweden": "SE", "Finland": "FI", "Denmark": "DK", "Portugal": "PT", "Ireland": "IE", "Norway": "NO", "Belgium": "BE", "Lithuania": "LT"};
 
-// Largest European cities (by population, with every big capital), ~50.
-// [name, country, lat, lon, IANA time zone, elevation m]
-export const CITIES = [
+// Largest European cities (by population, with every big capital): [name, country, lat, lon, IANA time zone, elevation m]
+const EUROPE = [
   ["Istanbul", "Turkey", 41.0082, 28.9784, "Europe/Istanbul", 39],
   ["Moscow", "Russia", 55.7558, 37.6173, "Europe/Moscow", 156],
   ["London", "United Kingdom", 51.5074, -0.1278, "Europe/London", 11],
@@ -56,9 +58,78 @@ export const CITIES = [
   ["Lyon", "France", 45.7640, 4.8357, "Europe/Paris", 173],
   ["Manchester", "United Kingdom", 53.4808, -2.2426, "Europe/London", 38],
   ["Porto", "Portugal", 41.1579, -8.6291, "Europe/Lisbon", 80],
-].map(([name, country, lat, lon, tz, elev]) => ({ name, country, cc: CC[country], lat, lon, tz, elev, slug: slugify(name) }));
+];
+
+// Spain's provincial and regional capitals (the ones not above). [name, search text if different]
+const SPAIN = [
+  ["A Coruña"], ["Albacete"], ["Alicante"], ["Almería"], ["Ávila"], ["Badajoz"], ["Bilbao"], ["Burgos"], ["Cáceres"],
+  ["Cádiz"], ["Castellón de la Plana", "Castellón"], ["Ciudad Real"], ["Córdoba"], ["Cuenca"], ["Girona"], ["Granada"],
+  ["Guadalajara"], ["Huelva"], ["Huesca"], ["Jaén"], ["Las Palmas de Gran Canaria"], ["León"], ["Lleida"], ["Logroño"],
+  ["Lugo"], ["Málaga"], ["Mérida"], ["Murcia"], ["Ourense"], ["Oviedo"], ["Palencia"], ["Palma"], ["Pamplona"],
+  ["Pontevedra"], ["Salamanca"], ["San Sebastián", "Donostia"], ["Santa Cruz de Tenerife"], ["Santander"], ["Santiago de Compostela"],
+  ["Segovia"], ["Soria"], ["Tarragona"], ["Teruel"], ["Toledo"], ["Valladolid"], ["Vitoria-Gasteiz"], ["Zamora"],
+  ["Ceuta"], ["Melilla"],
+];
+
+// Main Latin American cities (capitals and the largest). [name, country code, search text if different]
+const AMERICAS = [
+  ["Mexico City", "MX"], ["Guadalajara", "MX"], ["Monterrey", "MX"], ["Puebla", "MX"], ["Tijuana", "MX"], ["León", "MX"],
+  ["Mérida", "MX"], ["Cancún", "MX"], ["Guatemala City", "GT"], ["San Salvador", "SV"], ["Tegucigalpa", "HN"],
+  ["Managua", "NI"], ["San José", "CR"], ["Panama City", "PA", "Panamá"], ["Havana", "CU"], ["Santo Domingo", "DO"],
+  ["San Juan", "PR"], ["Caracas", "VE"], ["Maracaibo", "VE"], ["Bogotá", "CO"], ["Medellín", "CO"], ["Cali", "CO"],
+  ["Barranquilla", "CO"], ["Quito", "EC"], ["Guayaquil", "EC"], ["Lima", "PE"], ["Arequipa", "PE"], ["Cusco", "PE"],
+  ["La Paz", "BO"], ["Santa Cruz de la Sierra", "BO"], ["Asunción", "PY"], ["Santiago", "CL"], ["Valparaíso", "CL"],
+  ["Buenos Aires", "AR"], ["Córdoba", "AR"], ["Rosario", "AR"], ["Mendoza", "AR"], ["Montevideo", "UY"],
+  ["São Paulo", "BR"], ["Rio de Janeiro", "BR"], ["Brasília", "BR"], ["Salvador", "BR"], ["Fortaleza", "BR"],
+  ["Belo Horizonte", "BR"], ["Manaus", "BR"], ["Curitiba", "BR"], ["Recife", "BR"], ["Porto Alegre", "BR"],
+];
 
 export function slugify(s) {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+// ---------- Coordinates for the cities without them (cached) ----------
+
+const geoUrl = new URL("./cities-geo.json", import.meta.url);
+let GEO = {};
+try { GEO = JSON.parse(await Deno.readTextFile(geoUrl)); } catch { /* first run */ }
+const canFetch = (await Deno.permissions.query({ name: "net", host: "geocoding-api.open-meteo.com" })).state === "granted";
+let added = 0;
+
+async function geocode(name, cc, query) {
+  const key = `${cc}:${name}`;
+  if (GEO[key] || !canFetch) return GEO[key];
+  const u = new URL("https://geocoding-api.open-meteo.com/v1/search");
+  u.search = new URLSearchParams({ name: query || name, count: 20, language: "en", format: "json" });
+  const j = await (await fetch(u)).json();
+  const r = (j.results || []).filter((x) => x.country_code === cc && /^PPL/.test(x.feature_code || "") && x.feature_code !== "PPLX")
+    .sort((a, b) => (b.population || 0) - (a.population || 0))[0];
+  if (!r) throw new Error(`geocoding found no town for ${name} (${cc})`);
+  GEO[key] = { lat: +r.latitude.toFixed(4), lon: +r.longitude.toFixed(4), tz: r.timezone, elev: r.elevation > -500 ? Math.round(r.elevation) : 0, found: r.name, pop: r.population || 0 };
+  added++;
+  await new Promise((res) => setTimeout(res, 120)); // gentle on the free API
+  return GEO[key];
+}
+
+const list = EUROPE.map(([name, country, lat, lon, tz, elev]) => ({ name, cc: CC[country], region: "europe", lat, lon, tz, elev }));
+for (const [name, query] of SPAIN) {
+  const g = await geocode(name, "ES", query);
+  if (g) list.push({ name, cc: "ES", region: "europe", lat: g.lat, lon: g.lon, tz: g.tz, elev: g.elev });
+}
+for (const [name, cc, query] of AMERICAS) {
+  const g = await geocode(name, cc, query);
+  if (g) list.push({ name, cc, region: "americas", lat: g.lat, lon: g.lon, tz: g.tz, elev: g.elev });
+}
+if (added) await Deno.writeTextFile(geoUrl, JSON.stringify(GEO, null, 1) + "\n");
+
+// Slugs: the English name; a second city with the same name gets its country (cordoba-argentina).
+const seen = new Set();
+const COUNTRY_EN = new Intl.DisplayNames("en", { type: "region" });
+for (const c of list) {
+  let slug = slugify(c.name);
+  if (seen.has(slug)) slug = `${slug}-${slugify(COUNTRY_EN.of(c.cc))}`;
+  seen.add(slug);
+  c.slug = slug;
+}
+
+export const CITIES = list;
