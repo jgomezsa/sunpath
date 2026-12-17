@@ -183,5 +183,6 @@ I18N.add("it", {
   legalLink: "Note legali e privacy",
   sourceCode: "Codice sorgente",
   citiesLink: "Città europee",
+  shortestDayLink: "Il giorno più corto dell'anno",
   copyright: "© 2026 jgomezsa · Tutti i diritti riservati",
 });

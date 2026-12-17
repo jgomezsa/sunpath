@@ -185,5 +185,6 @@ I18N.add("ja", {
   legalLink: "サイトについて・プライバシー",
   sourceCode: "ソースコード",
   citiesLink: "ヨーロッパの都市",
+  shortestDayLink: "一年で最も昼が短い日",
   copyright: "© 2026 jgomezsa · All rights reserved.",
 });

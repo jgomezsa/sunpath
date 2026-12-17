@@ -22,7 +22,7 @@
 
   // Bump together with the ?v= numbers in index.html (and the legal pages' styles.css link) on every release,
   // so browsers never mix cached old files with new ones.
-  const VERSION = "13";
+  const VERSION = "14";
 
   const DICT = {};
 
@@ -223,6 +223,7 @@
     legalLink: "Legal notice &amp; privacy",
     sourceCode: "Source code",
     citiesLink: "European cities",
+    shortestDayLink: "Shortest day of the year",
     copyright: "© 2026 jgomezsa · All rights reserved",
   };
 

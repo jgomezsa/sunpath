@@ -180,5 +180,6 @@ I18N.add("ru", {
   legalLink: "Правовая информация и конфиденциальность",
   sourceCode: "Исходный код",
   citiesLink: "Города Европы",
+  shortestDayLink: "Самый короткий день в году",
   copyright: "© 2026 jgomezsa · Все права защищены",
 });
